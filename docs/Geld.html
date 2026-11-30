@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.31">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Geld – Makroökonomik -- Wohlstand und Stabilität</title>
+<title>6&nbsp; Geld – Makroökonomik -- Wohlstand und Stabilität</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -20,7 +26,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -30,18 +91,18 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./Inflation.html" rel="next">
-<link href="./VGR.html" rel="prev">
+<link href="./Kurze-Frist.html" rel="next">
+<link href="./Mittlere-Frist.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c599ca7844cfd5ff950332d51a54001f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-174fd6913be23cc9900c0b0ca550f0a9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -69,8 +130,42 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light">
@@ -82,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Geld.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geld</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Geld.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geld</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -119,43 +214,49 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Einleitung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Einleitung</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Einleitung – Gegenstand und Relevanz der Makroökonomik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Geschichte.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Die Geschichte der Makroökonomik</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./VGR.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Volkswirtschaftliche Gesamtrechnungen</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Volkswirtschaftliche Gesamtrechnungen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Mikromakro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Die Mikroökonomik der Makroökonomik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Mittlere-Frist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Mittlere Frist</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Geld.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geld</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./Inflation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Inflation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geld</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Kurze-Frist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Makroökonomik in der kurzen Frist</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Makroökonomik in der kurzen Frist</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Lange-Frist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Makroökonomik in der langen Frist</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./Makropolitik.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Makroökonomische Wirtschaftspolitik</span></span></a>
+  <a href="./Anwendungen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Anwendungen</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -175,15 +276,39 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Überblick</h2>
+   
+  <ul>
+  <li><a href="#geldbegriff-und-geldfunktionen" id="toc-geldbegriff-und-geldfunktionen" class="nav-link active" data-scroll-target="#geldbegriff-und-geldfunktionen"><span class="header-section-number">6.1</span> Geldbegriff und Geldfunktionen</a></li>
+  <li><a href="#geldschöpfung-durch-kreditvergabe" id="toc-geldschöpfung-durch-kreditvergabe" class="nav-link" data-scroll-target="#geldschöpfung-durch-kreditvergabe"><span class="header-section-number">6.2</span> Geldschöpfung durch Kreditvergabe</a>
+  <ul class="collapse">
+  <li><a href="#keine-kreditvergabe-durch-banken" id="toc-keine-kreditvergabe-durch-banken" class="nav-link" data-scroll-target="#keine-kreditvergabe-durch-banken"><span class="header-section-number">6.2.1</span> Keine Kreditvergabe durch Banken</a></li>
+  <li><a href="#kreditvergabe-aus-einlagen-bei-teilweiser-reservehaltung" id="toc-kreditvergabe-aus-einlagen-bei-teilweiser-reservehaltung" class="nav-link" data-scroll-target="#kreditvergabe-aus-einlagen-bei-teilweiser-reservehaltung"><span class="header-section-number">6.2.2</span> Kreditvergabe aus Einlagen bei teilweiser Reservehaltung</a></li>
+  <li><a href="#kreditvergabe-ohne-einlagen" id="toc-kreditvergabe-ohne-einlagen" class="nav-link" data-scroll-target="#kreditvergabe-ohne-einlagen"><span class="header-section-number">6.2.3</span> Kreditvergabe ohne Einlagen</a></li>
+  <li><a href="#geldpolitische-instrumente-auswahl" id="toc-geldpolitische-instrumente-auswahl" class="nav-link" data-scroll-target="#geldpolitische-instrumente-auswahl"><span class="header-section-number">6.2.4</span> Geldpolitische Instrumente (Auswahl)</a></li>
+  </ul></li>
+  <li><a href="#geldmenge-und-preisniveau" id="toc-geldmenge-und-preisniveau" class="nav-link" data-scroll-target="#geldmenge-und-preisniveau"><span class="header-section-number">6.3</span> Geldmenge und Preisniveau</a></li>
+  <li><a href="#inflation" id="toc-inflation" class="nav-link" data-scroll-target="#inflation"><span class="header-section-number">6.4</span> Inflation</a>
+  <ul class="collapse">
+  <li><a href="#begriff" id="toc-begriff" class="nav-link" data-scroll-target="#begriff"><span class="header-section-number">6.4.1</span> Begriff</a></li>
+  <li><a href="#probleme" id="toc-probleme" class="nav-link" data-scroll-target="#probleme"><span class="header-section-number">6.4.2</span> Probleme</a></li>
+  </ul></li>
+  <li><a href="#geld-in-unserem-modell" id="toc-geld-in-unserem-modell" class="nav-link" data-scroll-target="#geld-in-unserem-modell"><span class="header-section-number">6.5</span> Geld in unserem Modell</a>
+  <ul class="collapse">
+  <li><a href="#einleitung" id="toc-einleitung" class="nav-link" data-scroll-target="#einleitung"><span class="header-section-number">6.5.1</span> Einleitung</a></li>
+  <li><a href="#budgetbeschränkung" id="toc-budgetbeschränkung" class="nav-link" data-scroll-target="#budgetbeschränkung"><span class="header-section-number">6.5.2</span> Budgetbeschränkung</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geld</span></h1>
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geld</span></h1>
 </div>
 
 
@@ -200,8 +325,758 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a href="">Teaser-Geld</a></p>
+<section id="geldbegriff-und-geldfunktionen" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="geldbegriff-und-geldfunktionen"><span class="header-section-number">6.1</span> Geldbegriff und Geldfunktionen</h2>
+<ul>
+<li><p>Geld ist ein Begrif für Aktiva, die regelmäßig Bezahlvorgänge genutzt werden.</p></li>
+<li><p>Aus ökonomischer Sicht gibt es Geld jenseits gesetzlicher Zahlungsmittel (Beispiele?)</p></li>
+<li><p>Geldfunktionen</p>
+<ul>
+<li>Zahlungsfunktion</li>
+<li>Wertaufbewahrungsfunktion</li>
+<li>Recheneinheit</li>
+</ul></li>
+</ul>
+</section>
+<section id="geldschöpfung-durch-kreditvergabe" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="geldschöpfung-durch-kreditvergabe"><span class="header-section-number">6.2</span> Geldschöpfung durch Kreditvergabe</h2>
+<ul>
+<li><p>Es gibt zwei Arten von Geld: *<strong>Zentralbankgeld</strong> und <strong>Giralgeld/Buchgeld</strong></p></li>
+<li><p>Letztere entsteht durch Kreditvergabe durch Banken</p></li>
+</ul>
+<section id="keine-kreditvergabe-durch-banken" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="keine-kreditvergabe-durch-banken"><span class="header-section-number">6.2.1</span> Keine Kreditvergabe durch Banken</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># library(IRdisplay)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte1 =</span> <span class="fu">c</span>(<span class="st">"Reserven"</span>, <span class="st">""</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte2 =</span> <span class="fu">c</span>(<span class="st">"100"</span>, <span class="st">""</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer1   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer2   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte3 =</span> <span class="fu">c</span>(<span class="st">"Einlage"</span>, <span class="st">""</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte4 =</span> <span class="fu">c</span>(<span class="st">"100"</span>, <span class="st">""</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>tbl <span class="ot">&lt;-</span> <span class="fu">kable</span>(df, <span class="st">"html"</span>, <span class="at">col.names =</span> <span class="fu">rep</span>(<span class="st">""</span>, <span class="dv">6</span>), <span class="at">align =</span> <span class="st">"lrcclr"</span>) <span class="sc">%&gt;%</span>  <span class="co"># Spalte 1 &amp; 3 links, 2 &amp; 4 rechts, Leer-Spalten zentriert</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Aktiv"</span> <span class="ot">=</span> <span class="dv">3</span>, <span class="st">"Passiv"</span> <span class="ot">=</span> <span class="dv">3</span>), <span class="at">line =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Erste Bank"</span> <span class="ot">=</span> <span class="dv">6</span>)) <span class="co">#%&gt;%</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># column_spec(4, border_left = TRUE)  # vertikale Linie vor Spalte 3</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># IRdisplay::display_html(as.character(tbl))</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>tbl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="6">
+<div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Erste Bank
+</div>
+</th>
+</tr>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Aktiv
+</div>
+</th>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Passiv
+</div>
+</th>
+</tr>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Reserven
+</td>
+<td style="text-align:right;">
+100
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+Einlage
+</td>
+<td style="text-align:right;">
+100
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+</td>
+<td style="text-align:right;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+</td>
+<td style="text-align:right;">
+</td>
+</tr>
+</tbody>
+</table>
+<p>Bank mit 100% Reservehaltung</p>
+</div>
+</div>
+</section>
+<section id="kreditvergabe-aus-einlagen-bei-teilweiser-reservehaltung" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="kreditvergabe-aus-einlagen-bei-teilweiser-reservehaltung"><span class="header-section-number">6.2.2</span> Kreditvergabe aus Einlagen bei teilweiser Reservehaltung</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte1 =</span> <span class="fu">c</span>(<span class="st">"Reserven"</span>, <span class="st">"Kredit"</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte2 =</span> <span class="fu">c</span>(<span class="st">"10"</span>, <span class="st">"90"</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer1   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer2   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte3 =</span> <span class="fu">c</span>(<span class="st">"Einlage"</span>, <span class="st">""</span>),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte4 =</span> <span class="fu">c</span>(<span class="st">"100"</span>, <span class="st">""</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>tbl1 <span class="ot">&lt;-</span> <span class="fu">kable</span>(df, <span class="st">"html"</span>, <span class="at">col.names =</span> <span class="fu">rep</span>(<span class="st">""</span>, <span class="dv">6</span>), <span class="at">align =</span> <span class="st">"lrcclr"</span>) <span class="sc">%&gt;%</span>  <span class="co"># Spalte 1 &amp; 3 links, 2 &amp; 4 rechts, Leer-Spalten zentriert</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Aktiv"</span> <span class="ot">=</span> <span class="dv">3</span>, <span class="st">"Passiv"</span> <span class="ot">=</span> <span class="dv">3</span>), <span class="at">line =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Erste Bank"</span> <span class="ot">=</span> <span class="dv">6</span>)) <span class="co">#%&gt;%</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># column_spec(4, border_left = TRUE)  # vertikale Linie vor Spalte 3</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#IRdisplay::display_html(as.character(tbl))</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>Einlage <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>Reserve <span class="ot">&lt;-</span> .<span class="dv">1</span><span class="sc">*</span> Einlage</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte1 =</span> <span class="fu">c</span>(<span class="st">"Reserven"</span>, <span class="st">"Kredit"</span>),</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte2 =</span> <span class="fu">c</span>(Reserve, Einlage<span class="sc">-</span>Reserve),</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer1   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer2   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte3 =</span> <span class="fu">c</span>(<span class="st">"Einlage"</span>, <span class="st">""</span>),</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte4 =</span> <span class="fu">c</span>(Einlage, <span class="st">""</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>tbl2 <span class="ot">&lt;-</span> <span class="fu">kable</span>(df, <span class="st">"html"</span>, <span class="at">col.names =</span> <span class="fu">rep</span>(<span class="st">""</span>, <span class="dv">6</span>), <span class="at">align =</span> <span class="st">"lrcclr"</span>) <span class="sc">%&gt;%</span>  <span class="co"># Spalte 1 &amp; 3 links, 2 &amp; 4 rechts, Leer-Spalten zentriert</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Aktiv"</span> <span class="ot">=</span> <span class="dv">3</span>, <span class="st">"Passiv"</span> <span class="ot">=</span> <span class="dv">3</span>), <span class="at">line =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Zweite Bank"</span> <span class="ot">=</span> <span class="dv">6</span>)) <span class="co">#%&gt;%</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"># column_spec(4, border_left = TRUE)  # vertikale Linie vor Spalte 3</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"># IRdisplay::display_html(as.character(tbl))</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>Einlage <span class="ot">&lt;-</span> <span class="dv">81</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>Reserve <span class="ot">&lt;-</span> .<span class="dv">1</span><span class="sc">*</span> Einlage</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte1 =</span> <span class="fu">c</span>(<span class="st">"Reserven"</span>, <span class="st">"Kredit"</span>),</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte2 =</span> <span class="fu">c</span>(Reserve, Einlage<span class="sc">-</span>Reserve),</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer1   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">leer2   =</span> <span class="fu">c</span>(<span class="st">" "</span>,<span class="st">" "</span>),</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte3 =</span> <span class="fu">c</span>(<span class="st">"Einlage"</span>, <span class="st">""</span>),</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">Spalte4 =</span> <span class="fu">c</span>(Einlage, <span class="st">""</span>)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>tbl3 <span class="ot">&lt;-</span> <span class="fu">kable</span>(df, <span class="st">"html"</span>, <span class="at">col.names =</span> <span class="fu">rep</span>(<span class="st">""</span>, <span class="dv">6</span>), <span class="at">align =</span> <span class="st">"lrcclr"</span>) <span class="sc">%&gt;%</span>  <span class="co"># Spalte 1 &amp; 3 links, 2 &amp; 4 rechts, Leer-Spalten zentriert</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Aktiv"</span> <span class="ot">=</span> <span class="dv">3</span>, <span class="st">"Passiv"</span> <span class="ot">=</span> <span class="dv">3</span>), <span class="at">line =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">"Dritte Bank"</span> <span class="ot">=</span> <span class="dv">6</span>)) <span class="co">#%&gt;%</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="co"># column_spec(4, border_left = TRUE)  # vertikale Linie vor Spalte 3</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="co"># IRdisplay::display_html(as.character(tbl))</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>tbl1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="6">
+<div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Erste Bank
+</div>
+</th>
+</tr>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Aktiv
+</div>
+</th>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Passiv
+</div>
+</th>
+</tr>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Reserven
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+Einlage
+</td>
+<td style="text-align:right;">
+100
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Kredit
+</td>
+<td style="text-align:right;">
+90
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+</td>
+<td style="text-align:right;">
+</td>
+</tr>
+</tbody>
+</table>
+<p>Bankensystem mit 10% Reservehaltung</p>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tbl2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="6">
+<div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Zweite Bank
+</div>
+</th>
+</tr>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Aktiv
+</div>
+</th>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Passiv
+</div>
+</th>
+</tr>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Reserven
+</td>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+Einlage
+</td>
+<td style="text-align:right;">
+90
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Kredit
+</td>
+<td style="text-align:right;">
+81
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+</td>
+<td style="text-align:right;">
+</td>
+</tr>
+</tbody>
+</table>
+<p>Bankensystem mit 10% Reservehaltung</p>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tbl3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="6">
+<div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Dritte Bank
+</div>
+</th>
+</tr>
+<tr>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Aktiv
+</div>
+</th>
+<th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3">
+<div style="">
+Passiv
+</div>
+</th>
+</tr>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:center;">
+</th>
+<th style="text-align:left;">
+</th>
+<th style="text-align:right;">
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Reserven
+</td>
+<td style="text-align:right;">
+8.1
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+Einlage
+</td>
+<td style="text-align:right;">
+81
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Kredit
+</td>
+<td style="text-align:right;">
+72.9
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:center;">
+</td>
+<td style="text-align:left;">
+</td>
+<td style="text-align:right;">
+</td>
+</tr>
+</tbody>
+</table>
+<p>Bankensystem mit 10% Reservehaltung</p>
+</div>
+</div>
+<p>Geldmengenmultiplikator: <span class="math inline">\(\frac{1}{R}\)</span> mit <span class="math inline">\(R\)</span>: Reservehalungssatz</p>
+</section>
+<section id="kreditvergabe-ohne-einlagen" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="kreditvergabe-ohne-einlagen"><span class="header-section-number">6.2.3</span> Kreditvergabe ohne Einlagen</h3>
+<ul>
+<li><p>Bislang vorausgesetzt, dass es Einlagen geben musss, damit eine Geschäftsbank Kredite vergeben kann</p></li>
+<li><p>Dies ist aber gar nicht nötig. In der Gegenwart wird der Kredit als Guthaben des Kreditnehmers (dies schuldet die Bank dem Kreditnehmer) und als Forderung der Bank an den Kreditnehmer gebucht (dies schuldet der Kreditnehmer der Bank).</p></li>
+<li><p>Kreditgeld kann also auch ohne vorherige Einlage geschaffen werden <span class="citation" data-cites="Bundesbank2017">(<a href="#ref-Bundesbank2017" role="doc-biblioref">Deutsche Bundesbank, 2017</a>)</span>.</p></li>
+<li><p>Die Grenze des Kreditgelds ist in den Regeln der Bankenregulierung und nicht (primär/ausschließlich) im Zentralbankgeld</p></li>
+</ul>
+</section>
+<section id="geldpolitische-instrumente-auswahl" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="geldpolitische-instrumente-auswahl"><span class="header-section-number">6.2.4</span> Geldpolitische Instrumente (Auswahl)</h3>
+<ul>
+<li><p>Offenmarktgeschäfte</p></li>
+<li><p>Refinanzierungssatz (Zinspolitik)</p></li>
+<li><p>Mindestreserveforderungen</p></li>
+</ul>
+</section>
+</section>
+<section id="geldmenge-und-preisniveau" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="geldmenge-und-preisniveau"><span class="header-section-number">6.3</span> Geldmenge und Preisniveau</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Parameter für die Geldnachfrage (fallend und immer flacher werdend: y = a / x)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="dv">4</span>   <span class="co"># Ursprüngliche Geldmenge</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>M2 <span class="ot">&lt;-</span> <span class="dv">7</span>   <span class="co"># Erhöhte Geldmenge (Rechtsverschiebung)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Schnittpunkte (Gleichgewichtiger Geldwert 1/P)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>y1 <span class="ot">&lt;-</span> a <span class="sc">/</span> M1  <span class="co"># 5.0</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>y2 <span class="ot">&lt;-</span> a <span class="sc">/</span> M2  <span class="co"># ~2.86</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Daten für die Geldnachfragekurve generieren</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>df_md <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">M =</span> <span class="fu">seq</span>(<span class="fl">2.2</span>, <span class="dv">10</span>, <span class="at">length.out =</span> <span class="dv">200</span>))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>df_md<span class="sc">$</span>wert <span class="ot">&lt;-</span> a <span class="sc">/</span> df_md<span class="sc">$</span>M</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Plot erstellen</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Geldnachfragekurve (MD)</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_md, <span class="fu">aes</span>(<span class="at">x =</span> M, <span class="at">y =</span> wert), <span class="at">color =</span> <span class="st">"#1f78b4"</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vertikale Geldangebotsfunktionen (MS1 und MS2)</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> M1, <span class="at">color =</span> <span class="st">"#33a02c"</span>, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> M2, <span class="at">color =</span> <span class="st">"#e31a1c"</span>, <span class="at">linewidth =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Horizontal gestrichelte Linien von den Schnittpunkten zur y-Achse</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> M1, <span class="at">y =</span> y1, <span class="at">yend =</span> y1), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey40"</span>) <span class="sc">+</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> M2, <span class="at">y =</span> y2, <span class="at">yend =</span> y2), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey40"</span>) <span class="sc">+</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Schnittpunkte hervorheben</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">c</span>(M1, M2), <span class="at">y =</span> <span class="fu">c</span>(y1, y2)), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Pfeil für die Rechtsverschiebung des Geldangebots</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> M1 <span class="sc">+</span> <span class="fl">0.3</span>, <span class="at">xend =</span> M2 <span class="sc">-</span> <span class="fl">0.3</span>, <span class="at">y =</span> <span class="fl">8.2</span>, <span class="at">yend =</span> <span class="fl">8.2</span>,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>           <span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.25</span>, <span class="st">"cm"</span>)), <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Beschriftungen der Kurven</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">9.5</span>, <span class="at">y =</span> (a <span class="sc">/</span> <span class="fl">9.5</span>) <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">label =</span> <span class="st">"MD"</span>, <span class="at">color =</span> <span class="st">"#1f78b4"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> M1 <span class="sc">-</span> <span class="fl">0.45</span>, <span class="at">y =</span> <span class="fl">9.2</span>, <span class="at">label =</span> <span class="st">"MS[1]"</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"#33a02c"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> M2 <span class="sc">+</span> <span class="fl">0.45</span>, <span class="at">y =</span> <span class="fl">9.2</span>, <span class="at">label =</span> <span class="st">"MS[2]"</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"#e31a1c"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Achsen und Ticks sauber formatieren</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">10.5</span>),</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(M1, M2),</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">expression</span>(M[<span class="dv">1</span>], M[<span class="dv">2</span>]),</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>),</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(y2, y1),</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">expression</span>(<span class="fu">frac</span>(<span class="dv">1</span>, P[<span class="dv">2</span>]), <span class="fu">frac</span>(<span class="dv">1</span>, P[<span class="dv">1</span>])),</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Achsenbeschriftung mit expression()</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Geldmenge"</span> <span class="sc">~</span> (M)),</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Kehrwert des Preisniveaus"</span> <span class="sc">~</span> (<span class="fu">frac</span>(<span class="dv">1</span>, P)))</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Geld_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Geldangebot, -nachfrage und Preisniveau</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">\[P \cdot Y = V \cdot M\]</span></p>
+<p><span class="math display">\[P = \frac{V \cdot M}{Y}\]</span></p>
+<p>angonmmen P und V sind fix:</p>
+<p><span class="math display">\[P = \frac{\bar{V} \cdot M}{\bar{Y}}\]</span></p>
+<p><span class="math display">\[P \uparrow = \frac{\bar{V} \cdot M \uparrow}{\bar{Y}}\]</span></p>
+</section>
+<section id="inflation" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="inflation"><span class="header-section-number">6.4</span> Inflation</h2>
+<section id="begriff" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="begriff"><span class="header-section-number">6.4.1</span> Begriff</h3>
+<p><strong>Inflation</strong> bezeichnet einen anhaltenden <strong>Anstieg des allgemeinen Preisniveaus</strong> für Güter und Dienstleistungen über einen längeren Zeitraum hinweg, der mit einem entsprechenden <strong>Kaufkraftverlust des Geldes</strong> einhergeht.</p>
+<p>Deflation ist das Gegenteil von Inflation.</p>
+</section>
+<section id="probleme" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="probleme"><span class="header-section-number">6.4.2</span> Probleme</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#from IPython.display import SVG, display</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> graphviz</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>dot <span class="op">=</span> graphviz.Digraph(</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"Inflation_und_Deflation"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">format</span><span class="op">=</span><span class="st">"svg"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    engine<span class="op">=</span><span class="st">"dot"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Globale Graph- und Knotenattribute für ein klares, lesbares Layout</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>dot.attr(</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    rankdir<span class="op">=</span><span class="st">"TB"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    splines<span class="op">=</span><span class="st">"ortho"</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    nodesep<span class="op">=</span><span class="st">"0.35"</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    ranksep<span class="op">=</span><span class="st">"0.55"</span>,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    fontname<span class="op">=</span><span class="st">"Helvetica,Arial,sans-serif"</span>,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    pad<span class="op">=</span><span class="st">"0.3"</span>,</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>dot.attr(</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"node"</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    shape<span class="op">=</span><span class="st">"box"</span>,</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    style<span class="op">=</span><span class="st">"rounded,filled"</span>,</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    fontname<span class="op">=</span><span class="st">"Helvetica,Arial,sans-serif"</span>,</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    fontsize<span class="op">=</span><span class="st">"10.5"</span>,</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    penwidth<span class="op">=</span><span class="st">"1.3"</span>,</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#334155"</span>,</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    margin<span class="op">=</span><span class="st">"0.14,0.08"</span>,</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>dot.attr(</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"edge"</span>,</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    fontname<span class="op">=</span><span class="st">"Helvetica,Arial,sans-serif"</span>,</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    fontsize<span class="op">=</span><span class="st">"9.5"</span>,</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#475569"</span>,</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    penwidth<span class="op">=</span><span class="st">"1.2"</span>,</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 1. Ausgangspunkt: Preisniveau &amp; Kaufkraft ---</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>dot.node(</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"kern"</span>,</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Allgemeines Preisniveau (P) &amp; Kaufkraft (1/P)</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Anhaltende Veränderung eines gewichteten Warenkorbs</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(Geringe Werte teils durch Messfehler / Zielspannen erklärt)"</span>,</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>    fillcolor<span class="op">=</span><span class="st">"#f1f5f9"</span>,</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#1e293b"</span>,</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>    penwidth<span class="op">=</span><span class="st">"1.8"</span>,</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 2. Block: Inflation (Knoten untereinander angeordnet) ---</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> dot.subgraph(name<span class="op">=</span><span class="st">"cluster_inflation"</span>) <span class="im">as</span> inf:</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>  inf.attr(</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>      label<span class="op">=</span><span class="st">"INFLATION: Anhaltender Anstieg von P (Kaufkraftverlust)"</span>,</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>      style<span class="op">=</span><span class="st">"rounded,dashed"</span>,</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#b45309"</span>,</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>      fontcolor<span class="op">=</span><span class="st">"#92400e"</span>,</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>      fontname<span class="op">=</span><span class="st">"Helvetica,Arial,sans-serif"</span>,</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>      fontsize<span class="op">=</span><span class="st">"11"</span>,</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>  inf.node(</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>      <span class="st">"inf_rel"</span>,</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>      <span class="st">"1. Relative Preise &amp; Allokation</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Zeitversetzte Preisanpassungen</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Störung der Signalsfunktion</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Ressourcen-Fehlallokation"</span>,</span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>      fillcolor<span class="op">=</span><span class="st">"#fef3c7"</span>,</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#b45309"</span>,</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>  inf.node(</span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a>      <span class="st">"inf_geld"</span>,</span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>      <span class="st">"2. Wertaufbewahrung &amp; Transaktionen</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Inflationssteuer auf Kassenhaltung</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Flucht in Sachwerte</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Schuhleder- &amp; Speisekartenkosten"</span>,</span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>      fillcolor<span class="op">=</span><span class="st">"#fef3c7"</span>,</span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#b45309"</span>,</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a>  inf.node(</span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a>      <span class="st">"inf_vert"</span>,</span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>      <span class="st">"3. Umverteilung &amp; Investitionen</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Schuldner gewinnen, Sparer / Fixeinkommen verlieren</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Realzins- &amp; Vertragsunsicherheit</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Gebremster Sachkapitalaufbau &amp; Wachstum"</span>,</span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a>      fillcolor<span class="op">=</span><span class="st">"#fef3c7"</span>,</span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#b45309"</span>,</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vertikale Stapelung innerhalb des Clusters erzwingen</span></span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a>  inf.edge(<span class="st">"inf_rel"</span>, <span class="st">"inf_geld"</span>, style<span class="op">=</span><span class="st">"invis"</span>)</span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a>  inf.edge(<span class="st">"inf_geld"</span>, <span class="st">"inf_vert"</span>, style<span class="op">=</span><span class="st">"invis"</span>)</span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a><span class="co"># --- 3. Block: Deflation ---</span></span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> dot.subgraph(name<span class="op">=</span><span class="st">"cluster_deflation"</span>) <span class="im">as</span> defl:</span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a>  defl.attr(</span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a>      label<span class="op">=</span><span class="st">"DEFLATION: Anhaltender Rückgang von P (Oft als gravierender eingestuft)"</span>,</span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a>      style<span class="op">=</span><span class="st">"rounded,dashed"</span>,</span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#b91c1c"</span>,</span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a>      fontcolor<span class="op">=</span><span class="st">"#991b1b"</span>,</span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a>      fontname<span class="op">=</span><span class="st">"Helvetica,Arial,sans-serif"</span>,</span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a>      fontsize<span class="op">=</span><span class="st">"11"</span>,</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a>  defl.node(</span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a>      <span class="st">"def_nachfrage"</span>,</span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Nachfrage- &amp; Produktionsbremse</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Vorleistungen teurer als spätere Endpreise</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a>      <span class="st">"  -&gt; Margendruck &amp; Insolvenzen</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Aufgeschobene Käufe &amp; Investitionen"</span>,</span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a>      fillcolor<span class="op">=</span><span class="st">"#fee2e2"</span>,</span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#b91c1c"</span>,</span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a>  defl.node(</span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a>      <span class="st">"def_schuld"</span>,</span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Schuldendeflation</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Reale Schuldenlast steigt bei sinkendem P</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Umverteilung zulasten ausgabenfreudiger</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a>      <span class="st">"  Schuldner senkt Gesamtnachfrage"</span>,</span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a>      fillcolor<span class="op">=</span><span class="st">"#fee2e2"</span>,</span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#b91c1c"</span>,</span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a>  defl.node(</span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a>      <span class="st">"def_spirale"</span>,</span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Nullzinsgrenze &amp; Deflationsspirale</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Bei Nominalzins ~ 0 </span><span class="sc">% u</span><span class="st">nd erwarteter</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a>      <span class="st">"  Deflation steigt der Realzins</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a>      <span class="st">"• Weniger Nachfrage &amp; Auslastung -&gt; P sinkt weiter"</span>,</span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a>      fillcolor<span class="op">=</span><span class="st">"#fecaca"</span>,</span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a>      color<span class="op">=</span><span class="st">"#991b1b"</span>,</span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a>      penwidth<span class="op">=</span><span class="st">"1.6"</span>,</span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Kanten ---</span></span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"kern"</span>, <span class="st">"inf_rel"</span>, label<span class="op">=</span><span class="st">"  P steigt dauerhaft"</span>)</span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"kern"</span>, <span class="st">"inf_geld"</span>)</span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"kern"</span>, <span class="st">"inf_vert"</span>)</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"kern"</span>, <span class="st">"def_nachfrage"</span>, label<span class="op">=</span><span class="st">"  P sinkt dauerhaft"</span>)</span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"kern"</span>, <span class="st">"def_schuld"</span>)</span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"def_nachfrage"</span>, <span class="st">"def_spirale"</span>)</span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a>dot.edge(<span class="st">"def_schuld"</span>, <span class="st">"def_spirale"</span>)</span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a><span class="co"># Selbstverstärkende Rückkopplung in der Deflationsspirale</span></span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a>dot.edge(</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a>    <span class="st">"def_spirale"</span>,</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a>    <span class="st">"def_nachfrage"</span>,</span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"  Spirale"</span>,</span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a>    style<span class="op">=</span><span class="st">"dashed"</span>,</span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#991b1b"</span>,</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a>    constraint<span class="op">=</span><span class="st">"false"</span>,</span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a><span class="co"># Als SVG speichern und im Notebook anzeigen</span></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> dot.render(<span class="st">"inflation_deflation_uebersicht"</span>, cleanup<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#display(SVG(filename=output_path))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="inflation_deflation_uebersicht.svg" class="img-fluid figure-img"></p>
+<figcaption>Inflation und Deflation</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="geld-in-unserem-modell" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="geld-in-unserem-modell"><span class="header-section-number">6.5</span> Geld in unserem Modell</h2>
+<section id="einleitung" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="einleitung"><span class="header-section-number">6.5.1</span> Einleitung</h3>
+<ul>
+<li><p>Unser Model kam bislang ohne Geld aus, da Geld keine Funktion hat, die im Modell noch benötigt wird.</p>
+<ul>
+<li><p>Es gibt nur ein (Universal-)Gut. Daher entfällt der Vorteil als Tauschmittel.</p></li>
+<li><p>Als Recheneinheit hat es auch keinen Vorteil</p></li>
+<li><p>Als Wertaufbewahrungsmittel ebenso nicht.</p></li>
+</ul></li>
+<li><p>Geld wird in der Realität als Vermögen gehalten, um Transaktionen tätigen zu können. Diese sind nicht perfekt vorhersehbar. Daher ist das Halten von Geld praktisch.</p></li>
+<li><p>Trick im Model: Wir nehmen an, dass das Halten von Geld in Periode <span class="math inline">\(t\)</span> Nutzen stiftet</p></li>
+<li><p>In <span class="math inline">\(t+1\)</span> gibt man das Geld an den Staat zurück (und erhält das Universalgut <span class="math inline">\(Y\)</span> bzw. <span class="math inline">\(C\)</span> dafür).</p></li>
+</ul>
+</section>
+<section id="budgetbeschränkung" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="budgetbeschränkung"><span class="header-section-number">6.5.2</span> Budgetbeschränkung</h3>
+<ul>
+<li><p><span class="math inline">\(M_t\)</span>: Geldmenge (quantity of money), die der Haushalt zu halten wählt (Bestandsgröße / stock zwischen Periode <span class="math inline">\(t\)</span> und <span class="math inline">\(t+1\)</span>).</p></li>
+<li><p><span class="math inline">\(P_t\)</span>: Preisniveau bzw. Preis der Güter in Geldeinheiten gemessen (z. B. <span class="math inline">\(2\,\text{Dollar}\)</span> pro Gut).</p></li>
+<li><p><span class="math inline">\(i_t\)</span>: Nominaler Zinssatz (nominal interest rate). Legt man in Periode <span class="math inline">\(t\)</span> einen Dollar bei der Bank an, erhält man in Periode <span class="math inline">\(t+1\)</span> genau <span class="math inline">\(1 + i_t\)</span> Dollar zurück.</p></li>
+</ul>
+<p><span class="math inline">\(C_t\)</span>: Konsum in realen Einheiten (Anzahl der konsumierten Gütereinheiten).</p>
+<ul>
+<li><p><span class="math inline">\(S_t\)</span>: Ersparnisse in realen Einheiten.</p></li>
+<li><p><span class="math inline">\(w_t\)</span>: Reallohn (real wage) – Anzahl der Gütereinheiten, die man im Tausch für eine Arbeitseinheit (<span class="math inline">\(N_t\)</span>) erhält.</p></li>
+<li><p><span class="math inline">\(N_t\)</span>: Arbeit bzw. Arbeitsmenge (labor) in Periode <span class="math inline">\(t\)</span>.</p></li>
+<li><p><span class="math inline">\(T_t\)</span>: Steuern in realen Einheiten – Anzahl der Gütereinheiten, die als Steuern an den Staat gezahlt werden müssen.<span class="math inline">\(D_t\)</span>: Dividenden in realen Einheiten – Anzahl der Gütereinheiten, die der Haushalt aufgrund seiner Unternehmensbeteiligung als Dividende erhält.</p></li>
+</ul>
+<p><span class="math display">\[P_t C_t + P_t S_t + M_t \le P_t w_t N_t - P_t T_t + P_t D_t\]</span></p>
+<p><span class="math display">\[P_{t+1}C_{t+1} \le P_{t+1}w_{t+1}N_{t+1} - P_{t+1}T_{t+1} + (1 + i_t)P_t S_t + P_{t+1}D_{t+1} + P_{t+1}D_{t+1}^I + M_t\]</span></p>
+<p><span class="math display">\[C_t + S_t + \frac{M_t}{P_t} \le w_t N_t - T_t + D_t\]</span></p>
+<p><span class="math display">\[C_{t+1} \le w_{t+1} N_{t+1} - T_{t+1} + (1 + i_t)\frac{P_t}{P_{t+1}} S_t + D_{t+1} + D_{t+1}^I + \frac{M_t}{P_{t+1}}\]</span></p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-Bundesbank2017" class="csl-entry" role="listitem">
+Deutsche Bundesbank. (2017). Die Rolle von Banken, Nichtbanken und Zentralbank im Geldschöpfungsprozess. <em>Deutsche Bundesbank, Monatsbericht</em>, April. Jg., S. 15–36.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -255,13 +1130,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -605,13 +1481,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./VGR.html" class="pagination-link" aria-label="Volkswirtschaftliche Gesamtrechnungen">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Volkswirtschaftliche Gesamtrechnungen</span></span>
+      <a href="./Mittlere-Frist.html" class="pagination-link" aria-label="Mittlere Frist">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Mittlere Frist</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./Inflation.html" class="pagination-link" aria-label="Inflation">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Inflation</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./Kurze-Frist.html" class="pagination-link" aria-label="Makroökonomik in der kurzen Frist">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Makroökonomik in der kurzen Frist</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
