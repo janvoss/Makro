@@ -1,7 +1,5 @@
 # Geld
 
-[Teaser-Geld]()
-
 ## Geldbegriff und Geldfunktionen
 
 - Geld ist ein Begrif für Aktiva, die regelmäßig Bezahlvorgänge genutzt werden.
@@ -236,6 +234,154 @@ $$P \uparrow = \frac{\bar{V} \cdot M \uparrow}{\bar{Y}}$$
 
 Deflation ist das Gegenteil von Inflation.
 
+```{python}
+#| output: false
+
+# from IPython.display import SVG, display
+import graphviz
+
+dot = graphviz.Digraph(
+    name="Inflationsmessung_und_Preisindizes",
+    format="svg",
+    engine="dot",
+)
+
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.35",
+    ranksep="0.55",
+    fontname="Helvetica,Arial,sans-serif",
+    pad="0.3",
+)
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    penwidth="1.3",
+    color="#334155",
+    margin="0.14,0.08",
+)
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9.5",
+    color="#475569",
+    penwidth="1.2",
+)
+
+# --- 1. Ausgangspunkt: Messung & Inflationsrate ---
+dot.node(
+    "messung",
+    "Amtliche Preisstatistik & Inflationsrate\n"
+    "• Repräsentative Preisindizes statt aller Einzelpreise\n"
+    "• Inflationsrate: % Veränderung des Preisindex gegenüber\n"
+    "  einer Vergleichsperiode (z. B. Vorjahresmonat / Vorjahr)",
+    fillcolor="#f1f5f9",
+    color="#1e293b",
+    penwidth="1.8",
+)
+
+# --- 2. Block: Indexmethoden (untereinander angeordnet) ---
+with dot.subgraph(name="cluster_methoden") as meth:
+  meth.attr(
+      label="INDEXMETHODEN: Mengen- & Gewichtungsschema",
+      style="rounded,dashed",
+      color="#1d4ed8",
+      fontcolor="#1e3a8a",
+      fontname="Helvetica,Arial,sans-serif",
+      fontsize="11",
+  )
+  meth.node(
+      "laspeyres",
+      "Laspeyres-Preisindex\n"
+      "• Mengen aus Basisjahr fixiert, bewertet mit aktuellen Preisen\n"
+      "• Verhältnis aktueller Warenkorbausgaben zu Basisjahresausgaben\n"
+      "• Isoliert rein preisbedingte Änderungen",
+      fillcolor="#dbeafe",
+      color="#1d4ed8",
+  )
+  meth.node(
+      "paasche",
+      "Paasche-Preisindex & BIP-Deflator\n"
+      "• Mengen der jeweiligen Berichtsperiode als Gewichte\n"
+      "• In VGR: BIP-Deflator = Nominales BIP / Reales BIP",
+      fillcolor="#dbeafe",
+      color="#1d4ed8",
+  )
+  meth.node(
+      "kette",
+      "Kettenindizes\n"
+      "• Jährliche Preisveränderungen auf Basis des jeweiligen Vorjahres\n"
+      "• Verknüpfung zu einer durchgehenden Zeitreihe",
+      fillcolor="#dbeafe",
+      color="#1d4ed8",
+  )
+  meth.edge("laspeyres", "paasche", style="invis")
+  meth.edge("paasche", "kette", style="invis")
+
+# --- 3. Block: Praxis & Indikatoren (untereinander angeordnet) ---
+with dot.subgraph(name="cluster_praxis") as prax:
+  prax.attr(
+      label="PRAXIS IN DEUTSCHLAND & EU",
+      style="rounded,dashed",
+      color="#0f766e",
+      fontcolor="#115e59",
+      fontname="Helvetica,Arial,sans-serif",
+      fontsize="11",
+  )
+  prax.node(
+      "vpi",
+      "Verbraucherpreisindex (VPI)\n"
+      "• Verbrauchsstruktur eines Durchschnittshaushalts\n"
+      "  über definierten Warenkorb\n"
+      "• Regelmäßige Anpassung der Gewichte gegen\n"
+      "  Verzerrungen durch veraltete Konsummuster",
+      fillcolor="#ccfbf1",
+      color="#0f766e",
+  )
+  prax.node(
+      "hvpi",
+      "Harmonisierter VPI (HVPI)\n"
+      "• Einheitliche Methodik auf europäischer Ebene\n"
+      "• Ermöglicht direkte Ländervergleiche im Euroraum / der EU",
+      fillcolor="#ccfbf1",
+      color="#0f766e",
+  )
+  prax.edge("vpi", "hvpi", style="invis")
+
+# --- Kanten ---
+dot.edge("messung", "laspeyres", label="  Gewichtungslogik")
+dot.edge("messung", "paasche")
+dot.edge("messung", "kette")
+
+dot.edge("messung", "vpi", label="  Anwendung")
+dot.edge("messung", "hvpi")
+
+dot.edge(
+    "laspeyres",
+    "vpi",
+    label="  Basisformel VPI",
+    style="dashed",
+    color="#475569",
+    constraint="false",
+)
+dot.edge(
+    "paasche",
+    "kette",
+    style="dashed",
+    color="#475569",
+    constraint="false",
+)
+
+# Als SVG speichern und im Notebook ausgeben
+output_path = dot.render("inflationsrate_preisindizes", cleanup=True)
+# display(SVG(filename=output_path))
+```
+![Inflationsmessung](inflationsrate_preisindizes.svg)
+
 
 ### Probleme
 
@@ -398,6 +544,146 @@ output_path = dot.render("inflation_deflation_uebersicht", cleanup=True)
 ```
 
 ![Inflation und Deflation](inflation_deflation_uebersicht.svg)
+
+
+```{python}
+#| output: false
+
+# from IPython.display import SVG, display
+import graphviz
+
+dot = graphviz.Digraph(
+    name="Deflation_vs_Inflationsziel",
+    format="svg",
+    engine="dot",
+)
+
+dot.attr(
+    rankdir="TB",
+  #  splines="ortho",
+    nodesep="0.35",
+    ranksep="0.55",
+    fontname="Helvetica,Arial,sans-serif",
+    pad="0.3",
+)
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    penwidth="1.3",
+    color="#334155",
+    margin="0.14,0.08",
+)
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9.5",
+    color="#475569",
+    penwidth="1.2",
+)
+
+# --- 1. Ausgangspunkt: Vergleich Deflation vs. moderate Inflation ---
+dot.node(
+    "ausgang",
+    "Deflation vs. moderate Inflation\n"
+    "• Moderate Inflation: Kaufkraftverlust, aber beherrschbar\n"
+    "• Deflation: Schwerwiegendere makroökonomische Risiken\n"
+    "  (Abwärtsspirale & begrenzte Geldpolitik)",
+    fillcolor="#f1f5f9",
+    color="#1e293b",
+    penwidth="1.8",
+)
+
+# --- 2. Block: Deflationsrisiken & Nullzinsgrenze (untereinander) ---
+with dot.subgraph(name="cluster_deflation") as defl:
+  defl.attr(
+      label="DEFLATIONSRISIKEN & NULLZINSGRENZE",
+      style="rounded,dashed",
+      color="#b91c1c",
+      fontcolor="#991b1b",
+      fontname="Helvetica,Arial,sans-serif",
+      fontsize="11",
+  )
+  defl.node(
+      "def_spirale",
+      "Nachfrageaufschub & Schuldendeflation\n"
+      "• Aufgeschobener Konsum & Investitionen bei fallenden Preisen\n"
+      "• Steigende reale Schuldenlast drückt Ausgaben von Schuldnern",
+      fillcolor="#fee2e2",
+      color="#b91c1c",
+  )
+  defl.node(
+      "def_loehne",
+      "Nominallohnstarrheit & Arbeitslosigkeit\n"
+      "• Nominallöhne sinken vertraglich kaum\n"
+      "• Reallöhne steigen ungewollt -> Entlassungen & Arbeitslosigkeit",
+      fillcolor="#fee2e2",
+      color="#b91c1c",
+  )
+  defl.node(
+      "def_zins",
+      "Nullzinsgrenze & steigende Realzinsen\n"
+      "• Nominalzins nach unten begrenzt; Realzins steigt bei Deflation\n"
+      "• Geldpolitischer Spielraum bei Schocks stark eingeschränkt",
+      fillcolor="#fecaca",
+      color="#991b1b",
+      penwidth="1.6",
+  )
+  defl.edge("def_spirale", "def_loehne", style="invis")
+  defl.edge("def_loehne", "def_zins", style="invis")
+
+# --- 3. Block: Begründung des ~2-%-Inflationsziels (untereinander) ---
+with dot.subgraph(name="cluster_ziel") as ziel:
+  ziel.attr(
+      label="WARUM ZENTRALBANKEN ~2 % INFLATIONSZIEL VERFOLGEN",
+      style="rounded,dashed",
+      color="#15803d",
+      fontcolor="#166534",
+      fontname="Helvetica,Arial,sans-serif",
+      fontsize="11",
+  )
+  ziel.node(
+      "ziel_puffer",
+      "1. Sicherheitsabstand & geldpolitischer Spielraum\n"
+      "• Puffer gegen Deflation & Nullzinsgrenze bei Schocks\n"
+      "• Leitzinssenkungen bleiben möglich; flexible Reallohnanpassung",
+      fillcolor="#dcfce7",
+      color="#15803d",
+  )
+  ziel.node(
+      "ziel_messfehler",
+      "2. Statistische Messfehler in Preisindizes\n"
+      "• Qualitätsverbesserungen & Produktinnovationen unvollständig erfasst\n"
+      "• Leichte Überzeichnung der wahren Teuerung im VPI\n"
+      "• ~2 % gemessen entspricht weitgehend Preisniveaustabilität",
+      fillcolor="#dcfce7",
+      color="#15803d",
+  )
+  ziel.edge("ziel_puffer", "ziel_messfehler", style="invis")
+
+# --- Kanten ---
+dot.edge("ausgang", "def_spirale", label="  Deflationskanäle")
+dot.edge("ausgang", "def_loehne")
+dot.edge("ausgang", "def_zins")
+
+dot.edge("ausgang", "ziel_puffer", label="  Zielsetzung (z. B. EZB / Fed)")
+dot.edge("ausgang", "ziel_messfehler")
+
+dot.edge(
+    "def_zins",
+    "ziel_puffer",
+    label="  Puffer gegen Nullzinsfalle",
+    style="dashed",
+    color="#15803d",
+    constraint="false",
+)
+
+# Als SVG speichern und im Notebook ausgeben
+output_path = dot.render("deflation_und_inflationsziel", cleanup=True)
+# display(SVG(filename=output_path))
+```
 
 ## Geld in unserem Modell
 
