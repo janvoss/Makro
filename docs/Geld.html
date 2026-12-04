@@ -299,6 +299,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#einleitung" id="toc-einleitung" class="nav-link" data-scroll-target="#einleitung"><span class="header-section-number">6.5.1</span> Einleitung</a></li>
   <li><a href="#budgetbeschränkung" id="toc-budgetbeschränkung" class="nav-link" data-scroll-target="#budgetbeschränkung"><span class="header-section-number">6.5.2</span> Budgetbeschränkung</a></li>
+  <li><a href="#geld-in-der-nutzenfunktion" id="toc-geld-in-der-nutzenfunktion" class="nav-link" data-scroll-target="#geld-in-der-nutzenfunktion"><span class="header-section-number">6.5.3</span> Geld in der Nutzenfunktion</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -1333,13 +1334,13 @@ Kredit
 <section id="einleitung" class="level3" data-number="6.5.1">
 <h3 data-number="6.5.1" class="anchored" data-anchor-id="einleitung"><span class="header-section-number">6.5.1</span> Einleitung</h3>
 <ul>
-<li><p>Unser Model kam bislang ohne Geld aus, da Geld keine Funktion hat, die im Modell noch benötigt wird.</p>
+<li><p>Geld wird in der Realität als Vermögen gehalten, um Transaktionen tätigen zu können. Diese sind nicht perfekt vorhersehbar. Daher ist das Halten von Geld praktisch.</p></li>
+<li><p>Unser Modell kam bislang ohne Geld aus, da Geld keine Funktion hat, die im Modell noch benötigt wird.</p>
 <ul>
 <li><p>Es gibt nur ein (Universal-)Gut. Daher entfällt der Vorteil als Tauschmittel.</p></li>
 <li><p>Als Recheneinheit hat es auch keinen Vorteil</p></li>
 <li><p>Als Wertaufbewahrungsmittel ebenso nicht.</p></li>
 </ul></li>
-<li><p>Geld wird in der Realität als Vermögen gehalten, um Transaktionen tätigen zu können. Diese sind nicht perfekt vorhersehbar. Daher ist das Halten von Geld praktisch.</p></li>
 <li><p>Trick im Model: Wir nehmen an, dass das Halten von Geld in Periode <span class="math inline">\(t\)</span> Nutzen stiftet</p></li>
 <li><p>In <span class="math inline">\(t+1\)</span> gibt man das Geld an den Staat zurück (und erhält das Universalgut <span class="math inline">\(Y\)</span> bzw. <span class="math inline">\(C\)</span> dafür).</p></li>
 </ul>
@@ -1358,10 +1359,46 @@ Kredit
 <li><p><span class="math inline">\(N_t\)</span>: Arbeit bzw. Arbeitsmenge (labor) in Periode <span class="math inline">\(t\)</span>.</p></li>
 <li><p><span class="math inline">\(T_t\)</span>: Steuern in realen Einheiten – Anzahl der Gütereinheiten, die als Steuern an den Staat gezahlt werden müssen.<span class="math inline">\(D_t\)</span>: Dividenden in realen Einheiten – Anzahl der Gütereinheiten, die der Haushalt aufgrund seiner Unternehmensbeteiligung als Dividende erhält.</p></li>
 </ul>
+<p>Bislang wurden alle Größen in realen Einheiten angegeben: <span class="math inline">\(C_t\)</span>, <span class="math inline">\(r_t\)</span>, <span class="math inline">\(I_t\)</span> usw.</p>
+<p>Jetzt werden alle Größen in Geld ausgedrückt. Dafür werden die realen Größen mit dem Preisniveau <span class="math inline">\(P_t\)</span> multipliziert. Wenn eine Einheit des Universalguts eine Geldeinheit kostet, gilt <span class="math inline">\(P_t=1\)</span>. Wenn es 2 Geldeinheiten kostet, gilt <span class="math inline">\(P_t=2\)</span> usw.</p>
 <p><span class="math display">\[P_t C_t + P_t S_t + M_t \le P_t w_t N_t - P_t T_t + P_t D_t\]</span></p>
+<p>Bislang haben wir nur den Realzinz <span class="math inline">\(r\)</span> betrachtet. Jetzt gehen wir davon aus, dass Anleihen zum Nominalzinz <span class="math inline">\(i_t\)</span> verzinst werden.</p>
 <p><span class="math display">\[P_{t+1}C_{t+1} \le P_{t+1}w_{t+1}N_{t+1} - P_{t+1}T_{t+1} + (1 + i_t)P_t S_t + P_{t+1}D_{t+1} + P_{t+1}D_{t+1}^I + M_t\]</span></p>
+<p>Der Ausdruck für die Budgetrestriktionen kann vereinfacht werden, wenn man beide Seiten der Ungleichung durch <span class="math inline">\(P\)</span> dividiert</p>
 <p><span class="math display">\[C_t + S_t + \frac{M_t}{P_t} \le w_t N_t - T_t + D_t\]</span></p>
-<p><span class="math display">\[C_{t+1} \le w_{t+1} N_{t+1} - T_{t+1} + (1 + i_t)\frac{P_t}{P_{t+1}} S_t + D_{t+1} + D_{t+1}^I + \frac{M_t}{P_{t+1}}\]</span></p>
+<p><span class="math display">\[C_{t+1} \le w_{t+1} N_{t+1} - T_{t+1} + \underbrace{(1 + i_t)\frac{P_t}{P_{t+1}} S_t}_{=(1+r)} + D_{t+1} + D_{t+1}^I + \frac{M_t}{P_{t+1}}\]</span></p>
+<p>Der Ausdruck <span class="math inline">\((1 + i_t)\frac{P_t}{P_{t+1}} S_t\)</span> beschreibt die reale Verzinsung <span class="math inline">\((1+r_t)S_t\)</span> Dies kann als die <strong>Fischer-Gleichung</strong> geschrieben werden <span class="math display">\[\boxed{1 + r_t = (1 + i_t)\frac{P_t}{P_{t+1}}}\]</span></p>
+<p>bzw. <span class="math display">\[P_{t+1} = \frac{(1 + i_t)P_t}{1 + r_t}\]</span></p>
+<p>Sei <span class="math inline">\(\pi_{t+1}^e\)</span> die erwartete (und in diesem Modell tatsächliche) Inflationsrate: <span class="math display">\[1 + \pi_{t+1}^e = \frac{P_{t+1}}{P_t}\]</span></p>
+<p>Die <strong>Fischer-Gleichung</strong> kann dann geschrieben werden als <span class="math display">\[\boxed{1 + r_t = \frac{1 + i_t}{1 + \pi_{t+1}^e}}\]</span></p>
+<p>Für kleine <span class="math inline">\(x\)</span> gilt <span class="math inline">\(\ln(1 + x) \approx x\)</span></p>
+<p>Daher kann man (näherungsweise) schreiben <span class="math display">\[\boxed{r_t = i_t - \pi_{t+1}^e}\]</span></p>
+<blockquote class="blockquote">
+<p><strong>Der Realzins ist der Nominalzins abzüglich der Inflationsrate</strong></p>
+</blockquote>
+<p>Die Budgetbeschränkung lässt sich unter Berücksichtigung der Fischer-Gleichung schreiben als <span class="math display">\[C_{t+1} \le w_{t+1}N_{t+1} - T_{t+1} + (1 + r_t)S_t + D_{t+1} + D_{t+1}^I + \frac{1 + r_t}{1 + i_t}\frac{M_t}{P_t}\]</span></p>
+<p>Wenn diese Beziehung als Gleichung gilt lässt sich umformulieren <span class="math display">\[S_t = \frac{C_{t+1}}{1 + r_t} - \frac{w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I}{1 + r_t} - \frac{1}{1 + i_t}\frac{M_t}{P_t}\]</span></p>
+<p>Die intertemporale Budgetrestriktion lautet also <span class="math display">\[C_t + \frac{C_{t+1}}{1 + r_t} = w_t N_t - T_t + D_t + \frac{w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I}{1 + r_t} - \frac{i_t}{1 + i_t}\frac{M_t}{P_t}\]</span></p>
+<p>Der Gegenwartswert des Konsums muss also wieder dem Gegenwartswert des verfügbaren Einkommens entsprechen <em>abzüglich der Geldhaltung</em></p>
+<p>Geld entspricht also einem Teil der Ressourcen, die (in <span class="math inline">\(t\)</span>) nicht für Konsum genutzt werden, die aber auch nicht verzinst werden.</p>
+</section>
+<section id="geld-in-der-nutzenfunktion" class="level3" data-number="6.5.3">
+<h3 data-number="6.5.3" class="anchored" data-anchor-id="geld-in-der-nutzenfunktion"><span class="header-section-number">6.5.3</span> Geld in der Nutzenfunktion</h3>
+<p><span class="math display">\[U = u(C_t, 1 - N_t) + v\left(\frac{M_t}{P_t}\right) + \beta u(C_{t+1}, 1 - N_{t+1})\]</span></p>
+<p>Der Haushalt maximiert <span class="math display">\[\max_{C_t, C_{t+1}, N_t, N_{t+1}, M_t} \quad U = u(C_t, 1 - N_t) + v\left(\frac{M_t}{P_t}\right) + \beta u(C_{t+1}, 1 - N_{t+1})\]</span> u.d.N. <span class="math display">\[C_t + \frac{C_{t+1}}{1 + r_t} = w_t N_t - T_t + D_t + \frac{w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I}{1 + r_t} - \frac{i_t}{1 + i_t}\frac{M_t}{P_t}\]</span></p>
+<p>umformulieren…</p>
+<p><span class="math display">\[C_{t+1} = (1 + r_t)\left[w_t N_t - T_t + D_t - C_t\right] + w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I - (1 + r_t)\frac{i_t}{1 + i_t}\frac{M_t}{P_t}\]</span></p>
+<p>… einsetzen …</p>
+<p><span class="math display">\[\begin{aligned}
+\max_{C_t, N_t, N_{t+1}, M_t} \quad U &amp;= u(C_t, 1 - N_t) + v\left(\frac{M_t}{P_t}\right) + \dots \\
+&amp;\dots \beta u\left((1 + r_t)\left[w_t N_t - T_t + D_t - C_t\right] + w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I + (1 + r_t)\frac{i_t}{1 + i_t}\frac{M_t}{P_t}, 1 - N_{t+1}\right)
+\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\frac{\partial U}{\partial C_t} &amp;= u_C(C_t, 1 - N_t) - \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t) = 0 \\
+\frac{\partial U}{\partial N_t} &amp;= -u_L(C_t, 1 - N_t) + \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t)w_t = 0 \\
+\frac{\partial U}{\partial N_{t+1}} &amp;= -u_L(C_{t+1}, 1 - N_{t+1}) + u_C(C_{t+1}, 1 - N_{t+1})w_{t+1} = 0 \\
+\frac{\partial U}{\partial M_t} &amp;= v'\left(\frac{M_t}{P_t}\right)\frac{1}{P_t} - \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t)\frac{i_t}{1 + i_t}\frac{1}{P_t} = 0
+\end{aligned}\]</span></p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">

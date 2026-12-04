@@ -689,7 +689,9 @@ output_path = dot.render("deflation_und_inflationsziel", cleanup=True)
 
 ### Einleitung
 
-- Unser Model kam bislang ohne Geld aus, da Geld keine Funktion hat, die im Modell noch benötigt wird. 
+- Geld wird in der Realität als Vermögen gehalten, um Transaktionen tätigen zu können. Diese sind nicht perfekt vorhersehbar. Daher ist das Halten von Geld praktisch.
+
+- Unser Modell kam bislang ohne Geld aus, da Geld keine Funktion hat, die im Modell noch benötigt wird. 
 
   - Es gibt nur ein (Universal-)Gut. Daher entfällt der Vorteil als Tauschmittel.
   
@@ -697,7 +699,6 @@ output_path = dot.render("deflation_und_inflationsziel", cleanup=True)
   
   - Als Wertaufbewahrungsmittel ebenso nicht.
   
-- Geld wird in der Realität als Vermögen gehalten, um Transaktionen tätigen zu können. Diese sind nicht perfekt vorhersehbar. Daher ist das Halten von Geld praktisch.
 
 - Trick im Model: Wir nehmen an, dass das Halten von Geld in Periode $t$ Nutzen stiftet
 
@@ -721,10 +722,69 @@ $C_t$: Konsum in realen Einheiten (Anzahl der konsumierten Gütereinheiten).
 
 - $T_t$: Steuern in realen Einheiten – Anzahl der Gütereinheiten, die als Steuern an den Staat gezahlt werden müssen.$D_t$: Dividenden in realen Einheiten – Anzahl der Gütereinheiten, die der Haushalt aufgrund seiner Unternehmensbeteiligung als Dividende erhält. 
 
+
+Bislang wurden alle Größen in realen Einheiten angegeben: $C_t$, $r_t$, $I_t$ usw.
+
+Jetzt werden alle Größen in Geld ausgedrückt. Dafür werden die realen Größen mit dem Preisniveau $P_t$ multipliziert. Wenn eine Einheit des Universalguts eine Geldeinheit kostet, gilt $P_t=1$. Wenn es 2 Geldeinheiten kostet, gilt $P_t=2$ usw.
+
 $$P_t C_t + P_t S_t + M_t \le P_t w_t N_t - P_t T_t + P_t D_t$$
+
+Bislang haben wir nur den Realzinz $r$ betrachtet. Jetzt gehen wir davon aus, dass Anleihen zum Nominalzinz $i_t$ verzinst werden. 
 
 $$P_{t+1}C_{t+1} \le P_{t+1}w_{t+1}N_{t+1} - P_{t+1}T_{t+1} + (1 + i_t)P_t S_t + P_{t+1}D_{t+1} + P_{t+1}D_{t+1}^I + M_t$$
 
+Der Ausdruck für die Budgetrestriktionen kann vereinfacht werden, wenn man beide Seiten der Ungleichung durch $P$ dividiert 
+
 $$C_t + S_t + \frac{M_t}{P_t} \le w_t N_t - T_t + D_t$$
 
-$$C_{t+1} \le w_{t+1} N_{t+1} - T_{t+1} + (1 + i_t)\frac{P_t}{P_{t+1}} S_t + D_{t+1} + D_{t+1}^I + \frac{M_t}{P_{t+1}}$$
+$$C_{t+1} \le w_{t+1} N_{t+1} - T_{t+1} + \underbrace{(1 + i_t)\frac{P_t}{P_{t+1}} S_t}_{=(1+r)} + D_{t+1} + D_{t+1}^I + \frac{M_t}{P_{t+1}}$$
+
+Der Ausdruck $(1 + i_t)\frac{P_t}{P_{t+1}} S_t$ beschreibt die reale Verzinsung $(1+r_t)S_t$ Dies kann als die **Fischer-Gleichung** geschrieben werden 
+$$\boxed{1 + r_t = (1 + i_t)\frac{P_t}{P_{t+1}}}$$
+
+bzw. $$P_{t+1} = \frac{(1 + i_t)P_t}{1 + r_t}$$
+
+Sei $\pi_{t+1}^e$ die erwartete (und in diesem Modell tatsächliche) Inflationsrate: $$1 + \pi_{t+1}^e = \frac{P_{t+1}}{P_t}$$
+
+Die **Fischer-Gleichung** kann dann geschrieben werden als $$\boxed{1 + r_t = \frac{1 + i_t}{1 + \pi_{t+1}^e}}$$
+
+Für kleine $x$ gilt $\ln(1 + x) \approx x$
+
+Daher kann man (näherungsweise) schreiben $$\boxed{r_t = i_t - \pi_{t+1}^e}$$
+
+> **Der Realzins ist der Nominalzins abzüglich der Inflationsrate**
+
+Die Budgetbeschränkung lässt sich unter Berücksichtigung der Fischer-Gleichung schreiben als $$C_{t+1} \le w_{t+1}N_{t+1} - T_{t+1} + (1 + r_t)S_t + D_{t+1} + D_{t+1}^I + \frac{1 + r_t}{1 + i_t}\frac{M_t}{P_t}$$
+
+Wenn diese Beziehung als Gleichung gilt lässt sich umformulieren $$S_t = \frac{C_{t+1}}{1 + r_t} - \frac{w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I}{1 + r_t} - \frac{1}{1 + i_t}\frac{M_t}{P_t}$$
+
+Die intertemporale Budgetrestriktion lautet also $$C_t + \frac{C_{t+1}}{1 + r_t} = w_t N_t - T_t + D_t + \frac{w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I}{1 + r_t} - \frac{i_t}{1 + i_t}\frac{M_t}{P_t}$$
+
+Der Gegenwartswert des Konsums muss also wieder dem Gegenwartswert des verfügbaren Einkommens entsprechen *abzüglich der Geldhaltung*
+
+Geld entspricht also einem Teil der Ressourcen, die (in $t$) nicht für Konsum genutzt werden, die aber auch nicht verzinst werden.  
+
+### Geld in der Nutzenfunktion
+
+$$U = u(C_t, 1 - N_t) + v\left(\frac{M_t}{P_t}\right) + \beta u(C_{t+1}, 1 - N_{t+1})$$
+
+Der Haushalt maximiert $$\max_{C_t, C_{t+1}, N_t, N_{t+1}, M_t} \quad U = u(C_t, 1 - N_t) + v\left(\frac{M_t}{P_t}\right) + \beta u(C_{t+1}, 1 - N_{t+1})$$ u.d.N. $$C_t + \frac{C_{t+1}}{1 + r_t} = w_t N_t - T_t + D_t + \frac{w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I}{1 + r_t} - \frac{i_t}{1 + i_t}\frac{M_t}{P_t}$$
+
+
+umformulieren...
+
+$$C_{t+1} = (1 + r_t)\left[w_t N_t - T_t + D_t - C_t\right] + w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I - (1 + r_t)\frac{i_t}{1 + i_t}\frac{M_t}{P_t}$$
+
+... einsetzen ...
+
+$$\begin{aligned}
+\max_{C_t, N_t, N_{t+1}, M_t} \quad U &= u(C_t, 1 - N_t) + v\left(\frac{M_t}{P_t}\right) + \dots \\
+&\dots \beta u\left((1 + r_t)\left[w_t N_t - T_t + D_t - C_t\right] + w_{t+1}N_{t+1} - T_{t+1} + D_{t+1} + D_{t+1}^I + (1 + r_t)\frac{i_t}{1 + i_t}\frac{M_t}{P_t}, 1 - N_{t+1}\right)
+\end{aligned}$$
+
+$$\begin{aligned}
+\frac{\partial U}{\partial C_t} &= u_C(C_t, 1 - N_t) - \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t) = 0 \\
+\frac{\partial U}{\partial N_t} &= -u_L(C_t, 1 - N_t) + \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t)w_t = 0 \\
+\frac{\partial U}{\partial N_{t+1}} &= -u_L(C_{t+1}, 1 - N_{t+1}) + u_C(C_{t+1}, 1 - N_{t+1})w_{t+1} = 0 \\
+\frac{\partial U}{\partial M_t} &= v'\left(\frac{M_t}{P_t}\right)\frac{1}{P_t} - \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t)\frac{i_t}{1 + i_t}\frac{1}{P_t} = 0
+\end{aligned}$$
