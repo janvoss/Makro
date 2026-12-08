@@ -1400,9 +1400,17 @@ Kredit
 \frac{\partial U}{\partial N_{t+1}} &amp;= -u_L(C_{t+1}, 1 - N_{t+1}) + u_C(C_{t+1}, 1 - N_{t+1})w_{t+1} = 0 \\
 \frac{\partial U}{\partial M_t} &amp;= v'\left(\frac{M_t}{P_t}\right)\frac{1}{P_t} - \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t)\frac{i_t}{1 + i_t}\frac{1}{P_t} = 0
 \end{aligned}\]</span></p>
+<blockquote class="blockquote">
+<p>Die ersten drei Bedingungen sind exakt die gleichen wie in unserem Modell ohne Geld in <a href="https://janvoss.github.io/Makro/Mittlere-Frist.html">Abschnitt 4</a>.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>In diesem Rahmen hat Geld keine Auswirkung auf die reale Allokation von Gütern und ist in diesem Sinne neutral.</p>
+</blockquote>
 </section>
 <section id="inflation-nominalzins-realzins-und-geldnachfrage" class="level3" data-number="6.5.4">
 <h3 data-number="6.5.4" class="anchored" data-anchor-id="inflation-nominalzins-realzins-und-geldnachfrage"><span class="header-section-number">6.5.4</span> Inflation, Nominalzins, Realzins und Geldnachfrage</h3>
+<section id="geldnachfrage" class="level4" data-number="6.5.4.1">
+<h4 data-number="6.5.4.1" class="anchored" data-anchor-id="geldnachfrage"><span class="header-section-number">6.5.4.1</span> Geldnachfrage</h4>
 <p>Die <strong>Geldnachfrage</strong> hängt <strong>positiv vom Preisniveau und vom Einkommen</strong> ab. Sie hängt <strong>negativ vom Nominalzins</strong> ab, da eine Anlage in verzinsliche Papiere eine Alternative zur Geldhaltung darstellt.</p>
 <p>Man kann also schreiben <span class="math display">\[\frac{M_t}{P_t}=M^d(\underbrace{i_t}_{-}, \underbrace{Y_t}_{+})\]</span> Mt Die <strong>Geldnachfrage</strong> hängt <strong>positiv vom Preisniveau und vom Einkommen</strong> ab. Sie hängt <strong>negativ vom Nominalzins</strong> ab, da eine Anlage in verzinsliche Papiere eine Alternative zur Geldhaltung darstellt. Dies lässt sich operationalisieren als <span class="math display">\[\frac{M_t}{P_t}=\psi_t i_t^{-b_1} Y_t\]</span></p>
 <p>Unter berücksichtigung der Fischer-Gleichung (<span class="math inline">\(r_t = i_t - \pi_{t+1}^e\)</span>) kann man dies schreiben als <span class="math display">\[\frac{M_t}{P_t} = \psi_t (r_t + \pi_{t+1}^e)^{-b_1} Y_t\]</span></p>
@@ -1414,127 +1422,120 @@ Kredit
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameter definieren (Baseline vs. verändertes Szenario)</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">r =</span> <span class="fl">0.03</span>, <span class="at">pi =</span> <span class="fl">0.02</span>, <span class="at">Y =</span> <span class="dv">100</span>, <span class="at">M_s =</span> <span class="dv">120</span>, <span class="at">psi =</span> <span class="fl">0.3</span>, <span class="at">b1 =</span> <span class="fl">0.5</span>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>curr <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">r =</span> <span class="fl">0.03</span>, <span class="at">pi =</span> <span class="fl">0.02</span>, <span class="at">Y =</span> <span class="dv">140</span>, <span class="at">M_s =</span> <span class="dv">135</span>, <span class="at">psi =</span> <span class="fl">0.3</span>, <span class="at">b1 =</span> <span class="fl">0.5</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Reale Geldnachfrage L_t = psi_t * (r_t + pi^e_{t+1})^(-b_1) * Y_t</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>L_base <span class="ot">&lt;-</span> base<span class="sc">$</span>psi <span class="sc">*</span> (base<span class="sc">$</span>r <span class="sc">+</span> base<span class="sc">$</span>pi)<span class="sc">^</span>(<span class="sc">-</span>base<span class="sc">$</span>b1) <span class="sc">*</span> base<span class="sc">$</span>Y</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>L_curr <span class="ot">&lt;-</span> curr<span class="sc">$</span>psi <span class="sc">*</span> (curr<span class="sc">$</span>r <span class="sc">+</span> curr<span class="sc">$</span>pi)<span class="sc">^</span>(<span class="sc">-</span>curr<span class="sc">$</span>b1) <span class="sc">*</span> curr<span class="sc">$</span>Y</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Gleichgewichtswerte für 1/P_t = L_t / M^s_t</span></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>invP_base <span class="ot">&lt;-</span> L_base <span class="sc">/</span> base<span class="sc">$</span>M_s</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>invP_curr <span class="ot">&lt;-</span> L_curr <span class="sc">/</span> curr<span class="sc">$</span>M_s</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Kurvendaten für inverse Geldnachfrage: 1/P_t = L_t / M_t</span></span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>M_max <span class="ot">&lt;-</span> <span class="dv">280</span></span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>M_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, M_max, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>df_curves <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">M =</span> M_seq, <span class="at">invP =</span> L_base <span class="sc">/</span> M_seq, <span class="at">Zustand =</span> <span class="st">"Baseline"</span>),</span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">M =</span> M_seq, <span class="at">invP =</span> L_curr <span class="sc">/</span> M_seq, <span class="at">Zustand =</span> <span class="st">"Aktuell"</span>)</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>df_eq <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zustand =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Aktuell"</span>),</span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">M_s     =</span> <span class="fu">c</span>(base<span class="sc">$</span>M_s, curr<span class="sc">$</span>M_s),</span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">invP    =</span> <span class="fu">c</span>(invP_base, invP_curr),</span>
-<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">label_y =</span> <span class="fu">c</span>(</span>
-<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sprintf</span>(<span class="st">"(1/P)[0]^'*' == %.2f"</span>, invP_base),</span>
-<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sprintf</span>(<span class="st">"(1/P)[1]^'*' == %.2f"</span>, invP_curr)</span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>y_max <span class="ot">&lt;-</span> <span class="fu">max</span>(df_eq<span class="sc">$</span>invP) <span class="sc">*</span> <span class="fl">2.1</span></span>
-<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Labels am rechten Rand der Kurven</span></span>
-<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>x_lbl <span class="ot">&lt;-</span> M_max <span class="sc">*</span> <span class="fl">0.94</span></span>
-<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>df_lbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">M     =</span> <span class="fu">c</span>(x_lbl, x_lbl),</span>
-<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">invP  =</span> <span class="fu">c</span>(L_base <span class="sc">/</span> x_lbl, L_curr <span class="sc">/</span> x_lbl),</span>
-<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"M[0]^d"</span>, <span class="st">"M[1]^d"</span>),</span>
-<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">col   =</span> <span class="fu">c</span>(<span class="st">"gray45"</span>, <span class="st">"#1f77b4"</span>)</span>
-<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Inverse Geldnachfragekurven</span></span>
-<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(</span>
-<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_curves,</span>
-<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M, <span class="at">y =</span> invP, <span class="at">color =</span> Zustand, <span class="at">linetype =</span> Zustand),</span>
-<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.1</span></span>
-<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Vertikale Geldangebotslinien</span></span>
-<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
-<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">xintercept =</span> base<span class="sc">$</span>M_s,</span>
-<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"gray55"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
-<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
-<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">xintercept =</span> curr<span class="sc">$</span>M_s,</span>
-<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#d62728"</span>, <span class="at">linetype =</span> <span class="st">"solid"</span>, <span class="at">linewidth =</span> <span class="fl">1.1</span></span>
-<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Projektionslinien zur y-Achse</span></span>
-<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_eq,</span>
-<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> invP, <span class="at">xend =</span> M_s, <span class="at">yend =</span> invP),</span>
-<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"gray55"</span>, <span class="st">"#2ca02c"</span>),</span>
-<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="fu">c</span>(<span class="st">"dotted"</span>, <span class="st">"dashed"</span>),</span>
-<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.8</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameter definieren (Baseline vs. verändertes Szenario; M_s bleibt konstant)</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>M_s <span class="ot">&lt;-</span> <span class="dv">120</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">r =</span> <span class="fl">0.03</span>, <span class="at">pi =</span> <span class="fl">0.02</span>, <span class="at">Y =</span> <span class="dv">100</span>, <span class="at">psi =</span> <span class="fl">0.3</span>, <span class="at">b1 =</span> <span class="fl">0.5</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>curr <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">r =</span> <span class="fl">0.03</span>, <span class="at">pi =</span> <span class="fl">0.02</span>, <span class="at">Y =</span> <span class="dv">140</span>, <span class="at">psi =</span> <span class="fl">0.3</span>, <span class="at">b1 =</span> <span class="fl">0.5</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Reale Geldnachfrage L_t = psi_t * (r_t + pi^e_{t+1})^(-b_1) * Y_t</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>L_base <span class="ot">&lt;-</span> base<span class="sc">$</span>psi <span class="sc">*</span> (base<span class="sc">$</span>r <span class="sc">+</span> base<span class="sc">$</span>pi)<span class="sc">^</span>(<span class="sc">-</span>base<span class="sc">$</span>b1) <span class="sc">*</span> base<span class="sc">$</span>Y</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>L_curr <span class="ot">&lt;-</span> curr<span class="sc">$</span>psi <span class="sc">*</span> (curr<span class="sc">$</span>r <span class="sc">+</span> curr<span class="sc">$</span>pi)<span class="sc">^</span>(<span class="sc">-</span>curr<span class="sc">$</span>b1) <span class="sc">*</span> curr<span class="sc">$</span>Y</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Gleichgewichtswerte für 1/P_t = L_t / M^s_t bei konstantem M_s</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>invP_base <span class="ot">&lt;-</span> L_base <span class="sc">/</span> M_s</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>invP_curr <span class="ot">&lt;-</span> L_curr <span class="sc">/</span> M_s</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Kurvendaten für inverse Geldnachfrage: 1/P_t = L_t / M_t</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>M_max <span class="ot">&lt;-</span> <span class="dv">280</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>M_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, M_max, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>df_curves <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">M =</span> M_seq, <span class="at">invP =</span> L_base <span class="sc">/</span> M_seq, <span class="at">Zustand =</span> <span class="st">"Baseline"</span>),</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">M =</span> M_seq, <span class="at">invP =</span> L_curr <span class="sc">/</span> M_seq, <span class="at">Zustand =</span> <span class="st">"Aktuell"</span>)</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>df_eq <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zustand =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Aktuell"</span>),</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">M_s     =</span> <span class="fu">c</span>(M_s, M_s),</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">invP    =</span> <span class="fu">c</span>(invP_base, invP_curr)</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>y_max <span class="ot">&lt;-</span> <span class="fu">max</span>(df_eq<span class="sc">$</span>invP) <span class="sc">*</span> <span class="fl">2.1</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Labels am rechten Rand der Kurven</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>x_lbl <span class="ot">&lt;-</span> M_max <span class="sc">*</span> <span class="fl">0.94</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>df_lbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">M     =</span> <span class="fu">c</span>(x_lbl, x_lbl),</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">invP  =</span> <span class="fu">c</span>(L_base <span class="sc">/</span> x_lbl, L_curr <span class="sc">/</span> x_lbl),</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"M[0]^d"</span>, <span class="st">"M[1]^d"</span>),</span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">col   =</span> <span class="fu">c</span>(<span class="st">"gray45"</span>, <span class="st">"#1f77b4"</span>)</span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Inverse Geldnachfragekurven</span></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_curves,</span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M, <span class="at">y =</span> invP, <span class="at">color =</span> Zustand, <span class="at">linetype =</span> Zustand),</span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.1</span></span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Eine feste vertikale Geldangebotslinie</span></span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">xintercept =</span> M_s,</span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#d62728"</span>, <span class="at">linetype =</span> <span class="st">"solid"</span>, <span class="at">linewidth =</span> <span class="fl">1.1</span></span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Projektionslinien zur y-Achse</span></span>
+<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_eq,</span>
+<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> invP, <span class="at">xend =</span> M_s, <span class="at">yend =</span> invP),</span>
+<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"gray55"</span>, <span class="st">"#2ca02c"</span>),</span>
+<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="fu">c</span>(<span class="st">"dotted"</span>, <span class="st">"dashed"</span>),</span>
+<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.8</span></span>
+<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Gleichgewichtspunkte</span></span>
+<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_eq,</span>
+<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M_s, <span class="at">y =</span> invP),</span>
+<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"gray45"</span>, <span class="st">"#2ca02c"</span>),</span>
+<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.2</span></span>
 <span id="cb11-68"><a href="#cb11-68" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-69"><a href="#cb11-69" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Gleichgewichtspunkte</span></span>
-<span id="cb11-70"><a href="#cb11-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
-<span id="cb11-71"><a href="#cb11-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_eq,</span>
-<span id="cb11-72"><a href="#cb11-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M_s, <span class="at">y =</span> invP),</span>
-<span id="cb11-73"><a href="#cb11-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"gray45"</span>, <span class="st">"#2ca02c"</span>),</span>
-<span id="cb11-74"><a href="#cb11-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.2</span></span>
+<span id="cb11-69"><a href="#cb11-69" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Gleichgewichtswerte an der y-Achse</span></span>
+<span id="cb11-70"><a href="#cb11-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb11-71"><a href="#cb11-71" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text"</span>,</span>
+<span id="cb11-72"><a href="#cb11-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="dv">3</span>, <span class="at">y =</span> invP_base,</span>
+<span id="cb11-73"><a href="#cb11-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"(1/P)[0]^'*' == %.2f"</span>, invP_base),</span>
+<span id="cb11-74"><a href="#cb11-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">color =</span> <span class="st">"gray40"</span>, <span class="at">size =</span> <span class="fl">3.5</span></span>
 <span id="cb11-75"><a href="#cb11-75" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-76"><a href="#cb11-76" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Gleichgewichtswerte an der y-Achse</span></span>
-<span id="cb11-77"><a href="#cb11-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
-<span id="cb11-78"><a href="#cb11-78" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text"</span>,</span>
-<span id="cb11-79"><a href="#cb11-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="dv">3</span>, <span class="at">y =</span> invP_base,</span>
-<span id="cb11-80"><a href="#cb11-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"(1/P)[0]^'*' == %.2f"</span>, invP_base),</span>
-<span id="cb11-81"><a href="#cb11-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">color =</span> <span class="st">"gray40"</span>, <span class="at">size =</span> <span class="fl">3.5</span></span>
-<span id="cb11-82"><a href="#cb11-82" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-83"><a href="#cb11-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
-<span id="cb11-84"><a href="#cb11-84" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text"</span>,</span>
-<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="dv">3</span>, <span class="at">y =</span> invP_curr,</span>
-<span id="cb11-86"><a href="#cb11-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"(1/P)[1]^'*' == %.2f"</span>, invP_curr),</span>
-<span id="cb11-87"><a href="#cb11-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">color =</span> <span class="st">"#1b7837"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.8</span></span>
-<span id="cb11-88"><a href="#cb11-88" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-89"><a href="#cb11-89" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Kurven- und Angebotsbeschriftungen</span></span>
-<span id="cb11-90"><a href="#cb11-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
-<span id="cb11-91"><a href="#cb11-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_lbl,</span>
-<span id="cb11-92"><a href="#cb11-92" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M, <span class="at">y =</span> invP, <span class="at">label =</span> label),</span>
-<span id="cb11-93"><a href="#cb11-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> df_lbl<span class="sc">$</span>col, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.6</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="fl">3.8</span></span>
-<span id="cb11-94"><a href="#cb11-94" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-95"><a href="#cb11-95" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
-<span id="cb11-96"><a href="#cb11-96" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text"</span>,</span>
-<span id="cb11-97"><a href="#cb11-97" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> curr<span class="sc">$</span>M_s, <span class="at">y =</span> y_max <span class="sc">*</span> <span class="fl">0.95</span>,</span>
-<span id="cb11-98"><a href="#cb11-98" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"M[1]^s"</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"#d62728"</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.8</span></span>
-<span id="cb11-99"><a href="#cb11-99" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-100"><a href="#cb11-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
-<span id="cb11-101"><a href="#cb11-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
-<span id="cb11-102"><a href="#cb11-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="st">"gray55"</span>, <span class="st">"Aktuell"</span> <span class="ot">=</span> <span class="st">"#1f77b4"</span>)</span>
-<span id="cb11-103"><a href="#cb11-103" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-104"><a href="#cb11-104" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(</span>
-<span id="cb11-105"><a href="#cb11-105" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
-<span id="cb11-106"><a href="#cb11-106" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="st">"dashed"</span>, <span class="st">"Aktuell"</span> <span class="ot">=</span> <span class="st">"solid"</span>)</span>
-<span id="cb11-107"><a href="#cb11-107" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-108"><a href="#cb11-108" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, M_max), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, y_max), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb11-109"><a href="#cb11-109" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb11-110"><a href="#cb11-110" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Geldmarkt: Inverse Geldnachfrage &amp; Geldangebot"</span>,</span>
-<span id="cb11-111"><a href="#cb11-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">sprintf</span>(</span>
-<span id="cb11-112"><a href="#cb11-112" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Baseline: r = %.2f, pi^e = %.2f, Y = %.0f, M^s = %.0f | Aktuell: r = %.2f, pi^e = %.2f, Y = %.0f, M^s = %.0f"</span>,</span>
-<span id="cb11-113"><a href="#cb11-113" aria-hidden="true" tabindex="-1"></a>      base<span class="sc">$</span>r, base<span class="sc">$</span>pi, base<span class="sc">$</span>Y, base<span class="sc">$</span>M_s, curr<span class="sc">$</span>r, curr<span class="sc">$</span>pi, curr<span class="sc">$</span>Y, curr<span class="sc">$</span>M_s</span>
-<span id="cb11-114"><a href="#cb11-114" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb11-115"><a href="#cb11-115" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Nominale Geldmenge "</span> <span class="sc">*</span> M[t]),</span>
-<span id="cb11-116"><a href="#cb11-116" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Geldwert "</span> <span class="sc">*</span> <span class="dv">1</span> <span class="sc">/</span> P[t])</span>
-<span id="cb11-117"><a href="#cb11-117" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-118"><a href="#cb11-118" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb11-119"><a href="#cb11-119" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb11-120"><a href="#cb11-120" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb11-121"><a href="#cb11-121" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"top"</span>,</span>
-<span id="cb11-122"><a href="#cb11-122" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
-<span id="cb11-123"><a href="#cb11-123" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-76"><a href="#cb11-76" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb11-77"><a href="#cb11-77" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text"</span>,</span>
+<span id="cb11-78"><a href="#cb11-78" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="dv">3</span>, <span class="at">y =</span> invP_curr,</span>
+<span id="cb11-79"><a href="#cb11-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"(1/P)[1]^'*' == %.2f"</span>, invP_curr),</span>
+<span id="cb11-80"><a href="#cb11-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">color =</span> <span class="st">"#1b7837"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.8</span></span>
+<span id="cb11-81"><a href="#cb11-81" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-82"><a href="#cb11-82" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Kurven- und Angebotsbeschriftung</span></span>
+<span id="cb11-83"><a href="#cb11-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb11-84"><a href="#cb11-84" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_lbl,</span>
+<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M, <span class="at">y =</span> invP, <span class="at">label =</span> label),</span>
+<span id="cb11-86"><a href="#cb11-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> df_lbl<span class="sc">$</span>col, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.6</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="fl">3.8</span></span>
+<span id="cb11-87"><a href="#cb11-87" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-88"><a href="#cb11-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb11-89"><a href="#cb11-89" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text"</span>,</span>
+<span id="cb11-90"><a href="#cb11-90" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> M_s, <span class="at">y =</span> y_max <span class="sc">*</span> <span class="fl">0.95</span>,</span>
+<span id="cb11-91"><a href="#cb11-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"M^s"</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"#d62728"</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.8</span></span>
+<span id="cb11-92"><a href="#cb11-92" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-93"><a href="#cb11-93" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
+<span id="cb11-94"><a href="#cb11-94" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb11-95"><a href="#cb11-95" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="st">"gray55"</span>, <span class="st">"Aktuell"</span> <span class="ot">=</span> <span class="st">"#1f77b4"</span>)</span>
+<span id="cb11-96"><a href="#cb11-96" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-97"><a href="#cb11-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(</span>
+<span id="cb11-98"><a href="#cb11-98" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb11-99"><a href="#cb11-99" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="st">"dashed"</span>, <span class="st">"Aktuell"</span> <span class="ot">=</span> <span class="st">"solid"</span>)</span>
+<span id="cb11-100"><a href="#cb11-100" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-101"><a href="#cb11-101" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, M_max), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, y_max), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb11-102"><a href="#cb11-102" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb11-103"><a href="#cb11-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Geldmarkt: Inverse Geldnachfrage &amp; konstantes Geldangebot"</span>,</span>
+<span id="cb11-104"><a href="#cb11-104" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">sprintf</span>(</span>
+<span id="cb11-105"><a href="#cb11-105" aria-hidden="true" tabindex="-1"></a>      <span class="st">"M^s = %.0f | Baseline: r = %.2f, pi^e = %.2f, Y = %.0f | Aktuell: r = %.2f, pi^e = %.2f, Y = %.0f"</span>,</span>
+<span id="cb11-106"><a href="#cb11-106" aria-hidden="true" tabindex="-1"></a>      M_s, base<span class="sc">$</span>r, base<span class="sc">$</span>pi, base<span class="sc">$</span>Y, curr<span class="sc">$</span>r, curr<span class="sc">$</span>pi, curr<span class="sc">$</span>Y</span>
+<span id="cb11-107"><a href="#cb11-107" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb11-108"><a href="#cb11-108" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Nominale Geldmenge "</span> <span class="sc">*</span> M[t]),</span>
+<span id="cb11-109"><a href="#cb11-109" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Geldwert "</span> <span class="sc">*</span> <span class="dv">1</span> <span class="sc">/</span> P[t])</span>
+<span id="cb11-110"><a href="#cb11-110" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-111"><a href="#cb11-111" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_light</span>() <span class="sc">+</span></span>
+<span id="cb11-112"><a href="#cb11-112" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb11-113"><a href="#cb11-113" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb11-114"><a href="#cb11-114" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"top"</span>,</span>
+<span id="cb11-115"><a href="#cb11-115" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb11-116"><a href="#cb11-116" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1546,6 +1547,19 @@ Kredit
 </div>
 </div>
 <p><a href="https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgK60ABAB4AtJIBm1CQBMAClADmcdiMmTStUtTgaIcarrABxCypgsA1qUkAySbeoqA7nEYv2AEYAejUBREkASQgANz9OOA87aAJuBWZtRzFGOKEwAVw9SSLOWhU4ehYAGShWIjFSXQh9fVLyysYzCyaWlu4AFisAQWcxCxNJDWZ4ckY8gqLezjpyxmjUBqs5vGKwLDgoagAvPk5JdkYAfVJwvNxJGD5JAF5JAAYMN8D7hwAPF-eGECAFZ7jFDmMAR83gBme6ccioKGfN7AhbNXqSZZlPzrTZ5VC0O67ACijG8LHI5CiECUUEMJHOhIAenBLiBSABqQIAX1uO0ezVe0LePyg-2FQNBknBykSkreACZ4YjkW9UejMViVriIBtGnkAJrEvL7Q5wM4kviOIgweDNdiG678n5PV7A0UPcUAxXqsEQ+WSQJ+rGq92azHY1Z4g1gACyl04JpsdigEG09CIATjzM4zsQxMFAI9YolkkVJZlAYBgV9KrgSPDhQxvW4jHYEdbgzyAHU4EY-Ik40RytRqKgWLA4LN5s2tVHdfqrKhSsmAMqOQ60PxidOcCfTad+JmlfOFt2A75esuBT7+uXIuGhhtqtFzyM6tZ6-FgeiBZMAFqnBYUAIrQJykAAJwE9CXIELoPBeHxXn8NZ3lWD6StKCIvgqb6LC0UAEAyEAAEINKQJBbBa07JkMYgKJIpGgRYfCJEc2QAD8EI4CSkEcFDzARnbFC2Xp8F0lgEfoqDUFmADyDRLnkMAkHArBxk405qHJpDEtw-aaNwLivHkwK+qgvyztJMp+JUhgwAAKnAvykIppDKWAcAAI4AGoBkm+TCUUwgQKFIgJDkx5yIou7EbQVF8Pq9z1B5DTwhapQkAIkggEURQAMRMSxdDmLIUxTjOGKVAkMjyHQCIXGqT6EmqyqSIaNYhgmZyvLWnorlIkpPn+yJovlGJEPQkVxCScRkOwSUNAAJIwNGkPceViWIqAqPScBrp+MZcJlCUQPceTbPekKvDVcCraFvQ7Xt5CHTiX5LgknBZeduyEsSso3ZId3LYSj0tM9+1vdG36NF9P0XWAxo7IDgYg4a4P6JDr1HbDJ3fWdiM9QD1a3Sxy09ZjkjYwduOfadJCI4NJOYcD5ODVTNPQ4umzw4Tux-izQMg3+4N8hN+ipfqy2qeYGlaaQOlZnVkhrRAqxK40W29EVAGQdwJiMBEZoTJ4KgpGkGSJFU1wAoNtsAFTnFcLicpILJshy3J8sy7CyLB8GSE7Tp6WJNt3SrIODUH5wg4wkhu1HtACL7-vk6LMfowRNsENk8cxUtpCg6UMeLbDq0J5Iheg8nqfVxnTvV8aYkEUV1gmLQqTaN4nfGZwvj+IkCicfHIRqLbrw2y4wSSDmeah70fAxOPEcxeHLGSDPIPE2JS-j7njD5-IOd55vVflzvvSt5IQypAkEB0I8pBnO4faD-Qg69+ca6kJSkgAHzvEkL4bQzQQgJhuARBMqEYqKgABxvCgYmHyKsEjeXYNKaB4p7gmHTKQbgGBUoAn6OqKm19ohxEYLVM2Ft0haDgFkKKEAIhjwnpIKeZ8IEET3pcA+cRLir2PgIjeM8eo+W4bEfe2R+EHyPuw3hp9RHIO8gRa+a4+CxCIGORI8kP6ME0GrASigR6SBUNuSQrBZC324LVdgRBGDbjINufwkg0ymIoB4DuXc4A91SOQMKBFWCXBgfIP47ACBl2XsIhI9weGyIEDlJ2ioMCKlUWJIqmtZBrmnDtc4zFapYCpgedgDh46vAidKaUT5FQJIIrJLM7AAByQx7i-EfgCCJnosG-AKBY9p5T2CeiCX8ESmI2lQHoACFyqA1oEyonkRpto+DmiSF4e02hdgxzjMAUgABdUZvRWDUAmVM34MyGYQCsGbAeLg8gx0CGfNQOz9nvi1OJIUuwzalOcBECh8REg0KIpbehbhVl7XTBULMdwbItAIC5DAxzJl9RSfcOFvwMAOAvLeEapBWAAjyNQISYkDFlHCVo-FYADG1DgXA4k1BcUUpUFmcgKgiVX3SUGDAxUEilTgLIAA0tIjx7BtAIgcakCw09JBUrEFTXlnB2BiO8rEyRCiorRLgKi8lplKXMFYMCYEdLvAqB9DghlrwakEQmby9gMQATb0TFq6gFKqX6sNTsagxrTWSHpXii1ZCOVqEYEQAAVgwki2IIDmPcGoXczhjHx3yaxcwBEEiaHtM-QZKqol3XuA6zg2aV4sSdS6vVBq6XmskE+T1JrkXjTEqgIgfBM35sLRq+4qBUg1gAGwlp1a6-o7rUUuTQvW3o5BXLsHajw3NPqJkWF6liGZzaFBWCCKEAQDtLhvABAAUhSQoYkM6WIHJaI2xdT4oAqBDVCPtuwB2IJ2Gi5EABOMdLRr7JJvqMcYiRBVMPOAoFg9BaCaDPiobI3ijhEFAXKtiCqlVtr4WyWRd68gFUCAoAA7Fh+g-QjW1vLBgd9+hrVsVtQCauPU0NgAKiobtiosPwIIz6YjAadaTGDWG5wZ1I3RsmHGlww945QB-dos47d+zeN8cZVNcB00UEzZ6OJecVXS2o+fKJqHJDEGdTqgqioCBQCVAQCtfryw4K9ciuBRSm1kAVVRx1mmpGHw7V2vqL6aMGaMyZ4kz7rNUwnY0adqrtOIoXQCfcDiyCrryOusIW6HmvH3YqQ9OwVOH1PTJIgF77hXpvcKLzgR6BYbgTCLDxIFAkBMhZnTI7kUajSRx-980P6cFSA4hQpBdygNcTAVWcA-EeKwGmE17AP5SDjD6btJHJC-EuNQegzqYrdJjh8F9+GxJBfYPNxb1B7jr1qjPXbS2cHzuoIu6ZsyfqKuAG8XZzIVC9PPTWGjA73WBZco0E7+35GyLPj9s7H8LunPOXMy52zAgPaex2nLAIny6YpRh7DuH8M7Cq2QH0n3J2OYLRY4J3onbrelOFkHrwrsXNu1D3Mz24evH6F5+jjHmPo+q1jprLQipVHkxQcoBETCgJUFYSiy6jJ6TwDC3oAvecdKsH8qhALkhAroRs9gonuvjGEDsPIZs0wZmVmrsT1AtevLeWbq+YAk28vODmFQ277hz23Sbz5XjuDd17gEdXYwxxa6y7C7VOmrDI5w3h5MdGGNMdpdr3VtRy3R+88Zwz1kxJvN9bLq8V52rNL9zJdzgfmn3AL5IIvgQX0559VZwPyTpTV-uFnoY5f6BgZ1d4Xg5A-P1cBG+sW4MihSxWj5fycozgxTVqsZyk7tYtEO4kGKUcS5O3G+TeOid2a1z9iLQOTss5hzVXI6u0dF-VxX+faWYM67lwbqflazd2WL1VYI+REct7k0vi0DLciT6HzPrjjn+gi21QxQPIzzHoJAEQuZyLAHOZ75-5LrRakCxYp67BW5sQRCSAmyK5eC0JWw24brbp7oHr6AAA++g1yfgAQY8Ag+ByWGAMIjEkgJBnG-YnAUacQUAYgkw1Bkg+6dBQgIgIwGuY4aB6BBwpsSuqQKuiQiqeBSW3BhBDBpBdgNy5wlBcEBBdBxB-+a0tALBtAbBHB48shPBaWpu+gM+bas6ABmqf2qm0B2mEBwUGI4sEAPIIgEUvA-AQw6A7AEgAIEgGUUUZSWIfglCoUYAPIuyQAA">Interaktive Grafik zu Geldnachfrage und Preisniveau</a></p>
+</section>
+<section id="veränderung-von-geldmenge-und-preisniveau" class="level4" data-number="6.5.4.2">
+<h4 data-number="6.5.4.2" class="anchored" data-anchor-id="veränderung-von-geldmenge-und-preisniveau"><span class="header-section-number">6.5.4.2</span> Veränderung von Geldmenge und Preisniveau</h4>
+<p>Wir können die Gelfnachfragegleihung logarithmieren…</p>
+<p><span class="math display">\[\ln M_t - \ln P_t = \ln \psi_t - b_1 \ln i_t + \ln Y_t\]</span> Analog für <span class="math inline">\(t+1\)</span> und dann einen Ausdruck für die Wachstumsrate der Geldmenge bilden. Nehmen wir an, dass <span class="math inline">\(\psi\)</span> und <span class="math inline">\(i\)</span> kurzfristig konstant sind</p>
+<p><span class="math display">\[\ln M_t - \ln M_{t-1} = \ln P_t - \ln P_{t-1} + \underbrace{\ln \psi_t - \ln \psi_{t-1}}_{=0} - \underbrace{b_1 (\ln i_t - \ln i_{t-1})}_{=0} + (\ln Y_t - \ln Y_{t-1})\]</span> <span class="math display">\[g_t^M = \pi_t + g_t^Y\]</span> bzw. <span class="math display">\[\pi_t = g_t^M - g_t^Y\]</span></p>
+<blockquote class="blockquote">
+<p>Inflation entsteht also, wenn die Geldmenge stärker Wächst als die Gütermenge</p>
+</blockquote>
+<p>Dies können wir mit der Quantitätsgleichung von oben verknüpfen.</p>
+<p><span class="math display">\[M_t V_t = P_t Y_t\]</span></p>
+<p>mit <span class="math display">\[V_t^{-1} = \psi_t i_t^{-b_1}\]</span></p>
+<p>Entspricht das dem Ausdruck <span class="math display">\[\frac{M_t}{P_t}=\psi_t i_t^{-b_1} Y_t\]</span></p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
@@ -1553,6 +1567,7 @@ Kredit
 Deutsche Bundesbank. (2017). Die Rolle von Banken, Nichtbanken und Zentralbank im Geldschöpfungsprozess. <em>Deutsche Bundesbank, Monatsbericht</em>, April. Jg., S. 15–36.
 </div>
 </div>
+</section>
 </section>
 </section>
 

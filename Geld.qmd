@@ -789,7 +789,15 @@ $$\begin{aligned}
 \frac{\partial U}{\partial M_t} &= v'\left(\frac{M_t}{P_t}\right)\frac{1}{P_t} - \beta u_C(C_{t+1}, 1 - N_{t+1})(1 + r_t)\frac{i_t}{1 + i_t}\frac{1}{P_t} = 0
 \end{aligned}$$
 
+
+> Die ersten drei Bedingungen sind exakt die gleichen wie in unserem Modell ohne Geld in [Abschnitt 4](https://janvoss.github.io/Makro/Mittlere-Frist.html). 
+
+
+> In diesem Rahmen hat Geld keine Auswirkung auf die reale Allokation von Gütern und ist in diesem Sinne neutral.
+
 ### Inflation, Nominalzins, Realzins und Geldnachfrage
+
+#### Geldnachfrage
 
 Die **Geldnachfrage** hängt **positiv vom Preisniveau und vom Einkommen** ab. Sie hängt **negativ vom Nominalzins** ab, da eine Anlage in verzinsliche Papiere eine Alternative zur Geldhaltung darstellt. 
 
@@ -813,17 +821,18 @@ Daraus kann mir die folgende Geldnachfragefunktion zeichnen und gemeinsam mit de
 
 library(ggplot2)
 
-# Parameter definieren (Baseline vs. verändertes Szenario)
-base <- list(r = 0.03, pi = 0.02, Y = 100, M_s = 120, psi = 0.3, b1 = 0.5)
-curr <- list(r = 0.03, pi = 0.02, Y = 140, M_s = 135, psi = 0.3, b1 = 0.5)
+# Parameter definieren (Baseline vs. verändertes Szenario; M_s bleibt konstant)
+M_s <- 120
+base <- list(r = 0.03, pi = 0.02, Y = 100, psi = 0.3, b1 = 0.5)
+curr <- list(r = 0.03, pi = 0.02, Y = 140, psi = 0.3, b1 = 0.5)
 
 # Reale Geldnachfrage L_t = psi_t * (r_t + pi^e_{t+1})^(-b_1) * Y_t
 L_base <- base$psi * (base$r + base$pi)^(-base$b1) * base$Y
 L_curr <- curr$psi * (curr$r + curr$pi)^(-curr$b1) * curr$Y
 
-# Gleichgewichtswerte für 1/P_t = L_t / M^s_t
-invP_base <- L_base / base$M_s
-invP_curr <- L_curr / curr$M_s
+# Gleichgewichtswerte für 1/P_t = L_t / M^s_t bei konstantem M_s
+invP_base <- L_base / M_s
+invP_curr <- L_curr / M_s
 
 # Kurvendaten für inverse Geldnachfrage: 1/P_t = L_t / M_t
 M_max <- 280
@@ -836,12 +845,8 @@ df_curves <- rbind(
 
 df_eq <- data.frame(
   Zustand = c("Baseline", "Aktuell"),
-  M_s     = c(base$M_s, curr$M_s),
-  invP    = c(invP_base, invP_curr),
-  label_y = c(
-    sprintf("(1/P)[0]^'*' == %.2f", invP_base),
-    sprintf("(1/P)[1]^'*' == %.2f", invP_curr)
-  )
+  M_s     = c(M_s, M_s),
+  invP    = c(invP_base, invP_curr)
 )
 
 y_max <- max(df_eq$invP) * 2.1
@@ -862,13 +867,9 @@ ggplot() +
     aes(x = M, y = invP, color = Zustand, linetype = Zustand),
     linewidth = 1.1
   ) +
-  # Vertikale Geldangebotslinien
+  # Eine feste vertikale Geldangebotslinie
   geom_vline(
-    xintercept = base$M_s,
-    color = "gray55", linetype = "dashed", linewidth = 0.9
-  ) +
-  geom_vline(
-    xintercept = curr$M_s,
+    xintercept = M_s,
     color = "#d62728", linetype = "solid", linewidth = 1.1
   ) +
   # Projektionslinien zur y-Achse
@@ -899,7 +900,7 @@ ggplot() +
     label = sprintf("(1/P)[1]^'*' == %.2f", invP_curr),
     parse = TRUE, hjust = 0, vjust = -0.5, color = "#1b7837", fontface = "bold", size = 3.8
   ) +
-  # Kurven- und Angebotsbeschriftungen
+  # Kurven- und Angebotsbeschriftung
   geom_text(
     data = df_lbl,
     aes(x = M, y = invP, label = label),
@@ -907,8 +908,8 @@ ggplot() +
   ) +
   annotate(
     "text",
-    x = curr$M_s, y = y_max * 0.95,
-    label = "M[1]^s", parse = TRUE, color = "#d62728", hjust = -0.3, fontface = "bold", size = 3.8
+    x = M_s, y = y_max * 0.95,
+    label = "M^s", parse = TRUE, color = "#d62728", hjust = -0.3, fontface = "bold", size = 3.8
   ) +
   scale_color_manual(
     name = NULL,
@@ -920,15 +921,15 @@ ggplot() +
   ) +
   coord_cartesian(xlim = c(0, M_max), ylim = c(0, y_max), expand = FALSE) +
   labs(
-    title = "Geldmarkt: Inverse Geldnachfrage & Geldangebot",
+    title = "Geldmarkt: Inverse Geldnachfrage & konstantes Geldangebot",
     subtitle = sprintf(
-      "Baseline: r = %.2f, pi^e = %.2f, Y = %.0f, M^s = %.0f | Aktuell: r = %.2f, pi^e = %.2f, Y = %.0f, M^s = %.0f",
-      base$r, base$pi, base$Y, base$M_s, curr$r, curr$pi, curr$Y, curr$M_s
+      "M^s = %.0f | Baseline: r = %.2f, pi^e = %.2f, Y = %.0f | Aktuell: r = %.2f, pi^e = %.2f, Y = %.0f",
+      M_s, base$r, base$pi, base$Y, curr$r, curr$pi, curr$Y
     ),
     x = expression("Nominale Geldmenge " * M[t]),
     y = expression("Geldwert " * 1 / P[t])
   ) +
-  theme_minimal(base_size = 12) +
+  theme_light() +
   theme(
     panel.grid.minor = element_blank(),
     legend.position = "top",
@@ -940,6 +941,22 @@ ggplot() +
 [Interaktive Grafik zu Geldnachfrage und Preisniveau](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgK60ABAB4AtJIBm1CQBMAClADmcdiMmTStUtTgaIcarrABxCypgsA1qUkAySbeoqA7nEYv2AEYAejUBREkASQgANz9OOA87aAJuBWZtRzFGOKEwAVw9SSLOWhU4ehYAGShWIjFSXQh9fVLyysYzCyaWlu4AFisAQWcxCxNJDWZ4ckY8gqLezjpyxmjUBqs5vGKwLDgoagAvPk5JdkYAfVJwvNxJGD5JAF5JAAYMN8D7hwAPF-eGECAFZ7jFDmMAR83gBme6ccioKGfN7AhbNXqSZZlPzrTZ5VC0O67ACijG8LHI5CiECUUEMJHOhIAenBLiBSABqQIAX1uO0ezVe0LePyg-2FQNBknBykSkreACZ4YjkW9UejMViVriIBtGnkAJrEvL7Q5wM4kviOIgweDNdiG678n5PV7A0UPcUAxXqsEQ+WSQJ+rGq92azHY1Z4g1gACyl04JpsdigEG09CIATjzM4zsQxMFAI9YolkkVJZlAYBgV9KrgSPDhQxvW4jHYEdbgzyAHU4EY-Ik40RytRqKgWLA4LN5s2tVHdfqrKhSsmAMqOQ60PxidOcCfTad+JmlfOFt2A75esuBT7+uXIuGhhtqtFzyM6tZ6-FgeiBZMAFqnBYUAIrQJykAAJwE9CXIELoPBeHxXn8NZ3lWD6StKCIvgqb6LC0UAEAyEAAEINKQJBbBa07JkMYgKJIpGgRYfCJEc2QAD8EI4CSkEcFDzARnbFC2Xp8F0lgEfoqDUFmADyDRLnkMAkHArBxk405qHJpDEtw-aaNwLivHkwK+qgvyztJMp+JUhgwAAKnAvykIppDKWAcAAI4AGoBkm+TCUUwgQKFIgJDkx5yIou7EbQVF8Pq9z1B5DTwhapQkAIkggEURQAMRMSxdDmLIUxTjOGKVAkMjyHQCIXGqT6EmqyqSIaNYhgmZyvLWnorlIkpPn+yJovlGJEPQkVxCScRkOwSUNAAJIwNGkPceViWIqAqPScBrp+MZcJlCUQPceTbPekKvDVcCraFvQ7Xt5CHTiX5LgknBZeduyEsSso3ZId3LYSj0tM9+1vdG36NF9P0XWAxo7IDgYg4a4P6JDr1HbDJ3fWdiM9QD1a3Sxy09ZjkjYwduOfadJCI4NJOYcD5ODVTNPQ4umzw4Tux-izQMg3+4N8hN+ipfqy2qeYGlaaQOlZnVkhrRAqxK40W29EVAGQdwJiMBEZoTJ4KgpGkGSJFU1wAoNtsAFTnFcLicpILJshy3J8sy7CyLB8GSE7Tp6WJNt3SrIODUH5wg4wkhu1HtACL7-vk6LMfowRNsENk8cxUtpCg6UMeLbDq0J5Iheg8nqfVxnTvV8aYkEUV1gmLQqTaN4nfGZwvj+IkCicfHIRqLbrw2y4wSSDmeah70fAxOPEcxeHLGSDPIPE2JS-j7njD5-IOd55vVflzvvSt5IQypAkEB0I8pBnO4faD-Qg69+ca6kJSkgAHzvEkL4bQzQQgJhuARBMqEYqKgABxvCgYmHyKsEjeXYNKaB4p7gmHTKQbgGBUoAn6OqKm19ohxEYLVM2Ft0haDgFkKKEAIhjwnpIKeZ8IEET3pcA+cRLir2PgIjeM8eo+W4bEfe2R+EHyPuw3hp9RHIO8gRa+a4+CxCIGORI8kP6ME0GrASigR6SBUNuSQrBZC324LVdgRBGDbjINufwkg0ymIoB4DuXc4A91SOQMKBFWCXBgfIP47ACBl2XsIhI9weGyIEDlJ2ioMCKlUWJIqmtZBrmnDtc4zFapYCpgedgDh46vAidKaUT5FQJIIrJLM7AAByQx7i-EfgCCJnosG-AKBY9p5T2CeiCX8ESmI2lQHoACFyqA1oEyonkRpto+DmiSF4e02hdgxzjMAUgABdUZvRWDUAmVM34MyGYQCsGbAeLg8gx0CGfNQOz9nvi1OJIUuwzalOcBECh8REg0KIpbehbhVl7XTBULMdwbItAIC5DAxzJl9RSfcOFvwMAOAvLeEapBWAAjyNQISYkDFlHCVo-FYADG1DgXA4k1BcUUpUFmcgKgiVX3SUGDAxUEilTgLIAA0tIjx7BtAIgcakCw09JBUrEFTXlnB2BiO8rEyRCiorRLgKi8lplKXMFYMCYEdLvAqB9DghlrwakEQmby9gMQATb0TFq6gFKqX6sNTsagxrTWSHpXii1ZCOVqEYEQAAVgwki2IIDmPcGoXczhjHx3yaxcwBEEiaHtM-QZKqol3XuA6zg2aV4sSdS6vVBq6XmskE+T1JrkXjTEqgIgfBM35sLRq+4qBUg1gAGwlp1a6-o7rUUuTQvW3o5BXLsHajw3NPqJkWF6liGZzaFBWCCKEAQDtLhvABAAUhSQoYkM6WIHJaI2xdT4oAqBDVCPtuwB2IJ2Gi5EABOMdLRr7JJvqMcYiRBVMPOAoFg9BaCaDPiobI3ijhEFAXKtiCqlVtr4WyWRd68gFUCAoAA7Fh+g-QjW1vLBgd9+hrVsVtQCauPU0NgAKiobtiosPwIIz6YjAadaTGDWG5wZ1I3RsmHGlww945QB-dos47d+zeN8cZVNcB00UEzZ6OJecVXS2o+fKJqHJDEGdTqgqioCBQCVAQCtfryw4K9ciuBRSm1kAVVRx1mmpGHw7V2vqL6aMGaMyZ4kz7rNUwnY0adqrtOIoXQCfcDiyCrryOusIW6HmvH3YqQ9OwVOH1PTJIgF77hXpvcKLzgR6BYbgTCLDxIFAkBMhZnTI7kUajSRx-980P6cFSA4hQpBdygNcTAVWcA-EeKwGmE17AP5SDjD6btJHJC-EuNQegzqYrdJjh8F9+GxJBfYPNxb1B7jr1qjPXbS2cHzuoIu6ZsyfqKuAG8XZzIVC9PPTWGjA73WBZco0E7+35GyLPj9s7H8LunPOXMy52zAgPaex2nLAIny6YpRh7DuH8M7Cq2QH0n3J2OYLRY4J3onbrelOFkHrwrsXNu1D3Mz24evH6F5+jjHmPo+q1jprLQipVHkxQcoBETCgJUFYSiy6jJ6TwDC3oAvecdKsH8qhALkhAroRs9gonuvjGEDsPIZs0wZmVmrsT1AtevLeWbq+YAk28vODmFQ277hz23Sbz5XjuDd17gEdXYwxxa6y7C7VOmrDI5w3h5MdGGNMdpdr3VtRy3R+88Zwz1kxJvN9bLq8V52rNL9zJdzgfmn3AL5IIvgQX0559VZwPyTpTV-uFnoY5f6BgZ1d4Xg5A-P1cBG+sW4MihSxWj5fycozgxTVqsZyk7tYtEO4kGKUcS5O3G+TeOid2a1z9iLQOTss5hzVXI6u0dF-VxX+faWYM67lwbqflazd2WL1VYI+REct7k0vi0DLciT6HzPrjjn+gi21QxQPIzzHoJAEQuZyLAHOZ75-5LrRakCxYp67BW5sQRCSAmyK5eC0JWw24brbp7oHr6AAA++g1yfgAQY8Ag+ByWGAMIjEkgJBnG-YnAUacQUAYgkw1Bkg+6dBQgIgIwGuY4aB6BBwpsSuqQKuiQiqeBSW3BhBDBpBdgNy5wlBcEBBdBxB-+a0tALBtAbBHB48shPBaWpu+gM+bas6ABmqf2qm0B2mEBwUGI4sEAPIIgEUvA-AQw6A7AEgAIEgGUUUZSWIfglCoUYAPIuyQAA)
 
 
+#### Veränderung von Geldmenge und Preisniveau
 
+Wir können die Gelfnachfragegleihung logarithmieren...
 
+$$\ln M_t - \ln P_t = \ln \psi_t - b_1 \ln i_t + \ln Y_t$$
+Analog für $t+1$ und dann einen Ausdruck für die Wachstumsrate der Geldmenge bilden. Nehmen wir an, dass $\psi$ und $i$ kurzfristig konstant sind
 
+$$\ln M_t - \ln M_{t-1} = \ln P_t - \ln P_{t-1} + \underbrace{\ln \psi_t - \ln \psi_{t-1}}_{=0} - \underbrace{b_1 (\ln i_t - \ln i_{t-1})}_{=0} + (\ln Y_t - \ln Y_{t-1})$$
+$$g_t^M = \pi_t + g_t^Y$$ bzw. $$\pi_t = g_t^M - g_t^Y$$
+
+> Inflation entsteht also, wenn die Geldmenge stärker Wächst als die Gütermenge
+
+Dies können wir mit der Quantitätsgleichung von oben verknüpfen.
+
+$$M_t V_t = P_t Y_t$$
+
+mit $$V_t^{-1} = \psi_t i_t^{-b_1}$$
+
+Entspricht das dem Ausdruck $$\frac{M_t}{P_t}=\psi_t i_t^{-b_1} Y_t$$
