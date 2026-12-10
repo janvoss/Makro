@@ -943,7 +943,7 @@ ggplot() +
 
 #### Veränderung von Geldmenge und Preisniveau
 
-Wir können die Gelfnachfragegleihung logarithmieren...
+Wir können die Gelndachfragegleichung logarithmieren...
 
 $$\ln M_t - \ln P_t = \ln \psi_t - b_1 \ln i_t + \ln Y_t$$
 Analog für $t+1$ und dann einen Ausdruck für die Wachstumsrate der Geldmenge bilden. Nehmen wir an, dass $\psi$ und $i$ kurzfristig konstant sind
@@ -960,3 +960,90 @@ $$M_t V_t = P_t Y_t$$
 mit $$V_t^{-1} = \psi_t i_t^{-b_1}$$
 
 Entspricht das dem Ausdruck $$\frac{M_t}{P_t}=\psi_t i_t^{-b_1} Y_t$$
+
+#### Geldnachfrage und Realzins
+
+Die Gleichung $$\frac{1}{P_t} = \frac{\psi_t (r_t + \pi_{t+1}^e)^{-b_1} Y_t}{M_t}$$ kann umformuliert werden zu $$r_t = \left(\frac{\psi_t P_t Y_t}{M_t}\right)^{\frac{1}{b_1}} - \pi_{t+1}^e$$
+
+Für eine konstante Geldmenge und gegebens Preisniveau lässt sich die Geldnachfrage in Abhängigkeit des Realzinses darstellen
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Geldnachfrage in Abhängigkeit des Realzinses"
+
+library(ggplot2)
+
+# Parameter definieren (Baseline vs. verändertes Szenario)
+base <- list(P = 1.0, pi = 0.02, Y = 100, psi = 0.5, b1 = 0.5)
+curr <- list(P = 1.0, pi = 0.02, Y = 125, psi = 0.5, b1 = 0.5)
+
+# Geldnachfragekurve: r_t = ((psi_t * P_t * Y_t) / M_t)^(1 / b_1) - pi^e_{t+1}
+calc_r <- function(M, p) {
+  ((p$psi * p$P * p$Y) / M)^(1 / p$b1) - p$pi
+}
+
+M_max <- 250
+M_seq <- seq(65, M_max, length.out = 400)
+
+df_curves <- rbind(
+  data.frame(M = M_seq, r = calc_r(M_seq, base), Zustand = "Baseline"),
+  data.frame(M = M_seq, r = calc_r(M_seq, curr), Zustand = "Aktuell")
+)
+
+y_min <- min(c(df_curves$r, -0.02))
+y_max <- max(df_curves$r) * 1.05
+
+x_lbl <- M_max * 0.94
+df_lbl <- data.frame(
+  M     = c(x_lbl, x_lbl),
+  r     = c(calc_r(x_lbl, base), calc_r(x_lbl, curr)),
+  label = c("M[0]^d", "M[1]^d"),
+  col   = c("gray45", "#1f77b4")
+)
+
+ggplot() +
+  geom_hline(yintercept = 0, color = "gray70", linewidth = 0.5) +
+  geom_line(
+    data = df_curves,
+    aes(x = M, y = r, color = Zustand, linetype = Zustand),
+    linewidth = 1.1
+  ) +
+  geom_text(
+    data = df_lbl,
+    aes(x = M, y = r, label = label),
+    parse = TRUE, color = df_lbl$col, vjust = -0.6, hjust = 0.5, size = 3.8
+  ) +
+  scale_color_manual(
+    name = NULL,
+    values = c("Baseline" = "gray55", "Aktuell" = "#1f77b4")
+  ) +
+  scale_linetype_manual(
+    name = NULL,
+    values = c("Baseline" = "dashed", "Aktuell" = "solid")
+  ) +
+  coord_cartesian(xlim = c(0, M_max), ylim = c(y_min, y_max), expand = FALSE) +
+  labs(
+    title = "Geldnachfragekurve im (M, r)-Diagramm",
+    subtitle = bquote(
+  paste(
+    "Baseline: P = ", .(sprintf("%.1f", base$P)),
+    ", ", pi^e, " = ", .(sprintf("%.2f", base$pi)),
+    ", Y = ", .(sprintf("%.0f", base$Y)),
+    "   |   Aktuell: P = ", .(sprintf("%.1f", curr$P)),
+    ", ", pi^e, " = ", .(sprintf("%.2f", curr$pi)),
+    ", Y = ", .(sprintf("%.0f", curr$Y))
+  )
+),
+    x = expression("Nominale Geldmenge " * M[t]),
+    y = expression("Realzins " * r[t])
+  ) +
+  theme_classic() +
+  theme(
+    panel.grid.minor = element_blank(),
+    legend.position = "top",
+    plot.title = element_text(face = "bold")
+  )
+```
+
+

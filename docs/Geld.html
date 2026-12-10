@@ -1550,7 +1550,7 @@ Kredit
 </section>
 <section id="veränderung-von-geldmenge-und-preisniveau" class="level4" data-number="6.5.4.2">
 <h4 data-number="6.5.4.2" class="anchored" data-anchor-id="veränderung-von-geldmenge-und-preisniveau"><span class="header-section-number">6.5.4.2</span> Veränderung von Geldmenge und Preisniveau</h4>
-<p>Wir können die Gelfnachfragegleihung logarithmieren…</p>
+<p>Wir können die Gelndachfragegleichung logarithmieren…</p>
 <p><span class="math display">\[\ln M_t - \ln P_t = \ln \psi_t - b_1 \ln i_t + \ln Y_t\]</span> Analog für <span class="math inline">\(t+1\)</span> und dann einen Ausdruck für die Wachstumsrate der Geldmenge bilden. Nehmen wir an, dass <span class="math inline">\(\psi\)</span> und <span class="math inline">\(i\)</span> kurzfristig konstant sind</p>
 <p><span class="math display">\[\ln M_t - \ln M_{t-1} = \ln P_t - \ln P_{t-1} + \underbrace{\ln \psi_t - \ln \psi_{t-1}}_{=0} - \underbrace{b_1 (\ln i_t - \ln i_{t-1})}_{=0} + (\ln Y_t - \ln Y_{t-1})\]</span> <span class="math display">\[g_t^M = \pi_t + g_t^Y\]</span> bzw. <span class="math display">\[\pi_t = g_t^M - g_t^Y\]</span></p>
 <blockquote class="blockquote">
@@ -1560,6 +1560,96 @@ Kredit
 <p><span class="math display">\[M_t V_t = P_t Y_t\]</span></p>
 <p>mit <span class="math display">\[V_t^{-1} = \psi_t i_t^{-b_1}\]</span></p>
 <p>Entspricht das dem Ausdruck <span class="math display">\[\frac{M_t}{P_t}=\psi_t i_t^{-b_1} Y_t\]</span></p>
+</section>
+<section id="geldnachfrage-und-realzins" class="level4" data-number="6.5.4.3">
+<h4 data-number="6.5.4.3" class="anchored" data-anchor-id="geldnachfrage-und-realzins"><span class="header-section-number">6.5.4.3</span> Geldnachfrage und Realzins</h4>
+<p>Die Gleichung <span class="math display">\[\frac{1}{P_t} = \frac{\psi_t (r_t + \pi_{t+1}^e)^{-b_1} Y_t}{M_t}\]</span> kann umformuliert werden zu <span class="math display">\[r_t = \left(\frac{\psi_t P_t Y_t}{M_t}\right)^{\frac{1}{b_1}} - \pi_{t+1}^e\]</span></p>
+<p>Für eine konstante Geldmenge und gegebens Preisniveau lässt sich die Geldnachfrage in Abhängigkeit des Realzinses darstellen</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameter definieren (Baseline vs. verändertes Szenario)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">P =</span> <span class="fl">1.0</span>, <span class="at">pi =</span> <span class="fl">0.02</span>, <span class="at">Y =</span> <span class="dv">100</span>, <span class="at">psi =</span> <span class="fl">0.5</span>, <span class="at">b1 =</span> <span class="fl">0.5</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>curr <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">P =</span> <span class="fl">1.0</span>, <span class="at">pi =</span> <span class="fl">0.02</span>, <span class="at">Y =</span> <span class="dv">125</span>, <span class="at">psi =</span> <span class="fl">0.5</span>, <span class="at">b1 =</span> <span class="fl">0.5</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Geldnachfragekurve: r_t = ((psi_t * P_t * Y_t) / M_t)^(1 / b_1) - pi^e_{t+1}</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>calc_r <span class="ot">&lt;-</span> <span class="cf">function</span>(M, p) {</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  ((p<span class="sc">$</span>psi <span class="sc">*</span> p<span class="sc">$</span>P <span class="sc">*</span> p<span class="sc">$</span>Y) <span class="sc">/</span> M)<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> p<span class="sc">$</span>b1) <span class="sc">-</span> p<span class="sc">$</span>pi</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>M_max <span class="ot">&lt;-</span> <span class="dv">250</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>M_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">65</span>, M_max, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>df_curves <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">M =</span> M_seq, <span class="at">r =</span> <span class="fu">calc_r</span>(M_seq, base), <span class="at">Zustand =</span> <span class="st">"Baseline"</span>),</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">M =</span> M_seq, <span class="at">r =</span> <span class="fu">calc_r</span>(M_seq, curr), <span class="at">Zustand =</span> <span class="st">"Aktuell"</span>)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>y_min <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fu">c</span>(df_curves<span class="sc">$</span>r, <span class="sc">-</span><span class="fl">0.02</span>))</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>y_max <span class="ot">&lt;-</span> <span class="fu">max</span>(df_curves<span class="sc">$</span>r) <span class="sc">*</span> <span class="fl">1.05</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>x_lbl <span class="ot">&lt;-</span> M_max <span class="sc">*</span> <span class="fl">0.94</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>df_lbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">M     =</span> <span class="fu">c</span>(x_lbl, x_lbl),</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">r     =</span> <span class="fu">c</span>(<span class="fu">calc_r</span>(x_lbl, base), <span class="fu">calc_r</span>(x_lbl, curr)),</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"M[0]^d"</span>, <span class="st">"M[1]^d"</span>),</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">col   =</span> <span class="fu">c</span>(<span class="st">"gray45"</span>, <span class="st">"#1f77b4"</span>)</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"gray70"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_curves,</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M, <span class="at">y =</span> r, <span class="at">color =</span> Zustand, <span class="at">linetype =</span> Zustand),</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.1</span></span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> df_lbl,</span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> M, <span class="at">y =</span> r, <span class="at">label =</span> label),</span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> df_lbl<span class="sc">$</span>col, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.6</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="fl">3.8</span></span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="st">"gray55"</span>, <span class="st">"Aktuell"</span> <span class="ot">=</span> <span class="st">"#1f77b4"</span>)</span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(</span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="st">"dashed"</span>, <span class="st">"Aktuell"</span> <span class="ot">=</span> <span class="st">"solid"</span>)</span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, M_max), <span class="at">ylim =</span> <span class="fu">c</span>(y_min, y_max), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Geldnachfragekurve im (M, r)-Diagramm"</span>,</span>
+<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">bquote</span>(</span>
+<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(</span>
+<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline: P = "</span>, .(<span class="fu">sprintf</span>(<span class="st">"%.1f"</span>, base<span class="sc">$</span>P)),</span>
+<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a>    <span class="st">", "</span>, pi<span class="sc">^</span>e, <span class="st">" = "</span>, .(<span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, base<span class="sc">$</span>pi)),</span>
+<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a>    <span class="st">", Y = "</span>, .(<span class="fu">sprintf</span>(<span class="st">"%.0f"</span>, base<span class="sc">$</span>Y)),</span>
+<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>    <span class="st">"   |   Aktuell: P = "</span>, .(<span class="fu">sprintf</span>(<span class="st">"%.1f"</span>, curr<span class="sc">$</span>P)),</span>
+<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a>    <span class="st">", "</span>, pi<span class="sc">^</span>e, <span class="st">" = "</span>, .(<span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, curr<span class="sc">$</span>pi)),</span>
+<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>    <span class="st">", Y = "</span>, .(<span class="fu">sprintf</span>(<span class="st">"%.0f"</span>, curr<span class="sc">$</span>Y))</span>
+<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a>),</span>
+<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Nominale Geldmenge "</span> <span class="sc">*</span> M[t]),</span>
+<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Realzins "</span> <span class="sc">*</span> r[t])</span>
+<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="sc">+</span></span>
+<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"top"</span>,</span>
+<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Geld_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Geldnachfrage in Abhängigkeit des Realzinses</figcaption>
+</figure>
+</div>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
