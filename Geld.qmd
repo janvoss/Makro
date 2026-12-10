@@ -1046,4 +1046,21 @@ ggplot() +
   )
 ```
 
+#### Inflation und Nominalzins
+
+$$u'(C_t) = \beta u'(C_{t+1})(1 + r_t)$$
+
+Für logarithmische Nutzenfunktion kann man schreiben
+
+$$\frac{C_{t+1}}{C_t} = \beta(1 + r_t)$$
+
+$$\underbrace{\ln C_{t+1} -ln C_t}_{\approx g^Y_{t+1}} = \underbrace{\ln \beta}_{<0} + r_t$$
+
+Wir können also schreiben
+
+$$r_t = g_{t+1}^Y - \ln \beta$$
+
+Unter Nutzung der Fischer-Gleichung können wir daher formulieren $$i_t = \pi_{t+1}^e + g_{t+1}^Y - \ln \beta$$
+
+Wenn die Erwartungen zutreffen, heißt das $$i_t = \pi_{t+1} + g_{t+1}^Y - \ln \beta$$
 
