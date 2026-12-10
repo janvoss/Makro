@@ -1,1 +1,1095 @@
 # Makroökonomik in der kurzen Frist
+
+## Die Nachfrageseite
+
+$$\begin{align*}
+C_t &= C^d(Y_t - G_t, Y_{t+1} - G_{t+1}, r_t) \\
+I_t &= I^d(r_t, A_{t+1}, K_t) \\
+Y_t &= C_t + I_t + G_t \\
+M_t &= P_t M^d(r_t + \pi_{t+1}^e, Y_t) \\
+r_t &= i_t - \pi_{t+1}^e
+\end{align*}$$
+
+Die ersten drei Gleichungen entsprechen der IS-Kurve, die wir schon kennen. 
+
+Die letzten beiden Gleichungen drücken wir in der LM-Kurve aus
+
+### Die LM-Kurve
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Herleitung der LM-Kurve aus der Geldnachfragefunktion"
+
+library(ggplot2)
+library(patchwork)
+
+# Parameter setzen (P0 und M0 bleiben konstant, Y variiert)
+psi  <- 1.0
+b1   <- 0.8
+pi_e <- 0.02
+M0   <- 100
+P0   <- 1.0
+Y0   <- 90
+Y1   <- 135  # Höheres Einkommen (Y1 > Y0)
+
+# Gleichgewichtszins r_t als Funktion von Y bei gegebenem M und P
+r_eq <- function(Y, P = P0, M = M0) {
+  ((psi * P * Y) / M)^(1 / b1) - pi_e
+}
+
+r0 <- r_eq(Y0)
+r1 <- r_eq(Y1)
+
+# Gemeinsame y-Achsen-Grenzen für exakte horizontale Ausrichtung
+y_lim <- c(0, max(r1 * 1.35, 1.8))
+
+# --- LINKES PANEL: Geldmarkt (M_t, r_t) ---
+M_grid <- seq(45, 180, length.out = 300)
+
+df_left <- rbind(
+  data.frame(M = M_grid, r = r_eq(Y0, P = P0, M = M_grid), Einkommen = "Y0"),
+  data.frame(M = M_grid, r = r_eq(Y1, P = P0, M = M_grid), Einkommen = "Y1")
+)
+
+p_left <- ggplot(df_left, aes(x = M, y = r, color = Einkommen)) +
+  # Vertikales Geldangebot M^s bei M_{0,t}
+  geom_vline(xintercept = M0, color = "#2C3E50", linewidth = 0.9) +
+  # Gestrichelte Verbindungslinien von den Schnittpunkten nach rechts zur LM-Kurve
+  annotate("segment", x = M0, xend = 195, y = r0, yend = r0, linetype = "dashed", color = "grey45") +
+  annotate("segment", x = M0, xend = 195, y = r1, yend = r1, linetype = "dashed", color = "grey45") +
+  # Gestrichelte Linien von der y-Achse bis M0
+  annotate("segment", x = 0, xend = M0, y = r0, yend = r0, linetype = "dashed", color = "grey45") +
+  annotate("segment", x = 0, xend = M0, y = r1, yend = r1, linetype = "dashed", color = "grey45") +
+  # Geldnachfragekurven für Y_{0,t} und Y_{1,t}
+  geom_line(linewidth = 1.2) +
+  # Verschiebungspfeil nach rechts/oben
+  annotate(
+    "segment",
+    x = 84, xend = 104, y = (r0 + r1) / 2 + 0.10, yend = (r0 + r1) / 2 + 0.10,
+    arrow = arrow(length = unit(0.22, "cm"), type = "closed"),
+    color = "#1F618D", linewidth = 0.8
+  ) +
+  # Beschriftungen im Plot
+  annotate("text", x = M0, y = y_lim[2] * 0.96, label = expression(M^s), vjust = -0.3, size = 4) +
+  annotate(
+    "text", x = 142, y = r_eq(Y0, P = P0, M = 142),
+    label = expression(P[0*","*t] * M^d * (r[t] + pi[0*","*t+1]^e * "," * Y[0*","*t])),
+    hjust = 0, vjust = 1.3, size = 3.4, color = "#2C3E50"
+  ) +
+  annotate(
+    "text", x = 142, y = r_eq(Y1, P = P0, M = 142),
+    label = expression(P[0*","*t] * M^d * (r[t] + pi[0*","*t+1]^e * "," * Y[1*","*t])),
+    hjust = 0, vjust = -0.6, size = 3.4, color = "#1F618D"
+  ) +
+  scale_color_manual(values = c("Y0" = "#2C3E50", "Y1" = "#1F618D")) +
+  scale_x_continuous(
+    limits = c(0, 195), expand = c(0, 0),
+    breaks = c(M0), labels = c(expression(M[0*","*t]))
+  ) +
+  scale_y_continuous(
+    limits = y_lim, expand = c(0, 0),
+    breaks = c(r0, r1), labels = c(expression(r[0*","*t]), expression(r[1*","*t]))
+  ) +
+  labs(
+    title = "Geldmarkt",
+    x = expression(M[t]),
+    y = expression(r[t])
+  ) +
+  theme_classic(base_size = 13) +
+  theme(
+    legend.position = "none",
+    axis.line = element_line(arrow = arrow(length = unit(0.2, "cm"), type = "closed")),
+    axis.title.y = element_text(angle = 0, vjust = 1),
+    axis.title.x = element_text(hjust = 1),
+    plot.title = element_text(hjust = 0.5, face = "bold")
+  )
+
+# --- RECHTES PANEL: LM-Kurve (Y_t, r_t) – nur eine Kurve ---
+Y_grid <- seq(40, 165, length.out = 300)
+df_right <- data.frame(Y = Y_grid, r = r_eq(Y_grid))
+
+p_right <- ggplot(df_right, aes(x = Y, y = r)) +
+  # Gestrichelte Verbindungslinien von links bis (Y0, r0) bzw. (Y1, r1) und nach unten zu Y0, Y1
+  annotate("segment", x = 0, xend = Y0, y = r0, yend = r0, linetype = "dashed", color = "grey45") +
+  annotate("segment", x = 0, xend = Y1, y = r1, yend = r1, linetype = "dashed", color = "grey45") +
+  annotate("segment", x = Y0, xend = Y0, y = 0, yend = r0, linetype = "dashed", color = "grey45") +
+  annotate("segment", x = Y1, xend = Y1, y = 0, yend = r1, linetype = "dashed", color = "grey45") +
+  # Eine LM-Kurve
+  geom_line(linewidth = 1.2, color = "#2C3E50") +
+  # Gleichgewichtspunkte auf der LM-Kurve
+  geom_point(
+    data = data.frame(Y = c(Y0, Y1), r = c(r0, r1)),
+    aes(x = Y, y = r),
+    color = "#2C3E50", size = 2.4
+  ) +
+  # Beschriftung LM
+  annotate(
+    "text", x = 152, y = r_eq(152),
+    label = expression(LM),
+    hjust = 0, vjust = -0.5, size = 4, fontface = "italic", color = "#2C3E50"
+  ) +
+  scale_x_continuous(
+    limits = c(0, 195), expand = c(0, 0),
+    breaks = c(Y0, Y1), labels = c(expression(Y[0*","*t]), expression(Y[1*","*t]))
+  ) +
+  scale_y_continuous(
+    limits = y_lim, expand = c(0, 0),
+    breaks = c(r0, r1), labels = NULL
+  ) +
+  labs(
+    title = "LM-Kurve",
+    x = expression(Y[t]),
+    y = expression(r[t])
+  ) +
+  theme_classic(base_size = 13) +
+  theme(
+    legend.position = "none",
+    axis.line = element_line(arrow = arrow(length = unit(0.2, "cm"), type = "closed")),
+    axis.title.y = element_text(angle = 0, vjust = 1),
+    axis.title.x = element_text(hjust = 1),
+    plot.title = element_text(hjust = 0.5, face = "bold")
+  )
+
+# Beide Panels nebeneinander kombinieren
+(p_left | p_right) +
+  plot_annotation(
+    title = "Herleitung der LM-Kurve bei variierendem Einkommen",
+    subtitle = bquote(
+      paste(
+        "Konstant: ", M[0*","*t], " = ", .(M0), ", ", P[0*","*t], " = ", .(sprintf("%.1f", P0)),
+        ", ", pi[0*","*t+1]^e, " = ", .(sprintf("%.2f", pi_e)), ", ", b[1], " = ", .(b1),
+        "   |   Einkommen: ", Y[0*","*t], " = ", .(Y0), " -> ", Y[1*","*t], " = ", .(Y1)
+      )
+    ),
+    theme = theme(
+      plot.title = element_text(face = "bold", size = 14),
+      plot.subtitle = element_text(size = 11, color = "grey30")
+    )
+  )
+
+```
+
+[Interaktive Grafik zur Herleitung der LM-Kurve](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACAOLU4tAtwDmcAO7zupTgC8+nCYwD6pCVGp6AYgFcIAa1K0SEgG6OAmrgkAFCdYAmEgFkRQzgARwkAHgBaCQAzawJ7EnZ3Lw8Aj1ROWg96AEZM2gM4AQkQEQkJdnYs2gkAKi8GiVdSgHpAgQA9djyJDvzSmNQiuBEAXxFxCQBlUigIXxZfKIAhKE44Ogg4KIB1OEZyKohLRgk5CAkAQUtORQXFbTv5xZaABnTPr3eAbha+gBeD4SehyGCzeZHYQQegbOAGXxwWJQSzUTSRGJ0TikdgVEGVYF5d6ffGuPqEiTE0lXQLvSoSIkk3D4gIUxlU5n4zz0yl5DA0yqedlEgUs2m1Pli-H5BnA94YAAc4sqI2KHIV7wATCIYSJLHVonFqAbfJ4oMo8bT5k8ACTcOBQXxWhkSG2cW041iydgACQAKgEADJ4sD4130Ii+VhlUFQAg2RSMIh+KLEahERiICRiWJ5-P-dOZ7NiPKxLUATgAzAB2f6TWmujAqLbUWNwhNJlOLNNEDNZnOxRUo2IEf6RxhIgd5VAADwknD7tH8YjgWrgw7+EgbrsqGHopAgUThm22cFjal8pG42epAFJ-jAWIo+FFSERUNnFXP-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-JlRT2brOxo-IqzsynuVqkGAqvUIg1UKzIHbMkF8A5oppQt3NEqx5C4ZhzyCl3NADAjAITAgQ0hyR0Ect0AhEaXD3wctuUabOAw82cVLY8FqFOUmFOrW4SwHFm9GDsAgEQMbjpfAkGoDGSbiH8qNJIOh2cqEagsHYH2Drp34Iqs+zANeRAVAclw1bLUSF9bnGBLhpybMPBw71lWeHdXhoKafKD9g3xvjI61B4d4kP6CUUQWAXM+Y8wSM1a6YGSZlw4s2NWpyes8gVj1lAxQ14MB8SkiSRp5laf+CNAz9gDWqSs48Ozzn3PgRVl5xFi9EgohK5ogpLK9F8ozC8NcLK+UgzZiXvhQiSuogqsJVPLK1wPCzk28Cdb82PDenQRyOb6DqHW9M8IsMVVvQe5J3ZWcR1jAk+gQ7wPnuQ+ldIPd1J1BdpQAhrBA3LA7B2XTBgIhcdYKljyE1LUNY7J-jIOn+PccdQvUaTAcgs5cRwFnKg857AAjAFIAAXUh4JRqEvAEci5mBDwToABWneJAEFr41CeFeq817r5-cp7BGDN7b5FZKPeu87B7xgPvEg4HD4Ds73L85GgKnFyPsfop-nQUkNcdEpqcHd-QfAc4lx6BQKRBcxccJVqvuYO+u1yh67PpHASAqBnBv5AaxBVDAagbgaQYgKGKlYGCGBIhPhvA7rzo1oGCLr1rfA05oK+BtqtqNonqdpnpTymZnjsBOCIxNrfDpie5iAVgEBQBVhQCxB2TojR5dzUAqD+CihOSNKVBnicCN4GAC5tpIFwAoH4Ej59j0GMHMGsHsFR5SQS48Hj6KgCG6KKCmSaBY7iF1o0H6EeB0Ek4MFMEsFsFVQcEqHb5qHn6aGoBEB8C6FhoGHlqZAKDD4mGpJiBgT0A1hajNSp5n51YQ7QQNiX7-Q4hoImo34SAABqhw9AfAvgFESU1M54LgEIUAfarYFA0gZEI6qg6gxgje3w5apQK8FCFM46nAAkcA2hFAuh5R3wdu6CwAWoLeHg7hMhbYphfhARQRVhyhhsqhvBdWF+Pa1wuRA6egCi9gNgpgCs-0q0jwQkvCdIRE-gS8VRa8FocANgTEYwL05BgClBHIza3hWeZYlYtY7BdhdWYEjSU+ZRDuB+zQx+W+te9eoKjeXQnAkOjhCCEgXco+PcAoesVxpOOeue+ecE8ulQhgBAZwEhUhc6YQhmS6m0YhNCx666pBL0QhIhOJSJKJnUUhxhshphNx1YcJYxG+YRkqThZAwhzaPRqAnhRIVCvR9BNJdxMCIR-IjJ0EduL+OKeQVWs2G2L+9IaBGJi6Daop1AK6OQa6hQxQjSTW1inAGAkG1M5A7Ac2MppQAAZCafFtKdQPSAAHwWkNRH4QkSBmkWnUAymRB2kwwOkVgQ5lBTwvFKlvGulWkeDfGz5qIhbADvD1BaSwT1Ct7NABBdD+CNDz6L4SChynrN7hwt5RzNAxlgDNCuCRnRl4Cxmt7wScauhAleEhEKiKiQlUk+F8lwmNIRE9rlyqZ2rqY4iaZVAEZ+ZRh2qiqmYAYOhvAuBXAkz6QthHAUCakQHsAtY2ZwB2YdY9nkDwEvSVBal+ZhaBbErYynE7DnEBZWxQmli+BOQgKKhKHR5462HjG9yaE7i7hakuZhYebeZVChbAhLKbnYyIkGA7AqDkm9lykLr7pWy4HLgqkUbqklBTyCGAKsmiF4HdFAWqCgWLCUl9FNmXnXn3HjFczClbkMhGnUDboxC7oEakYBm4mqknoboAVsoLnAa6l8CoRwCGmWl6bOnkV9C2kraenjzvD9Z8U8XulCWH7jzen-nMVui164h0X8Uhkz4N6eDAB5AlkshgBxkt4JlJnNCpnxkZkjBZl5A5nniND5mFmaXaVllt7UbyU0JEDAmgm1lKgNm4XXH4W+A3nwmkWVBtnMUrZ07OazoZlbrtASBl7MValsV6mcXcUOS+CmnmmhX+C2n0jiUpWSXvFelyXMXrbfYGABwGCsC5XOaSiNACqNDkjRXVAZXplkYlBdCDCIUMjrbAWlXfwVVhUxA1DZDNCip1V6YdCNWgZ06mVnptX-LOXxU6mJUGnFWHZlV9WpVOnmkJUcXLUYUgVrUpVpUdWHmmLsBdWYUHV04xArUdaXUbW2n8G+mBW7gsDJgqDCE3U9XlUpVvE-USDnX7W9V-UZWVnOXb7rSSR5xWyPCyA960GNk+VXl+WEXj5PHHXbgdUvmujBUSwNE6HCHlFWxtEwAdFdH6BnkI3Qm+X+US4jExX0n2FTyOHOGslWxboeEUJck4W8nU3BHgkkXYzrZMCOg2B6BGjWC0ChB+TsC4YLXQG+AQZQYbWuEDabASBZTapBhBhGY7l9B7kE6BB9BbBq0a1a1-akV26mbG04obCvY-Fz7+zoB3ZnU-wUw5GcAeDKKqLJDnSFWvkLnnSMgBQ0GbVsogZgYK2wH+DOkq362lD0BS28JcVN5Rn5l6VdCwRmqU7MXG3nhamB2Ainmh27kBYG0J2WBJ2N52Vp3lkdW52giJ0Gkp32W6W12kUIqaFHTAa9D95B7-Wu0i0e3b5W0Oq24bYj1D32AJgchTb5Q4UYBT2i30G1hOQpwfKn6zgYBd3AnH77aVA5bC3u04oS1S1cWy2sXh0wFK3x2IH0j12m3a36CE3m3YxzYT0206mhkN6O20IcAH1u2i2e0JCByUGmB+2uhy0R2K3QbOmmbCGB2Bq32lARBUi7AVih1wMYGzpUUG3WlEhoPx2N1cUL6p2lmt05mZ3wjZ0AX11amYMIPk3IOoNRAViEMV0GkL5aU11t512DYN3sPEPFncPPkv0vVvbCH3l77Aj-2D0S7v3SPj1ghmByPAlWyL0z2Pbz2L3AlZ4r1r181b3iOsysPhGq3ngHmdUD1H3i3Uyn0y3WIX3y3QPK0h332a2P0NKaGW1KNi0xC21f2-E-3O1C0AND1e0gO+1PVxWONQNR2h0F3B0sox0h1x38OV3N3cMZ1gBZ0BU518Pl3pNCNkN6UiOd3iM90mB90hOyPD0+McjePG0eDqMPZIZaPyBL2mF6MeTr1gmGPAbGN70WmH1L02OS3S3n2QGX2R3X2NqzpuNa3dEE6aFv11NGj+NqWBNoC-3cXDNhPAPhmRMWMQMxNX0wPmn0OmCK6zMG0oN5BoMYOnVlb0g4OlB4PMOsNpMcNFM6Xp2UObDUPYz10FNfOkM-Nt3Ywd1kHlOSN90yPu1yN1MKP+w+MqPD7NMSCz1tMJg6Ok5dM9O159M70YAmMvQ43SaK7K5YD5QADCAYGuWuOueuNEdEjE8i54xupuvChWlQFuVuNu-d9u8W-LLuMAbuyLnudkPu96fuVUAe1e4ekrYeweMZpFB40eLCceCeYAtEDERxqefYxeWr2esJBe-4hrpeM2L0leil7AATc+RZ5Zy+SIw+v6Z8W+g+NZ4Jc1DI1r1etrGzc+C+jrC4K+ox2+3ebrqLRIvd++9pMlkJgpE+CJOYNwcRP6FqOrrLzEWxiung1ghED+dqz+r+8mH+pg-g5oP+O8f+cAABU4xgIBk4WWxzkzTjUd4D4bOwwh-OaF+g6BPbMFjaPGhhLax67aBBZ63Nph8hFht5Nh3Bj5SomhmwjRLJeh1zbaWBt9U7PhM7ihwxnBDNExy7eNTRwhta+Om7bh8N3lpOe7lhtNh7D54+3rVZzJLhmB17HNXhlNvh-hgR0yG94+jJ2NybkgvotA1AsQ6RUGVwnq5wORpA-aUCXg+bpRi6FR9Rq7zRizHgGHN79BAxAHc7YbC7L7jSK7+NmJ+GLRO7WeRHQxj7q+z7jNVOCu0xSHeRzLurbLVQ8HWJzaiHyH54hBjFBJroRJA70h1FqFg7Dazaon+JGpdH0J5YtJKNZ8IHDIzNa7+H37XNPJ1Jan-JxhibAtZFG2bCQZspVF6BeQNY3w8n3win8F85kz7F+pXFc2Vnxpod3nlpNp8cfnlnAXeVcbx+cUUTu4Lx9ny2IX1nql9t4ZqEpg8g7AtEAgkZS+Llblpn4JBHRntxLZ4RybWpS5bW9m65JQUXskp7a7hNeHbNFNt7F5SNNN2+dN95ZHrH2MlHZ72m8cjX3RzXPNbXJH9NLHx7yb25C5IWetv5BtX5je83dI8ENXu4knsn0n-bW3xGUFlGcFLVkO55eQvNVhDxxFmh+98XL+lFfbGJsXe3OmLnR3HVC1HnSV-nQZvF6VN3FFEgWVwXqK33YXwlEXHbroMXDngZPnFFiXYZyQKXxq6XAQmXFlgJrlNhYJ4+BXeFY3uTAFWNDIZL2n773bTX+nYuKnrXBFAp-NXjiBVjIzMQJ94zDjrbsTMztaZj6t7jeH+GYsDPhgyL1tazn9Ab4ZQTHA62hguzQDKiETYD63Lb2pbbSt8TlzhdjapKyTpKH5ZdRDKQ3zDlWTOTV3PP+dmv7memwLXFRZXDxT4LND+ThvRZoLDlpTUL3d0NVTjPcvtT1tY9wvE9TT7TGjrTvRC97TOLYgeLBj29AzXvEjMbwIrPZ97PqvnPcB1zPPD9uHjDkOIvo9Eg5g1wQYMwc9KE09LTlfae2jy9NYq93TAL24PPRz-dsvoTx9tjbPkDpzLjpK8zj9kSQvijovfj4vSXyQUvLtnfNT4TBzSv7fM3HP-fGvfRwdOv5p3P+vbDldbvLdvz2TVDBPgLLvAjRv7v5DnvpF29FTUjHfTPQ9RfwJMvY-yjVfNg4ftfBr9fnTjf+jOnoS0T639oWKfIiGM3T599pm2fJ5rnz55P0KyAfYvqX3L6V90WmLSPn-x8Jx9T+GNNjuSxwicBYApAewOQDbAORjAQnPIlcErbbxd4BA+yC8VKyG8Oqm8KKNy13CJ4AYyeYwOaUzZHEGQPmSoCq2coH9uGrsT3B4AwB4ZIc30UGoEGN7kNJBJOaQWUTkGzRSyz1IUEoL0oqDUkagzgKgmcKxBQwd4CeA+2MwaDXYCgsymHAspRx9BdkGQUYLQRkBTBsEcwVqEsEPJrBBg9GvQE0pk1YIUgiQC4OMHuCzBFguyIMD8GiD5KtQRfE4KqjhC3BpADwWAHMFlg7IcKc3poScod4ZcWiVSHahr5r42o-IWgom1Eqe1-wzHE7jnkVB55YIlrIKjCDbI8A+ArAa4OgHYAGgOQBoSKIcAUQcgzEhwGEGAHGAt4gAA)
+
+### Die IS-Kurve (Wiederholung)
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Herleitung der IS-Kurve"
+
+
+library(ggplot2)
+library(patchwork)
+
+# ==============================================================================
+# 1. ZENTRALE PARAMETERDEFINITION & MODELL-SOLVER
+# ==============================================================================
+BASE_PARAMS <- list(
+  K_t      = 10.0,
+  delta    = 0.10,
+  theta_t  = 1.40,
+  theta_t1 = 1.20,
+  G_t      = 0.50,
+  G_t1     = 0.50,
+  sigma    = 1.00,
+  beta     = 0.96,
+  A_t      = 6.00,
+  A_t1     = 8.00,
+  alpha    = 0.33
+)
+
+solve_macro_model <- function(p) {
+  with(p, {
+    labor_eq_t <- function(w) {
+      Nd <- K_t * ((1 - alpha) * A_t / w)^(1 / alpha)
+      Ns <- 1 - theta_t / w
+      return(Nd - Ns)
+    }
+    w_t <- uniroot(labor_eq_t, interval = c(theta_t + 1e-6, 1000))$root
+    N_t <- 1 - theta_t / w_t
+    Y_t <- A_t * K_t^alpha * N_t^(1 - alpha)
+    D_t <- Y_t - w_t * N_t
+
+    eval_given_r <- function(r, Y_hyp = Y_t) {
+      k_n_ratio <- (alpha * A_t1 / (r + delta))^(1 / (1 - alpha))
+      w_t1 <- (1 - alpha) * A_t1 * (k_n_ratio)^alpha
+      N_t1 <- 1 - theta_t1 / w_t1
+      if (is.na(N_t1) || N_t1 <= 0 || is.na(k_n_ratio) || k_n_ratio <= 0) {
+        return(list(
+          excess_demand = NA, I_t = NA, Y_IS = NA, Yd = NA,
+          Y_t1 = NA, N_t1 = NA, K_t1 = NA, w_t1 = NA, D_t1 = NA
+        ))
+      }
+
+      K_t1 <- k_n_ratio * N_t1
+      I_t  <- K_t1 - (1 - delta) * K_t
+      B_I  <- I_t
+      Y_t1 <- A_t1 * K_t1^alpha * N_t1^(1 - alpha)
+      D_t1 <- Y_t1 + (1 - delta) * K_t1 - w_t1 * N_t1 - (1 + r) * B_I
+
+      PV_t1 <- (w_t1 * N_t1 + D_t1 - G_t1) / (1 + r)
+      W     <- (Y_hyp - G_t) + PV_t1
+      mpc   <- 1 / (1 + beta^(1 / sigma) * (1 + r)^((1 - sigma) / sigma))
+      C_t   <- mpc * W
+
+      Yd <- C_t + I_t + G_t
+      excess_demand <- Yd - Y_hyp
+
+      denom <- 1 - mpc
+      Y_IS <- if (abs(denom) > 1e-8) (mpc * (PV_t1 - G_t) + I_t + G_t) / denom else NA
+
+      S_t  <- Y_hyp - G_t - C_t
+      C_t1 <- (1 + r) * S_t + w_t1 * N_t1 + D_t1 - G_t1
+
+      list(
+        r_t = r, w_t = w_t, N_t = N_t, Y_t = Y_t, D_t = D_t,
+        C_t = C_t, I_t = I_t, S_t = S_t, G_t = G_t, Yd = Yd, Y_IS = Y_IS,
+        w_t1 = w_t1, N_t1 = N_t1, K_t1 = K_t1, Y_t1 = Y_t1,
+        D_t1 = D_t1, C_t1 = C_t1, G_t1 = G_t1, W = W, PV_t1 = PV_t1,
+        excess_demand = excess_demand,
+        check_t1 = Y_t1 + (1 - delta) * K_t1 - (C_t1 + G_t1)
+      )
+    }
+
+    r_max <- alpha * A_t1 * ((1 - alpha) * A_t1 / theta_t1)^((1 - alpha) / alpha) - delta
+    r_min <- max(-delta + 1e-5, -0.99)
+    r_star <- uniroot(
+      function(r) eval_given_r(r, Y_hyp = Y_t)$excess_demand,
+      interval = c(r_min, r_max - 1e-6)
+    )$root
+
+    out <- eval_given_r(r_star, Y_hyp = Y_t)
+    out$eval_given_r <- eval_given_r
+    out$r_max <- r_max
+    out$params <- p
+    return(out)
+  })
+}
+
+eq <- solve_macro_model(BASE_PARAMS)
+
+# Drei Realzinsen: r_{2,t} > r_{0,t} > r_{1,t}
+r_0 <- eq$r_t
+r_1 <- max(0.01, r_0 - 0.08)                 # niedrigerer Realzins -> höhere Nachfrage
+r_2 <- min(eq$r_max * 0.65, r_0 + 0.08)      # höherer Realzins -> niedrigere Nachfrage
+
+Y_0 <- eq$eval_given_r(r_0)$Y_IS
+Y_1 <- eq$eval_given_r(r_1)$Y_IS
+Y_2 <- eq$eval_given_r(r_2)$Y_IS
+
+# ==============================================================================
+# 2. GGPLOT2 + PATCHWORK (HELLES DESIGN, ÄHNLICH FIGURE 24.5)
+# ==============================================================================
+y_min <- 0
+y_max <- max(Y_0, Y_1, Y_2) * 1.25
+y_lim <- c(y_min, y_max)
+
+Y_grid <- seq(0, y_max * 0.92, length.out = 200)
+df_top <- data.frame(
+  Y   = Y_grid,
+  Yd0 = sapply(Y_grid, function(y) eq$eval_given_r(r_0, Y_hyp = y)$Yd),
+  Yd1 = sapply(Y_grid, function(y) eq$eval_given_r(r_1, Y_hyp = y)$Yd),
+  Yd2 = sapply(Y_grid, function(y) eq$eval_given_r(r_2, Y_hyp = y)$Yd)
+)
+
+# --- OBERES PANEL: Keynesianisches Kreuz ---
+p_top <- ggplot(df_top, aes(x = Y)) +
+  # 45-Grad-Linie
+  geom_segment(
+    aes(x = 0, y = 0, xend = y_max * 0.85, yend = y_max * 0.85),
+    color = "#111827", linewidth = 0.9
+  ) +
+  # Drei Güternachfragekurven für r_{1,t} (oben), r_{0,t} (mitte), r_{2,t} (unten)
+  geom_line(aes(y = Yd1), color = "#2E8B57", linewidth = 1.05) +
+  geom_line(aes(y = Yd0), color = "#111827", linewidth = 1.05) +
+  geom_line(aes(y = Yd2), color = "#C0392B", linewidth = 1.05) +
+  # Gestrichelte Linien von den Schnittpunkten nach unten
+  geom_segment(aes(x = Y_2, xend = Y_2, y = 0, yend = Y_2), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = Y_0, xend = Y_0, y = 0, yend = Y_0), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = Y_1, xend = Y_1, y = 0, yend = Y_1), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Gleichgewichtspunkte auf der 45-Grad-Linie
+  geom_point(aes(x = Y_2, y = Y_2), color = "#C0392B", size = 2.3) +
+  geom_point(aes(x = Y_0, y = Y_0), color = "#111827", size = 2.3) +
+  geom_point(aes(x = Y_1, y = Y_1), color = "#2E8B57", size = 2.3) +
+  # Beschriftungen im Plot
+  annotate("text", x = y_max * 0.68, y = y_max * 0.75,
+           label = expression(Y[t]^d == Y[t]), size = 3.6, color = "#111827") +
+  annotate("text", x = y_max * 0.94, y = max(df_top$Yd1) * 0.98, hjust = 1,
+           label = expression(Y[t]^d * "(r"[1*","*t]*", " * Y[t] * ")"),
+           size = 3.3, color = "#2E8B57") +
+  annotate("text", x = y_max * 0.94, y = max(df_top$Yd0) * 0.98, hjust = 1,
+           label = expression(Y[t]^d * "(r"[0*","*t]*", " * Y[t] * ")"),
+           size = 3.3, color = "#111827") +
+  annotate("text", x = y_max * 0.94, y = max(df_top$Yd2) * 0.98, hjust = 1,
+           label = expression(Y[t]^d * "(r"[2*","*t]*", " * Y[t] * ")"),
+           size = 3.3, color = "#C0392B") +
+  annotate("text", x = y_max * 0.72, y = y_max * 0.25,
+           label = expression(r[2*","*t] > r[0*","*t] * " > " * r[1*","*t]),
+           size = 3.6, color = "#111827") +
+  scale_x_continuous(limits = y_lim, breaks = NULL, expand = c(0, 0)) +
+  scale_y_continuous(limits = y_lim, breaks = NULL, expand = c(0, 0)) +
+  labs(
+    title = "Herleitung der IS-Kurve",
+    x = expression(Y[t]),
+    y = expression(Y[t]^d)
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1),
+    plot.title = element_text(face = "bold", hjust = 0.5)
+  )
+
+# --- UNTERES PANEL: IS-Kurve ---
+r_low  <- max(0, min(r_0, r_1, r_2) - 0.04)
+r_high <- max(r_0, r_1, r_2) + 0.05
+r_grid <- seq(r_low, r_high, length.out = 200)
+
+df_is <- data.frame(
+  r = r_grid,
+  Y = sapply(r_grid, function(r) eq$eval_given_r(r)$Y_IS)
+)
+
+p_bottom <- ggplot(df_is, aes(x = Y, y = r)) +
+  # Gestrichelte Linien von den drei Einkommen nach oben zu den IS-Punkten
+  geom_segment(aes(x = Y_2, xend = Y_2, y = r_2, yend = r_high), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = Y_0, xend = Y_0, y = r_0, yend = r_high), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = Y_1, xend = Y_1, y = r_1, yend = r_high), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Horizontale Hilfslinien von der y-Achse zu den drei Punkten auf der IS-Kurve
+  geom_segment(aes(x = 0, xend = Y_2, y = r_2, yend = r_2), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = 0, xend = Y_0, y = r_0, yend = r_0), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = 0, xend = Y_1, y = r_1, yend = r_1), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # IS-Kurve
+  geom_line(color = "#111827", linewidth = 1.1) +
+  # Drei Gleichgewichtspunkte auf der IS-Kurve
+  geom_point(aes(x = Y_2, y = r_2), color = "#C0392B", size = 2.5) +
+  geom_point(aes(x = Y_0, y = r_0), color = "#111827", size = 2.5) +
+  geom_point(aes(x = Y_1, y = r_1), color = "#2E8B57", size = 2.5) +
+  annotate("text", x = max(df_is$Y, na.rm = TRUE) * 0.96, y = min(df_is$r, na.rm = TRUE) + 0.015,
+           label = expression(italic(IS)), size = 4, color = "#111827") +
+  scale_x_continuous(limits = y_lim, breaks = NULL, expand = c(0, 0)) +
+  scale_y_continuous(
+    limits = c(r_low, r_high),
+    breaks = c(r_1, r_0, r_2),
+    labels = c(expression(r[1*","*t]), expression(r[0*","*t]), expression(r[2*","*t])),
+    expand = c(0, 0)
+  ) +
+  labs(
+    x = expression(Y[t]),
+    y = expression(r[t])
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.text.y = element_text(color = "#111827"),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1)
+  )
+
+(p_top / p_bottom) +
+  plot_layout(heights = c(1.15, 1)) &
+  theme(plot.background = element_rect(fill = "#FFFFFF", color = NA))
+```
+
+### Die AD-Kurve
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Herleitung der AD-Kurve"
+
+library(ggplot2)
+library(patchwork)
+
+# ==============================================================================
+# 1. PARAMETER & FUNKTIONEN (LM-Gleichung + IS-Kurve)
+# ==============================================================================
+psi  <- 1.0
+b1   <- 0.8
+pi_e <- 0.02
+M0   <- 100
+
+# Drei Preisniveaus: P_{1,t} < P_{0,t} < P_{2,t}
+P1 <- 0.75   # niedrigeres Preisniveau -> LM verschiebt nach rechts -> höheres Y_{1,t}, niedrigeres r_{1,t}
+P0 <- 1.00   # Ausgangspreisniveau
+P2 <- 1.30   # höheres Preisniveau -> LM verschiebt nach links -> niedrigeres Y_{2,t}, höheres r_{2,t}
+
+# LM-Kurve im (Y_t, r_t)-Raum: r_t(Y_t; P_t)
+r_lm <- function(Y, P) {
+  ((psi * P * Y) / M0)^(1 / b1) - pi_e
+}
+
+# Fallende IS-Kurve im (Y_t, r_t)-Raum: r_t(Y_t) = a_IS - b_IS * Y_t
+a_IS <- 2.20
+b_IS <- 0.011
+r_is <- function(Y) {
+  a_IS - b_IS * Y
+}
+
+# Schnittpunkte (Y_eq, r_eq) von LM(P) und IS numerisch bestimmen
+find_eq <- function(P) {
+  Y_sol <- uniroot(function(Y) r_lm(Y, P) - r_is(Y), interval = c(10, 250))$root
+  list(Y = Y_sol, r = r_is(Y_sol), P = P)
+}
+
+eq1 <- find_eq(P1)  # niedrigstes P, höchstes Y, niedrigstes r
+eq0 <- find_eq(P0)  # Baseline
+eq2 <- find_eq(P2)  # höchstes P, niedrigstes Y, höchstes r
+
+# Gemeinsamer Y-Bereich für exakte vertikale Ausrichtung beider Panels
+x_max <- max(eq1$Y, eq0$Y, eq2$Y) * 1.32
+x_lim <- c(0, x_max)
+
+y_top_max <- max(eq2$r, r_is(15), r_lm(x_max * 0.88, P2)) * 1.15
+y_top_lim <- c(0, y_top_max)
+
+p_min <- 0
+p_max <- max(P2, P0, P1) * 1.35
+p_lim <- c(p_min, p_max)
+
+# ==============================================================================
+# 2. OBERES PANEL: IS-LM-Diagramm im (Y_t, r_t)-Raum
+# ==============================================================================
+Y_grid <- seq(15, x_max * 0.90, length.out = 300)
+
+df_islm <- rbind(
+  data.frame(Y = Y_grid, r = r_is(Y_grid),  Kurve = "IS"),
+  data.frame(Y = Y_grid, r = r_lm(Y_grid, P1), Kurve = "LM_P1"),
+  data.frame(Y = Y_grid, r = r_lm(Y_grid, P0), Kurve = "LM_P0"),
+  data.frame(Y = Y_grid, r = r_lm(Y_grid, P2), Kurve = "LM_P2")
+)
+
+# Hilfslinien: vom Schnittpunkt nach links zur r-Achse und nach unten bis zur Panelkante
+df_segs_top <- rbind(
+  data.frame(x0 = 0, x1 = eq2$Y, y0 = eq2$r, y1 = eq2$r, vx = eq2$Y, vy_top = eq2$r),
+  data.frame(x0 = 0, x1 = eq0$Y, y0 = eq0$r, y1 = eq0$r, vx = eq0$Y, vy_top = eq0$r),
+  data.frame(x0 = 0, x1 = eq1$Y, y0 = eq1$r, y1 = eq1$r, vx = eq1$Y, vy_top = eq1$r)
+)
+
+p_top <- ggplot() +
+  # Horizontale Hilfslinien zur r_t-Achse
+  geom_segment(
+    data = df_segs_top,
+    aes(x = x0, xend = x1, y = y0, yend = y1),
+    linetype = "dashed", color = "grey45", linewidth = 0.6
+  ) +
+  # Vertikale Hilfslinien nach unten bis y = 0 (für nahtlosen Übergang ins AD-Panel)
+  geom_segment(
+    data = df_segs_top,
+    aes(x = vx, xend = vx, y = 0, yend = vy_top),
+    linetype = "dashed", color = "grey45", linewidth = 0.6
+  ) +
+  # Kurven: IS, LM(P1), LM(P0), LM(P2)
+  geom_line(
+    data = subset(df_islm, Kurve == "IS"),
+    aes(x = Y, y = r), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_islm, Kurve == "LM_P1"),
+    aes(x = Y, y = r), color = "#2E75B6", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_islm, Kurve == "LM_P0"),
+    aes(x = Y, y = r), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_islm, Kurve == "LM_P2"),
+    aes(x = Y, y = r), color = "#C0392B", linewidth = 1.15
+  ) +
+  # Verschiebungspfeile der LM-Kurve (nach links bei P2, nach rechts bei P1)
+  annotate(
+    "segment",
+    x = eq2$Y + 12, xend = eq2$Y - 8,
+    y = r_lm(eq2$Y + 12, P2) - 0.05, yend = r_lm(eq2$Y - 8, P2) - 0.05,
+    arrow = arrow(length = unit(0.18, "cm"), type = "closed"),
+    color = "#C0392B", linewidth = 0.85
+  ) +
+  annotate(
+    "segment",
+    x = eq1$Y - 12, xend = eq1$Y + 10,
+    y = r_lm(eq1$Y - 12, P1) + 0.05, yend = r_lm(eq1$Y + 10, P1) + 0.05,
+    arrow = arrow(length = unit(0.18, "cm"), type = "closed"),
+    color = "#2E75B6", linewidth = 0.85
+  ) +
+  # Gleichgewichtspunkte
+  geom_point(aes(x = eq2$Y, y = eq2$r), color = "#C0392B", size = 2.6) +
+  geom_point(aes(x = eq0$Y, y = eq0$r), color = "#111827", size = 2.6) +
+  geom_point(aes(x = eq1$Y, y = eq1$r), color = "#2E75B6", size = 2.6) +
+  # Kurvenbeschriftungen
+  annotate(
+    "text", x = max(Y_grid) * 0.96, y = r_is(max(Y_grid) * 0.96) + 0.06,
+    label = expression(italic(IS)), size = 3.8, color = "#111827"
+  ) +
+  annotate(
+    "text", x = eq2$Y + 6, y = min(y_top_max * 0.94, r_lm(eq2$Y + 6, P2) + 0.06),
+    hjust = 0, label = expression(LM(P[2*","*t])), size = 3.5, color = "#C0392B"
+  ) +
+  annotate(
+    "text", x = eq0$Y + 8, y = min(y_top_max * 0.94, r_lm(eq0$Y + 8, P0) + 0.06),
+    hjust = 0, label = expression(LM(P[0*","*t])), size = 3.5, color = "#111827"
+  ) +
+  annotate(
+    "text", x = eq1$Y + 6, y = min(y_top_max * 0.94, r_lm(eq1$Y + 6, P1) + 0.06),
+    hjust = 0, label = expression(LM(P[1*","*t])), size = 3.5, color = "#2E75B6"
+  ) +
+  scale_x_continuous(limits = x_lim, breaks = NULL, expand = c(0, 0)) +
+  scale_y_continuous(
+    limits = y_top_lim,
+    breaks = c(eq1$r, eq0$r, eq2$r),
+    labels = c(expression(r[1*","*t]), expression(r[0*","*t]), expression(r[2*","*t])),
+    expand = c(0, 0)
+  ) +
+  labs(
+    title = "Herleitung der AD-Kurve",
+    x = expression(Y[t]),
+    y = expression(r[t])
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.text.y = element_text(color = "#111827"),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1),
+    plot.title = element_text(face = "bold", hjust = 0.5)
+  )
+
+# ==============================================================================
+# 3. UNTERES PANEL: AD-Kurve im (Y_t, P_t)-Raum
+# ==============================================================================
+# Für jedes Y_t im Gleichgewicht gilt entlang der IS- und LM-Kurve:
+# r_IS(Y_t) = r_LM(Y_t; P_t)  =>  P_t(Y_t) = (M_0 / (psi * Y_t)) * (r_IS(Y_t) + pi_e)^{b1}
+p_ad_func <- function(Y) {
+  r_val <- r_is(Y)
+  if (any(r_val + pi_e <= 0)) return(rep(NA_real_, length(Y)))
+  (M0 / (psi * Y)) * ((r_val + pi_e)^b1)
+}
+
+Y_ad_grid <- seq(max(20, min(eq1$Y, eq0$Y, eq2$Y) * 0.75), min(x_max * 0.90, (a_IS - pi_e) / b_IS * 0.95), length.out = 300)
+df_ad <- data.frame(Y = Y_ad_grid, P = p_ad_func(Y_ad_grid))
+
+p_bottom <- ggplot(df_ad, aes(x = Y, y = P)) +
+  # Vertikale Hilfslinien von oben (P_max) bis zu den AD-Punkten
+  geom_segment(aes(x = eq2$Y, xend = eq2$Y, y = eq2$P, yend = p_max), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = eq0$Y, xend = eq0$Y, y = eq0$P, yend = p_max), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = eq1$Y, xend = eq1$Y, y = eq1$P, yend = p_max), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Horizontale Hilfslinien von der P_t-Achse zu den AD-Punkten
+  geom_segment(aes(x = 0, xend = eq2$Y, y = eq2$P, yend = eq2$P), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = 0, xend = eq0$Y, y = eq0$P, yend = eq0$P), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = 0, xend = eq1$Y, y = eq1$P, yend = eq1$P), linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # AD-Kurve
+  geom_line(color = "#111827", linewidth = 1.15) +
+  # Drei Gleichgewichtspunkte auf der AD-Kurve
+  geom_point(aes(x = eq2$Y, y = eq2$P), color = "#C0392B", size = 2.6) +
+  geom_point(aes(x = eq0$Y, y = eq0$P), color = "#111827", size = 2.6) +
+  geom_point(aes(x = eq1$Y, y = eq1$P), color = "#2E75B6", size = 2.6) +
+  # Label AD
+  annotate(
+    "text",
+    x = max(df_ad$Y, na.rm = TRUE) * 0.96,
+    y = min(df_ad$P, na.rm = TRUE) + 0.05,
+    label = expression(italic(AD)), size = 3.8, color = "#111827"
+  ) +
+  scale_x_continuous(
+    limits = x_lim,
+    breaks = c(eq2$Y, eq0$Y, eq1$Y),
+    labels = c(expression(Y[2*","*t]), expression(Y[0*","*t]), expression(Y[1*","*t])),
+    expand = c(0, 0)
+  ) +
+  scale_y_continuous(
+    limits = p_lim,
+    breaks = c(P1, P0, P2),
+    labels = c(expression(P[1*","*t]), expression(P[0*","*t]), expression(P[2*","*t])),
+    expand = c(0, 0)
+  ) +
+  labs(
+    x = expression(Y[t]),
+    y = expression(P[t])
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.text = element_text(color = "#111827"),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1)
+  )
+
+(p_top / p_bottom) +
+  plot_layout(heights = c(1.15, 1)) &
+  theme(plot.background = element_rect(fill = "#FFFFFF", color = NA))
+```
+
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Einfluss der Geldmenge auf die AD-Kurve"
+
+library(ggplot2)
+library(patchwork)
+
+# ==============================================================================
+# 1. PARAMETER & FUNKTIONEN (Verschiebung durch Erhöhung von M_t bei P_{0,t})
+# ==============================================================================
+psi  <- 1.0
+b1   <- 0.8
+pi_e <- 0.02
+P0   <- 1.00
+
+# Geldmengen: M_{0,t} < M_{1,t} (höhere Geldmenge verschiebt LM nach rechts)
+M0 <- 100
+M1 <- 135
+
+# LM-Kurve im (Y_t, r_t)-Raum: r_t(Y_t; M_t, P_{0,t})
+r_lm <- function(Y, M, P = P0) {
+  ((psi * P * Y) / M)^(1 / b1) - pi_e
+}
+
+# Fallende IS-Kurve im (Y_t, r_t)-Raum: r_t(Y_t) = a_IS - b_IS * Y_t
+a_IS <- 2.20
+b_IS <- 0.011
+r_is <- function(Y) {
+  a_IS - b_IS * Y
+}
+
+# Schnittpunkte (Y_eq, r_eq) von LM(M, P0) und IS bei gegebenem P0
+find_eq_m <- function(M, P = P0) {
+  Y_sol <- uniroot(function(Y) r_lm(Y, M, P) - r_is(Y), interval = c(10, 300))$root
+  list(Y = Y_sol, r = r_is(Y_sol), M = M, P = P)
+}
+
+eq0 <- find_eq_m(M0, P0)  # Ausgangsgleichgewicht (Y_{0,t}, r_{0,t}) bei P_{0,t}
+eq1 <- find_eq_m(M1, P0)  # Neues Gleichgewicht (Y_{1,t}, r_{1,t}) bei P_{0,t}
+
+# Gemeinsamer Y-Bereich für exakte vertikale Ausrichtung beider Panels
+x_max <- max(eq0$Y, eq1$Y) * 1.32
+x_lim <- c(0, x_max)
+
+y_top_max <- max(eq0$r, eq1$r, r_is(15), r_lm(x_max * 0.88, M0, P0)) * 1.15
+y_top_lim <- c(0, y_top_max)
+
+p_min <- 0
+p_max <- P0 * 1.75
+p_lim <- c(p_min, p_max)
+
+# ==============================================================================
+# 2. OBERES PANEL: IS-LM-Diagramm bei Erhöhung von M_t (P_{0,t} fest)
+# ==============================================================================
+Y_grid <- seq(15, x_max * 0.90, length.out = 300)
+
+df_islm <- rbind(
+  data.frame(Y = Y_grid, r = r_is(Y_grid),      Kurve = "IS"),
+  data.frame(Y = Y_grid, r = r_lm(Y_grid, M0),  Kurve = "LM_M0"),
+  data.frame(Y = Y_grid, r = r_lm(Y_grid, M1),  Kurve = "LM_M1")
+)
+
+p_top <- ggplot() +
+  # Horizontale Hilfslinien zur r_t-Achse
+  geom_segment(aes(x = 0, xend = eq0$Y, y = eq0$r, yend = eq0$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = 0, xend = eq1$Y, y = eq1$r, yend = eq1$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Vertikale Hilfslinien nach unten bis y = 0 (für nahtlosen Übergang ins AD-Panel)
+  geom_segment(aes(x = eq0$Y, xend = eq0$Y, y = 0, yend = eq0$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = eq1$Y, xend = eq1$Y, y = 0, yend = eq1$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Kurven: IS, LM(M_{0,t}), LM(M_{1,t})
+  geom_line(
+    data = subset(df_islm, Kurve == "IS"),
+    aes(x = Y, y = r), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_islm, Kurve == "LM_M0"),
+    aes(x = Y, y = r), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_islm, Kurve == "LM_M1"),
+    aes(x = Y, y = r), color = "#2E75B6", linewidth = 1.15
+  ) +
+  # Verschiebungspfeil der LM-Kurve nach rechts
+  annotate(
+    "segment",
+    x = eq0$Y + 8, xend = eq1$Y - 6,
+    y = r_lm(eq0$Y + 8, M0) + 0.14, yend = r_lm(eq0$Y + 8, M0) + 0.14,
+    arrow = arrow(length = unit(0.18, "cm"), type = "closed"),
+    color = "#2E75B6", linewidth = 0.85
+  ) +
+  # Gleichgewichtspunkte
+  geom_point(aes(x = eq0$Y, y = eq0$r), color = "#111827", size = 2.6) +
+  geom_point(aes(x = eq1$Y, y = eq1$r), color = "#2E75B6", size = 2.6) +
+  # Kurvenbeschriftungen
+  annotate(
+    "text", x = max(Y_grid) * 0.96, y = r_is(max(Y_grid) * 0.96) + 0.06,
+    label = expression(italic(IS)), size = 3.8, color = "#111827"
+  ) +
+  annotate(
+    "text", x = eq0$Y + 6, y = min(y_top_max * 0.94, r_lm(eq0$Y + 6, M0) + 0.07),
+    hjust = 0, label = expression(LM(M[0*","*t])), size = 3.5, color = "#111827"
+  ) +
+  annotate(
+    "text", x = eq1$Y + 6, y = min(y_top_max * 0.94, r_lm(eq1$Y + 6, M1) + 0.07),
+    hjust = 0, label = expression(LM(M[1*","*t])), size = 3.5, color = "#2E75B6"
+  ) +
+  scale_x_continuous(limits = x_lim, breaks = NULL, expand = c(0, 0)) +
+  scale_y_continuous(
+    limits = y_top_lim,
+    breaks = c(eq1$r, eq0$r),
+    labels = c(expression(r[1*","*t]), expression(r[0*","*t])),
+    expand = c(0, 0)
+  ) +
+  labs(
+    title = expression(Verschiebung~der~AD-Kurve:~Erhöhung~von~M[t]),
+    x = expression(Y[t]),
+    y = expression(r[t])
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.text.y = element_text(color = "#111827"),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1),
+    plot.title = element_text(face = "bold", hjust = 0.5)
+  )
+
+# ==============================================================================
+# 3. UNTERES PANEL: Rechtsverschiebung der AD-Kurve im (Y_t, P_t)-Raum
+# ==============================================================================
+# Für ein gegebenes M gilt entlang IS und LM:
+# P_t(Y_t; M) = (M / (psi * Y_t)) * (r_IS(Y_t) + pi_e)^{b1}
+p_ad_m <- function(Y, M) {
+  r_val <- r_is(Y)
+  if (any(r_val + pi_e <= 0)) return(rep(NA_real_, length(Y)))
+  (M / (psi * Y)) * ((r_val + pi_e)^b1)
+}
+
+Y_ad_grid <- seq(max(20, min(eq0$Y, eq1$Y) * 0.72), min(x_max * 0.90, (a_IS - pi_e) / b_IS * 0.95), length.out = 300)
+
+df_ad <- rbind(
+  data.frame(Y = Y_ad_grid, P = p_ad_m(Y_ad_grid, M0), Kurve = "AD0"),
+  data.frame(Y = Y_ad_grid, P = p_ad_m(Y_ad_grid, M1), Kurve = "AD1")
+)
+
+p_bottom <- ggplot() +
+  # Vertikale Hilfslinien von oben (p_max) bis zu den Punkten (Y_{0,t}, P_{0,t}) und (Y_{1,t}, P_{0,t})
+  geom_segment(aes(x = eq0$Y, xend = eq0$Y, y = P0, yend = p_max),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = eq1$Y, xend = eq1$Y, y = P0, yend = p_max),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Horizontale Hilfslinie auf Höhe von P_{0,t}
+  geom_segment(aes(x = 0, xend = eq1$Y, y = P0, yend = P0),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # AD-Kurven (alt in schwarz, neu nach rechts verschoben in blau)
+  geom_line(
+    data = subset(df_ad, Kurve == "AD0"),
+    aes(x = Y, y = P), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_ad, Kurve == "AD1"),
+    aes(x = Y, y = P), color = "#2E75B6", linewidth = 1.15
+  ) +
+  # Verschiebungspfeil der AD-Kurve nach rechts bei P_{0,t}
+  annotate(
+    "segment",
+    x = eq0$Y + 2, xend = eq1$Y - 2,
+    y = P0 + 0.06, yend = P0 + 0.06,
+    arrow = arrow(length = unit(0.18, "cm"), type = "closed"),
+    color = "#2E75B6", linewidth = 0.85
+  ) +
+  # Gleichgewichtspunkte bei konstantem Preisniveau P_{0,t}
+  geom_point(aes(x = eq0$Y, y = P0), color = "#111827", size = 2.6) +
+  geom_point(aes(x = eq1$Y, y = P0), color = "#2E75B6", size = 2.6) +
+  # Labels AD und AD'
+  annotate(
+    "text",
+    x = max(Y_ad_grid) * 0.94,
+    y = p_ad_m(max(Y_ad_grid) * 0.94, M0) - 0.07,
+    label = expression(italic(AD)), size = 3.8, color = "#111827"
+  ) +
+  annotate(
+    "text",
+    x = max(Y_ad_grid) * 0.94,
+    y = p_ad_m(max(Y_ad_grid) * 0.94, M1) + 0.06,
+    label = expression(italic(AD)*"'"), size = 3.8, color = "#2E75B6"
+  ) +
+  scale_x_continuous(
+    limits = x_lim,
+    breaks = c(eq0$Y, eq1$Y),
+    labels = c(expression(Y[0*","*t]), expression(Y[1*","*t])),
+    expand = c(0, 0)
+  ) +
+  scale_y_continuous(
+    limits = p_lim,
+    breaks = c(P0),
+    labels = c(expression(P[0*","*t])),
+    expand = c(0, 0)
+  ) +
+  labs(
+    x = expression(Y[t]),
+    y = expression(P[t])
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.text = element_text(color = "#111827"),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1)
+  )
+
+(p_top / p_bottom) +
+  plot_layout(heights = c(1.15, 1)) &
+  theme(plot.background = element_rect(fill = "#FFFFFF", color = NA))
+```
+
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Einfluss der Verschiebung der IS-Kurve auf die AD-Kurve"
+
+library(ggplot2)
+library(patchwork)
+
+# ==============================================================================
+# 1. PARAMETER & FUNKTIONEN (IS-Schock nach rechts bei konstantem P_{0,t})
+# ==============================================================================
+psi  <- 1.0
+b1   <- 0.8
+pi_e <- 0.02
+M0   <- 100
+P0   <- 1.00
+
+# LM-Kurve im (Y_t, r_t)-Raum bei gegebenem P_{0,t} und M_0:
+# r_t(Y_t) = ((psi * P_{0,t} * Y_t) / M_0)^(1 / b1) - pi_e
+r_lm <- function(Y, P = P0, M = M0) {
+  ((psi * P * Y) / M)^(1 / b1) - pi_e
+}
+
+# IS-Kurven: r_t(Y_t) = a_IS - b_IS * Y_t
+# Expansiver IS-Schock (z. B. höheres A_{t+1} oder G_t) hebt den Achsenabschnitt a_IS
+a_IS0 <- 2.15
+a_IS1 <- 2.55
+b_IS  <- 0.011
+
+r_is0 <- function(Y) a_IS0 - b_IS * Y
+r_is1 <- function(Y) a_IS1 - b_IS * Y
+
+# Schnittpunkte (Y_eq, r_eq) von IS und LM(P_{0,t}) numerisch bestimmen
+find_eq_is <- function(is_fun) {
+  Y_sol <- uniroot(function(Y) r_lm(Y, P0, M0) - is_fun(Y), interval = c(10, 300))$root
+  list(Y = Y_sol, r = is_fun(Y_sol), P = P0)
+}
+
+eq0 <- find_eq_is(r_is0)  # Ausgangsgleichgewicht (Y_{0,t}, r_{0,t})
+eq1 <- find_eq_is(r_is1)  # Neues Gleichgewicht (Y_{1,t}, r_{1,t}) nach IS-Schock
+
+# Gemeinsamer Y-Bereich für exakte vertikale Ausrichtung beider Panels
+x_max <- max(eq0$Y, eq1$Y) * 1.35
+x_lim <- c(0, x_max)
+
+y_top_max <- max(eq0$r, eq1$r, r_is1(15), r_lm(x_max * 0.88, P0, M0)) * 1.15
+y_top_lim <- c(0, y_top_max)
+
+p_min <- 0
+p_max <- P0 * 1.85
+p_lim <- c(p_min, p_max)
+
+# ==============================================================================
+# 2. OBERES PANEL: IS-LM-Diagramm bei IS-Schock (LM bei P_{0,t} fest)
+# ==============================================================================
+Y_grid <- seq(15, x_max * 0.90, length.out = 300)
+
+df_islm <- rbind(
+  data.frame(Y = Y_grid, r = r_lm(Y_grid, P0, M0), Kurve = "LM"),
+  data.frame(Y = Y_grid, r = r_is0(Y_grid),        Kurve = "IS0"),
+  data.frame(Y = Y_grid, r = r_is1(Y_grid),        Kurve = "IS1")
+)
+
+p_top <- ggplot() +
+  # Horizontale Hilfslinien zur r_t-Achse
+  geom_segment(aes(x = 0, xend = eq0$Y, y = eq0$r, yend = eq0$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = 0, xend = eq1$Y, y = eq1$r, yend = eq1$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Vertikale Hilfslinien nach unten bis y = 0 (für nahtlosen Übergang ins AD-Panel)
+  geom_segment(aes(x = eq0$Y, xend = eq0$Y, y = 0, yend = eq0$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = eq1$Y, xend = eq1$Y, y = 0, yend = eq1$r),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Kurven: LM, IS, IS'
+  geom_line(
+    data = subset(df_islm, Kurve == "LM"),
+    aes(x = Y, y = r), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_islm, Kurve == "IS0"),
+    aes(x = Y, y = r), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_islm, Kurve == "IS1"),
+    aes(x = Y, y = r), color = "#2E75B6", linewidth = 1.15
+  ) +
+  # Verschiebungspfeil der IS-Kurve nach rechts oben
+  annotate(
+    "segment",
+    x = eq0$Y + 14, xend = eq1$Y + 14,
+    y = r_is0(eq0$Y + 14) + 0.03, yend = r_is1(eq1$Y + 14) - 0.03,
+    arrow = arrow(length = unit(0.18, "cm"), type = "closed"),
+    color = "#2E75B6", linewidth = 0.85
+  ) +
+  # Gleichgewichtspunkte
+  geom_point(aes(x = eq0$Y, y = eq0$r), color = "#111827", size = 2.6) +
+  geom_point(aes(x = eq1$Y, y = eq1$r), color = "#2E75B6", size = 2.6) +
+  # Kurvenbeschriftungen
+  annotate(
+    "text", x = max(Y_grid) * 0.90, y = min(y_top_max * 0.94, r_lm(max(Y_grid) * 0.90, P0, M0) + 0.07),
+    hjust = 0, label = expression(italic(LM)), size = 3.7, color = "#111827"
+  ) +
+  annotate(
+    "text", x = max(Y_grid) * 0.95, y = r_is0(max(Y_grid) * 0.95) + 0.06,
+    hjust = 0, label = expression(italic(IS)), size = 3.7, color = "#111827"
+  ) +
+  annotate(
+    "text", x = max(Y_grid) * 0.95, y = r_is1(max(Y_grid) * 0.95) + 0.06,
+    hjust = 0, label = expression(italic(IS)*"'"), size = 3.7, color = "#2E75B6"
+  ) +
+  annotate(
+    "text", x = x_max * 0.72, y = y_top_max * 0.72,
+    hjust = 0,
+    label = expression(
+      paste(
+        "\u2191 ", A[t+1], ", \u2191 ", G[t], ", \u2193 ", G[t+1], ", oder \u2193 ", K[t]
+      )
+    ),
+    size = 3.4, color = "#2E75B6"
+  ) +
+  scale_x_continuous(limits = x_lim, breaks = NULL, expand = c(0, 0)) +
+  scale_y_continuous(
+    limits = y_top_lim,
+    breaks = c(eq0$r, eq1$r),
+    labels = c(expression(r[0*","*t]), expression(r[1*","*t])),
+    expand = c(0, 0)
+  ) +
+  labs(
+    title = expression(Verschiebung~der~AD-Kurve:~IS-Schock),
+    x = expression(Y[t]),
+    y = expression(r[t])
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.text.y = element_text(color = "#111827"),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1),
+    plot.title = element_text(face = "bold", hjust = 0.5)
+  )
+
+# ==============================================================================
+# 3. UNTERES PANEL: Rechtsverschiebung der AD-Kurve im (Y_t, P_t)-Raum
+# ==============================================================================
+# Für ein gegebenes IS-Regime r_is(Y_t) gilt im Gleichgewicht mit LM:
+# P_t(Y_t) = (M_0 / (psi * Y_t)) * (r_is(Y_t) + pi_e)^{b1}
+p_ad_is <- function(Y, is_fun) {
+  r_val <- is_fun(Y)
+  if (any(r_val + pi_e <= 0)) return(rep(NA_real_, length(Y)))
+  (M0 / (psi * Y)) * ((r_val + pi_e)^b1)
+}
+
+Y_ad_grid0 <- seq(max(20, eq0$Y * 0.72), min(x_max * 0.90, (a_IS0 - pi_e) / b_IS * 0.95), length.out = 250)
+Y_ad_grid1 <- seq(max(20, eq1$Y * 0.72), min(x_max * 0.90, (a_IS1 - pi_e) / b_IS * 0.95), length.out = 250)
+
+df_ad <- rbind(
+  data.frame(Y = Y_ad_grid0, P = p_ad_is(Y_ad_grid0, r_is0), Kurve = "AD0"),
+  data.frame(Y = Y_ad_grid1, P = p_ad_is(Y_ad_grid1, r_is1), Kurve = "AD1")
+)
+
+p_bottom <- ggplot() +
+  # Vertikale Hilfslinien von oben (p_max) bis zu den Punkten (Y_{0,t}, P_{0,t}) und (Y_{1,t}, P_{0,t})
+  geom_segment(aes(x = eq0$Y, xend = eq0$Y, y = P0, yend = p_max),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  geom_segment(aes(x = eq1$Y, xend = eq1$Y, y = P0, yend = p_max),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # Horizontale Hilfslinie auf Höhe von P_{0,t}
+  geom_segment(aes(x = 0, xend = eq1$Y, y = P0, yend = P0),
+               linetype = "dashed", color = "grey45", linewidth = 0.6) +
+  # AD-Kurven (alt in schwarz, neu nach rechts verschoben in blau)
+  geom_line(
+    data = subset(df_ad, Kurve == "AD0"),
+    aes(x = Y, y = P), color = "#111827", linewidth = 1.15
+  ) +
+  geom_line(
+    data = subset(df_ad, Kurve == "AD1"),
+    aes(x = Y, y = P), color = "#2E75B6", linewidth = 1.15
+  ) +
+  # Verschiebungspfeil der AD-Kurve nach rechts bei P_{0,t}
+  annotate(
+    "segment",
+    x = eq0$Y + 2, xend = eq1$Y - 2,
+    y = P0 + 0.07, yend = P0 + 0.07,
+    arrow = arrow(length = unit(0.18, "cm"), type = "closed"),
+    color = "#2E75B6", linewidth = 0.85
+  ) +
+  # Gleichgewichtspunkte bei konstantem Preisniveau P_{0,t}
+  geom_point(aes(x = eq0$Y, y = P0), color = "#111827", size = 2.6) +
+  geom_point(aes(x = eq1$Y, y = P0), color = "#2E75B6", size = 2.6) +
+  # Labels AD und AD'
+  annotate(
+    "text",
+    x = max(Y_ad_grid0) * 0.96,
+    y = p_ad_is(max(Y_ad_grid0) * 0.96, r_is0) - 0.08,
+    hjust = 0, label = expression(italic(AD)), size = 3.7, color = "#111827"
+  ) +
+  annotate(
+    "text",
+    x = max(Y_ad_grid1) * 0.96,
+    y = p_ad_is(max(Y_ad_grid1) * 0.96, r_is1) + 0.06,
+    hjust = 0, label = expression(italic(AD)*"'"), size = 3.7, color = "#2E75B6"
+  ) +
+  scale_x_continuous(
+    limits = x_lim,
+    breaks = c(eq0$Y, eq1$Y),
+    labels = c(expression(Y[0*","*t]), expression(Y[1*","*t])),
+    expand = c(0, 0)
+  ) +
+  scale_y_continuous(
+    limits = p_lim,
+    breaks = c(P0),
+    labels = c(expression(P[0*","*t])),
+    expand = c(0, 0)
+  ) +
+  labs(
+    x = expression(Y[t]),
+    y = expression(P[t])
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    panel.background = element_rect(fill = "#FFFFFF", color = NA),
+    axis.line = element_line(color = "#111827", arrow = arrow(length = unit(0.18, "cm"), type = "closed")),
+    axis.text = element_text(color = "#111827"),
+    axis.title.x = element_text(hjust = 1),
+    axis.title.y = element_text(angle = 0, vjust = 1)
+  )
+
+(p_top / p_bottom) +
+  plot_layout(heights = c(1.15, 1)) &
+  theme(plot.background = element_rect(fill = "#FFFFFF", color = NA))
+```
+
+[Interaktive Grafik zur AD-Kurve](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACAOLU4tAtwDmcAO7zupTgDMArhADWpWiQoStAH8YSAMgFlcEgJIBlCXoAmEgIIAREYwB9ahgJAB4AWjM9AiMSdgBNBwAFB3sJVE5aB3oARgdUWgC4AQkQEQkJdnYM2gkAKgkk+ol4koB6CVsBAD12HIkO3JLIgqKRAF8RfwDaTjDI3QgY4wgEhygAl2zN5xKyiAqNlwlI+h3m+ImpiFQAqE8IqKXY1cTO-MzsvPTCuHWd7YuPblCSBABuUGo81BM04awkR2cgN2IIhdAekVmGC0fFo5HY4MhJQAZJVCVCANQ-IoSAB8EgADCTKvE6YzhAcJEQdKRoYw4Kh2AA5LwBfmQgIOWQQRSkbgJAQcirc0jANG0dwAXWh7FsashGu1HWqmQu+vRmsVzSq5PNhokVNGxW6QxBKquoggOIg7iKAEdoYtlnEUu90p8JLl8r9-ltIztgZytIHoi8FTDgvDQ2kal9o0VhjDZvDEcilS0ApwiFDHnpaIwiERSOwtA4+ORGGiJABeCQEdgAVgcAGYB0yBAASBtNkF0TjN1m9+KV6sOKy9wLF5dV6ixpHxoHJHuNDmTT2SABCchCzlILF5mR9nX6vdsDLcT8RL4RO3f4Xp-J8HAEgXlAnBwHQEDAUQ3BQRIzgKEQBD6PoOidhQIj0GBcABO4cBaFAOjUJo0Jzs2IJJO+FTHjkGAMgyuAgm+1E0fRjGcrY-TUb2ORsSCiLvr2ABMGBCQx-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-GVHrQHDQAwIwEIvZZMKZKA0Wio4Dpw7oCER4-Y65w-dt1iorAAhfVuNXRH+9kfsFR4wbHG2pwi9x8L67BnJJAoa3LwImZWdsIaIZFhC3jMRlB3WlGEhiek+PBT6RVPNIYDMQdTn3Ogg3OhMzhwFvvrw+Wuzis0KsobUeOBAHSOcgsKV6tFXpuhI67980Qyx9pSym4BgFUx4hJji1fcBkAQ0RzEeLcPyy5XfXPcGuAUuo64R7lAkO4vo3fuEVB8LIF2VtS7Ww+9wlsU-vZ2-hwj32DsVHT+4YvWeNS58FJ3CQhf5SZ9L9niv52tcBdrweXY93qCPYgDoeA1zmcJ-cI4ZPkJU+Ym259zd7eShd572PvvoI8+6eHyfgIZeJ8g7MzGa79mEzz8X8vsm8h2D5qi53x30Ikf9i-rU7MLrDuBJ4p6gGN7b6gGb4p46565k4SCG7G5aQGQHS3AM425f75CO7O7Vi+i1IkojAsDsAQBEAk6+TuAkDUCpTk7yZG4HQkCqbLR4jVAkH4EIosCRYsSEHsAwBVJEAqDHj9jmKaQ663LCHsDwKiExIgGHxyG0RPxcivSSGKEOB1zSTqE670DUxnJgAlRlSlQ4o-4Vhl7Qie59As5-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-epW-pl+9hReo+25E+ZWtWHmwZiU-pYZU6EZ0+HWv4deIiW5veO5Zwie6dpZhpxppp0tvYVpHFF19pV1ituZz9ZWPmD1-yfjcV5ZlZ1ZZcKddZWq2NPWqynZmjWVNyK+92fAASw2sEGEcMPTp+7VYBW+C+gzWt5jK5q1-x9ZLE3tyT9lx8ieDznAwAV+fzcBmoNtnlCJvgUdyJSdKztZSkbtGdLzWdlVLdldxGuTjpTV1+Lp9wUBjzB1+xCVA17z61fFm1mObwPmalPO+8TzDF+lTFYzh8bzJulN1ECto1alizatCLElDLhl-j28plHmLADYKgm1ItjlDoTCDInSXL74VIhinSw+OS6wiWZ8MkBL9LBliVLLih31MJv13zwNuL-zgLlT8oprILYLkNcQkLvlMdgVHx0LiN4zaTqdsV4thL-LiVOzhtVV++bdDVm5WL1TOLG+-zdLdUC1S1q5BFIkHzLi1NZLStuOlLO1abOB7sUbr1sbUoXNzLstrLGZHLN1mbRmhZyzT1ObMb71grJuwrIiorghEreOv6kQSrd16bXGnbQ+FrqrCI6rsedcL1tbxLJuBtHmXzyuPzMBZrQLEb1r92oTELPgwA0NCMcNYALr8T9bquNbGNSVDZhtuNk8BsKcBgEx8QdclEWq-NKbN7dcABStkrH9Xb8BUAJOiByBjlUbmDTL7FnFl1cM97nLz9VLz9NLy0f7LUbNJ9AHerwHPB11rb6blbNEvLzzF5mzxl+tzucO6DtYFCj9KOz9Abb9VdH9wDP9zdr9NVbdQDX9IDvdFQ9OZG+dYEzB4L5Kqi6ANBv1B9DgQYaYaIGLf97H7AXYkQBOJQoQmkdGLUJQ9A6mTYxdLj0dAVcdwVeCX95HFd+2EgxIpIEnUnH9sn8n4QinkYKn+ILjflmn8d3QXQOnC+wEynOgqnCQwA9nmxWnmo3QQIyVLHCIN9fQCTx4BHo949ED0xUD3DqiLKSDyEKDiDc5+9UXGDsHUtOHy059N9rt19A94XvYPmCXU9vYTjCJ4TGnvn8d69YEoJ29dBqDaX6DsZ-7OXeXswBXhtQT5EHmM91yZA89CMNCgkEgi9QkyYAAPoXON49DuZbN+AtxILN6WPN0vXuLgMt0vQ7EHYPk5l+O8i-KieFdSjyI0s16lzE7Eu64SSwlYzLS9ZnfFDcSCPOh6CIGuvwF4OgCsbUL2DZBHGTETOuHSsShyGAOMJqEAA)
