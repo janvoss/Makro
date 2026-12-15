@@ -170,7 +170,7 @@ p_right <- ggplot(df_right, aes(x = Y, y = r)) +
 
 ```
 
-[Interaktive Grafik zur Herleitung der LM-Kurve](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACAOLU4tAtwDmcAO7zupTgC8+nCYwD6pCVGp6AYgFcIAa1K0SEgG6OAmrgkAFCdYAmEgFkRQzgARwkAHgBaCQAzawJ7EnZ3Lw8Aj1ROWg96AEZM2gM4AQkQEQkJdnYs2gkAKi8GiVdSgHpAgQA9djyJDvzSmNQiuBEAXxFxCQBlUigIXxZfKIAhKE44Ogg4KIB1OEZyKohLRgk5CAkAQUtORQXFbTv5xZaABnTPr3eAbha+gBeD4SehyGCzeZHYQQegbOAGXxwWJQSzUTSRGJ0TikdgVEGVYF5d6ffGuPqEiTE0lXQLvSoSIkk3D4gIUxlU5n4zz0yl5DA0yqedlEgUs2m1Pli-H5BnA94YAAc4sqI2KHIV7wATCIYSJLHVonFqAbfJ4oMo8bT5k8ACTcOBQXxWhkSG2cW041iydgACQAKgEADJ4sD4130Ii+VhlUFQAg2RSMIh+KLEahERiICRiWJ5-P-dOZ7NiPKxLUATgAzAB2f6TWmujAqLbUWNwhNJlOLNNEDNZnOxRUo2IEf6RxhIgd5VAADwknD7tH8YjgWrgw7+EgbrsqGHopAgUThm22cFjal8pG42epAFJ-jAWIo+FFSERUNnFXP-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-JlRT2brOxo-IqzsynuVqkGAqvUIg1UKzIHbMkF8A5oppQt3NEqx5C4ZhzyCl3NADAjAITAgQ0hyR0Ect0AhEaXD3wctuUabOAw82cVLY8FqFOUmFOrW4SwHFm9GDsAgEQMbjpfAkGoDGSbiH8qNJIOh2cqEagsHYH2Drp34Iqs+zANeRAVAclw1bLUSF9bnGBLhpybMPBw71lWeHdXhoKafKD9g3xvjI61B4d4kP6CUUQWAXM+Y8wSM1a6YGSZlw4s2NWpyes8gVj1lAxQ14MB8SkiSRp5laf+CNAz9gDWqSs48Ozzn3PgRVl5xFi9EgohK5ogpLK9F8ozC8NcLK+UgzZiXvhQiSuogqsJVPLK1wPCzk28Cdb82PDenQRyOb6DqHW9M8IsMVVvQe5J3ZWcR1jAk+gQ7wPnuQ+ldIPd1J1BdpQAhrBA3LA7B2XTBgIhcdYKljyE1LUNY7J-jIOn+PccdQvUaTAcgs5cRwFnKg857AAjAFIAAXUh4JRqEvAEci5mBDwToABWneJAEFr41CeFeq817r5-cp7BGDN7b5FZKPeu87B7xgPvEg4HD4Ds73L85GgKnFyPsfop-nQUkNcdEpqcHd-QfAc4lx6BQKRBcxccJVqvuYO+u1yh67PpHASAqBnBv5AaxBVDAagbgaQYgKGKlYGCGBIhPhvA7rzo1oGCLr1rfA05oK+BtqtqNonqdpnpTymZnjsBOCIxNrfDpie5iAVgEBQBVhQCxB2TojR5dzUAqD+CihOSNKVBnicCN4GAC5tpIFwAoH4Ej59j0GMHMGsHsFR5SQS48Hj6KgCG6KKCmSaBY7iF1o0H6EeB0Ek4MFMEsFsFVQcEqHb5qHn6aGoBEB8C6FhoGHlqZAKDD4mGpJiBgT0A1hajNSp5n51YQ7QQNiX7-Q4hoImo34SAABqhw9AfAvgFESU1M54LgEIUAfarYFA0gZEI6qg6gxgje3w5apQK8FCFM46nAAkcA2hFAuh5R3wdu6CwAWoLeHg7hMhbYphfhARQRVhyhhsqhvBdWF+Pa1wuRA6egCi9gNgpgCs-0q0jwQkvCdIRE-gS8VRa8FocANgTEYwL05BgClBHIza3hWeZYlYtY7BdhdWYEjSU+ZRDuB+zQx+W+te9eoKjeXQnAkOjhCCEgXco+PcAoesVxpOOeue+ecE8ulQhgBAZwEhUhc6YQhmS6m0YhNCx666pBL0QhIhOJSJKJnUUhxhshphNx1YcJYxG+YRkqThZAwhzaPRqAnhRIVCvR9BNJdxMCIR-IjJ0EduL+OKeQVWs2G2L+9IaBGJi6Daop1AK6OQa6hQxQjSTW1inAGAkG1M5A7Ac2MppQAAZCafFtKdQPSAAHwWkNRH4QkSBmkWnUAymRB2kwwOkVgQ5lBTwvFKlvGulWkeDfGz5qIhbADvD1BaSwT1Ct7NABBdD+CNDz6L4SChynrN7hwt5RzNAxlgDNCuCRnRl4Cxmt7wScauhAleEhEKiKiQlUk+F8lwmNIRE9rlyqZ2rqY4iaZVAEZ+ZRh2qiqmYAYOhvAuBXAkz6QthHAUCakQHsAtY2ZwB2YdY9nkDwEvSVBal+ZhaBbErYynE7DnEBZWxQmli+BOQgKKhKHR5462HjG9yaE7i7hakuZhYebeZVChbAhLKbnYyIkGA7AqDkm9lykLr7pWy4HLgqkUbqklBTyCGAKsmiF4HdFAWqCgWLCUl9FNmXnXn3HjFczClbkMhGnUDboxC7oEakYBm4mqknoboAVsoLnAa6l8CoRwCGmWl6bOnkV9C2kraenjzvD9Z8U8XulCWH7jzen-nMVui164h0X8Uhkz4N6eDAB5AlkshgBxkt4JlJnNCpnxkZkjBZl5A5nniND5mFmaXaVllt7UbyU0JEDAmgm1lKgNm4XXH4W+A3nwmkWVBtnMUrZ07OazoZlbrtASBl7MValsV6mcXcUOS+CmnmmhX+C2n0jiUpWSXvFelyXMXrbfYGABwGCsC5XOaSiNACqNDkjRXVAZXplkYlBdCDCIUMjrbAWlXfwVVhUxA1DZDNCip1V6YdCNWgZ06mVnptX-LOXxU6mJUGnFWHZlV9WpVOnmkJUcXLUYUgVrUpVpUdWHmmLsBdWYUHV04xArUdaXUbW2n8G+mBW7gsDJgqDCE3U9XlUpVvE-USDnX7W9V-UZWVnOXb7rSSR5xWyPCyA960GNk+VXl+WEXj5PHHXbgdUvmujBUSwNE6HCHlFWxtEwAdFdH6BnkI3Qm+X+US4jExX0n2FTyOHOGslWxboeEUJck4W8nU3BHgkkXYzrZMCOg2B6BGjWC0ChB+TsC4YLXQG+AQZQYbWuEDabASBZTapBhBhGY7l9B7kE6BB9BbBq0a1a1-akV26mbG04obCvY-Fz7+zoB3ZnU-wUw5GcAeDKKqLJDnSFWvkLnnSMgBQ0GbVsogZgYK2wH+DOkq362lD0BS28JcVN5Rn5l6VdCwRmqU7MXG3nhamB2Ainmh27kBYG0J2WBJ2N52Vp3lkdW52giJ0Gkp32W6W12kUIqaFHTAa9D95B7-Wu0i0e3b5W0Oq24bYj1D32AJgchTb5Q4UYBT2i30G1hOQpwfKn6zgYBd3AnH77aVA5bC3u04oS1S1cWy2sXh0wFK3x2IH0j12m3a36CE3m3YxzYT0206mhkN6O20IcAH1u2i2e0JCByUGmB+2uhy0R2K3QbOmmbCGB2Bq32lARBUi7AVih1wMYGzpUUG3WlEhoPx2N1cUL6p2lmt05mZ3wjZ0AX11amYMIPk3IOoNRAViEMV0GkL5aU11t512DYN3sPEPFncPPkv0vVvbCH3l77Aj-2D0S7v3SPj1ghmByPAlWyL0z2Pbz2L3AlZ4r1r181b3iOsysPhGq3ngHmdUD1H3i3Uyn0y3WIX3y3QPK0h332a2P0NKaGW1KNi0xC21f2-E-3O1C0AND1e0gO+1PVxWONQNR2h0F3B0sox0h1x38OV3N3cMZ1gBZ0BU518Pl3pNCNkN6UiOd3iM90mB90hOyPD0+McjePG0eDqMPZIZaPyBL2mF6MeTr1gmGPAbGN70WmH1L02OS3S3n2QGX2R3X2NqzpuNa3dEE6aFv11NGj+NqWBNoC-3cXDNhPAPhmRMWMQMxNX0wPmn0OmCK6zMG0oN5BoMYOnVlb0g4OlB4PMOsNpMcNFM6Xp2UObDUPYz10FNfOkM-Nt3Ywd1kHlOSN90yPu1yN1MKP+w+MqPD7NMSCz1tMJg6Ok5dM9O159M70YAmMvQ43SaK7K5YD5QADCAYGuWuOueuNEdEjE8i54xupuvChWlQFuVuNu-d9u8W-LLuMAbuyLnudkPu96fuVUAe1e4ekrYeweMZpFB40eLCceCeYAtEDERxqefYxeWr2esJBe-4hrpeM2L0leil7AATc+RZ5Zy+SIw+v6Z8W+g+NZ4Jc1DI1r1etrGzc+C+jrC4K+ox2+3ebrqLRIvd++9pMlkJgpE+CJOYNwcRP6FqOrrLzEWxiung1ghED+dqz+r+8mH+pg-g5oP+O8f+cAABU4xgIBk4WWxzkzTjUd4D4bOwwh-OaF+g6BPbMFjaPGhhLax67aBBZ63Nph8hFht5Nh3Bj5SomhmwjRLJeh1zbaWBt9U7PhM7ihwxnBDNExy7eNTRwhta+Om7bh8N3lpOe7lhtNh7D54+3rVZzJLhmB17HNXhlNvh-hgR0yG94+jJ2NybkgvotA1AsQ6RUGVwnq5wORpA-aUCXg+bpRi6FR9Rq7zRizHgGHN79BAxAHc7YbC7L7jSK7+NmJ+GLRO7WeRHQxj7q+z7jNVOCu0xSHeRzLurbLVQ8HWJzaiHyH54hBjFBJroRJA70h1FqFg7Dazaon+JGpdH0J5YtJKNZ8IHDIzNa7+H37XNPJ1Jan-JxhibAtZFG2bCQZspVF6BeQNY3w8n3win8F85kz7F+pXFc2Vnxpod3nlpNp8cfnlnAXeVcbx+cUUTu4Lx9ny2IX1nql9t4ZqEpg8g7AtEAgkZS+Llblpn4JBHRntxLZ4RybWpS5bW9m65JQUXskp7a7hNeHbNFNt7F5SNNN2+dN95ZHrH2MlHZ72m8cjX3RzXPNbXJH9NLHx7yb25C5IWetv5BtX5je83dI8ENXu4knsn0n-bW3xGUFlGcFLVkO55eQvNVhDxxFmh+98XL+lFfbGJsXe3OmLnR3HVC1HnSV-nQZvF6VN3FFEgWVwXqK33YXwlEXHbroMXDngZPnFFiXYZyQKXxq6XAQmXFlgJrlNhYJ4+BXeFY3uTAFWNDIZL2n773bTX+nYuKnrXBFAp-NXjiBVjIzMQJ94zDjrbsTMztaZj6t7jeH+GYsDPhgyL1tazn9Ab4ZQTHA62hguzQDKiETYD63Lb2pbbSt8TlzhdjapKyTpKH5ZdRDKQ3zDlWTOTV3PP+dmv7memwLXFRZXDxT4LND+ThvRZoLDlpTUL3d0NVTjPcvtT1tY9wvE9TT7TGjrTvRC97TOLYgeLBj29AzXvEjMbwIrPZ97PqvnPcB1zPPD9uHjDkOIvo9Eg5g1wQYMwc9KE09LTlfae2jy9NYq93TAL24PPRz-dsvoTx9tjbPkDpzLjpK8zj9kSQvijovfj4vSXyQUvLtnfNT4TBzSv7fM3HP-fGvfRwdOv5p3P+vbDldbvLdvz2TVDBPgLLvAjRv7v5DnvpF29FTUjHfTPQ9RfwJMvY-yjVfNg4ftfBr9fnTjf+jOnoS0T639oWKfIiGM3T599pm2fJ5rnz55P0KyAfYvqX3L6V90WmLSPn-x8Jx9T+GNNjuSxwicBYApAewOQDbAORjAQnPIlcErbbxd4BA+yC8VKyG8Oqm8KKNy13CJ4AYyeYwOaUzZHEGQPmSoCq2coH9uGrsT3B4AwB4ZIc30UGoEGN7kNJBJOaQWUTkGzRSyz1IUEoL0oqDUkagzgKgmcKxBQwd4CeA+2MwaDXYCgsymHAspRx9BdkGQUYLQRkBTBsEcwVqEsEPJrBBg9GvQE0pk1YIUgiQC4OMHuCzBFguyIMD8GiD5KtQRfE4KqjhC3BpADwWAHMFlg7IcKc3poScod4ZcWiVSHahr5r42o-IWgom1Eqe1-wzHE7jnkVB55YIlrIKjCDbI8A+ArAa4OgHYAGgOQBoSKIcAUQcgzEhwGEGAHGAt4gAA)
+[Interaktive Grafik zur Herleitung der LM-Kurve](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACAOLU4tAtwDmcAO7zupTgC8+nCYwD6pCVGp6AYgFcIAa1K0SEgG6OAmrgkAFCdYAmEgFkRQzgARwkAHgBaCQAzawJ7EnZ3Lw8Aj1ROWg96AEZM2gM4AQkQEQkJdnYs2gkAKi8GiVdSgHpAgQA9djyJDvzSmNQiuBEAXxFxCXM4TnIJACEoTjg6CDgq2hh4RhMzCSw4WLhGCi0JbYkACT5yRkVGPwlshVJ6FmEID9X1zeiJHR5uwKi1KgBeCR5AAM0NwoICEKhsPhEEq3gkkLyGDhoNqSOxuLREnylUxEmhGAAHKjKiNiuTKdCAEwiL4iSx1AGxaic3yeKDKEHE0iCzgAEm4cCgvmFZIkosUEvmrFk7GuABUAgAZEFgUHy+hEXysMokqAEGyPIh+KLEahERiICRiWJu90Abgk9sdzrEeVizIAnABmADsXsmxPlGBUa2oZo+luttp9TpdsSpsSgsQIXqNjF8p2deVQAA8XkQ6P4xHBmXAs9DIwayRh6KQIFEfms+JsQBI1L5SNwS7CAKRemAsRR8KKkIioZ1U8te2IkUhROO0RQaZ0ANlhzejEiEYAEX0qAlpCtopFkAo21D1UjWvinjDsPgg-mup1kt+sRQJCLPZtQCKIAGlLEYJwxjPa9siLD5GG1KBWBtUg5TJRC4GQh81iw+VB2HckQ2veVuAAFj1AA1U4ABPv1OQCJGUZQIAAH-oU4JAAQUsThFCgCAlVQaw7FPK8W0qThq1OABJCAxMw09fFcU8PFPABRPgbCIHYKE4RiQJYwAU4FcRANIkGA+HJKIAFY4WsqAK0hMMnKcUxLE2SEnPmOBUHJeypOPGS5MYRTlL1XwgjwE8wBfag3wodjjOYkSJFMgJLLimy0UhKJKKcqdXIkRyPE83kfIpDx-MCyFgvI7DwsiywVLAfkrNPTwzloTgIFoWCoEsNKngy0zPByjw8rsylKOmlzGWpCqvOqvzyHqikMDyEL5UqbhGHYXa9qovUAGVSCeOxoJiAAyCQtMYFQWFIQDOFQFhYDge5JKasLaBA1r2vpODNLAR7nsYcgFkUnkoCSNF6RAUgAGo8nGLo4Cm6zbN8nFisWvG8nslaqvJbs-nFEHao2pboR2v6XhapS2r1fIurAAAtXQ1hWewdFIejjHoAw8mxma8bI5zSuxEnnFW8mVh7DZxXyGmAqWhnpKZgGFJZ4Hsg5xLfGgBRYmYZQPuYeB7gkWojHF3GtrlkryWZHFSe8xXfl7KnsnVzbKS10KTESBwIEWNr5wgPUzlWUgDFMagOd46hZD0YbYiWJW-gkLRoI4y1460CgrIIagVj0SFT3bTtUEYbYWFNWuuxz3tJJbY7KinPh8KfbXiO4ckg0Z1AHVIAB5NqotPagYAMEDBvh8ODDHohSCsqVtw0clT3sg9yw748LwkL52QgVYYJ47kEgR9g+GUjwMMfl45myEhSnKYkiHoS-YK02CZB7763FHHb6ic04eC-vKSwqBfDwzgGdZmUVVicHfhAMGakrKVEql7XyJ9KiwPgeQJBusIr6y4G-cOmDYoeBwQrfBLYiEINIYDChqD0GYM8Ng+WZNGHHmYSQ5BrMOHUPiiDKyuDqoU19iDAhPg4EsOEZhURJAwbszivQvh5ofYq0GEwxRQiyFA0oWgsRp5ajYKkd7ZWcA-a0BPuMc+lRn5tXFHPBepwl4I1XuPSIMQzhMUYJ4ce7BoFkkkPxQSwklT53mMJfw7BOYCVFN+CkpRniwUYKNW2yT4lpKSSkhJUJ5GuGhP4nRtjxTqWPAEcpAIZEqyCMeTw9SYiNLsdw0Qx5XB9ABCVdgzInJlIkCjS4IC1LyICH0mIAyhnpHKWMh+biYryM8DM6W7BKTMg8K00Z4zlLin5M4sk+IKnLNIPYlspJKgAguarPILYQbnJARI7p8pDDdgqSEUI7AOnVNyG3FWnhAW6LsRkSplNaigqqWrSFsjRjyMYOU+UAIfkpCcq0hZmR-YkgKHbRFLZGB9FRQE4ovzem7PxdMnFOQ8WFGKCc-aKwDAKBiZsW5MR2BQF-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-1mgEdgpxL5QVDNq5ZHrtCzjdD75RQ6Bv0wIBBD8-sGjL9r90K2LsDcr5qoDPKiCXRjToISQ5AJAAARoJFiFwNEREY0HibwVq8gHeOQJCjYL2AKj8uAfMDG3qDYPYbGkyDKPGsEZ6cg4CImmKkwSwLOMCAwFPQSpXFUtU9lD4vadHU1c1VUueCWpNRK+S5K6S9ZdIYAzKhlEoHKzoxIno+Qwq+A+oyoR6jZdFb6iIwIdWulfawlAI9HPqE6s6zMk20oB6lavoEVe6+6E2569Q16rfd68JQtL6ratQuefFbC5IW8UweQdgUG4AAws-EwkyswlHWG6fXWuw5NBwvaHO5qkq7I2vFtfFSlFo3q8o2wuqwi4a2ikOFq5A0u39FofFPI3SroyuxzYy8DBquo7WSyhulu4AqajA7WiQ7o-Ap7AYyoIY+UIDT5F06Ur8aY2Y79dq5U309lCM3lFwgVGMl1Fwo0k03YwDAwQwA8o46046yO+0tAR0240+gwSU105414mOT0oOskde1Upg-066740wVw0MwEv+7e9NNw1Yl1DMuEmCxM-E5MwkkOdMmEzMmCnMuBvMokwsns8kqHTLB+p+5k8++kjcs+mslkxs7DZ9Fs+QcYnksMPk+yAUxa7svqfirBskqTeGUsx+heiso4yEcwXibUM6Zs8hps6h7k2PDsxhl-eUcClSe85BuEgtD6fyZcvaU8SKmJZ0VwcEKyDADFVjKyAIPRuKAxlVMGXZUxjwAx96BuMgWIPUMcbaWIKyb1LuZNU8MkGVFcuASwHR6xiQAx3pIxuKEx-Rzg0JqxiJuxu4Rx08ZxgMNxnaDxpNLxyoHx+KQoPbNGY-CPeKQJ2x+uOJpx+A1xuKORVJjRuKKyegBO4o08QprgYphx0ppJuKQYKp+UDmWlX7MGJp2J1phJlxqyWNI20+bWKp47FOjCHiSh9kwIpCwfRa2-QCsgOQtu8bSbKA0C6er4IY01fgXidAdgTkckTkWqU4LJckP+U4AQMAcYfbIAA)
 
 ### Die IS-Kurve (Wiederholung)
 
@@ -399,6 +399,8 @@ p_bottom <- ggplot(df_is, aes(x = Y, y = r)) +
 ```
 
 ### Die AD-Kurve
+
+[Klären. Wie unterscheidet sich Herleitung der AD-Kurve von LM-Schocks?]::
 
 ```{r}
 #| message: false
@@ -1092,4 +1094,344 @@ p_bottom <- ggplot() +
   theme(plot.background = element_rect(fill = "#FFFFFF", color = NA))
 ```
 
-[Interaktive Grafik zur AD-Kurve](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACAOLU4tAtwDmcAO7zupTgDMArhADWpWiQoStAH8YSAMgFlcEgJIBlCXoAmEgIIAREYwB9ahgJAB4AWjM9AiMSdgBNBwAFB3sJVE5aB3oARgdUWgC4AQkQEQkJdnYM2gkAKgkk+ol4koB6CVsBAD12HIkO3JLIgqKRAF8RfwDaTjDI3QgY4wgEhygAl2zN5xKyiAqNlwlI+h3m+ImpiFQAqE8IqKXY1cTO-MzsvPTCuHWd7YuPblCSBABuUGo81BM04awkR2cgN2IIhdAekVmGC0fFo5HY4MhJQAZJVCVCANQ-IoSAB8EgADCTKvE6YzhAcJEQdKRoYw4Kh2AA5LwBfmQgIOWQQRSkbgJAQcirc0jANG0dwAXWh7FsashGu1HWqmQu+vRmsVzSq5PNhokVNGxW6QxBKquoggOIg7iKAEdoYtlnEUu90p8JLl8r9-ltIztgZytIHoi8FTDgvDQ2kal9o0VhjDZvDEcilS0ApwiFDHnpaIwiERSOwtA4+ORGGiJABeCQEdgAVgcAGYB0yBAASBtNkF0TjN1m9+KV6sOKy9wLF5dV6ixpHxoHJHuNDmTT2SABCchCzlILF5mR9nX6vdsDLcT8RL4RO3f4Xp-J8HAEgXlAnBwHQEDAUQ3BQRIzgKEQBD6PoOidhQIj0GBcABO4cBaFAOjUJo0Jzs2IJJO+FTHjkGAMgyuAgm+1E0fRjGcrY-TUb2ORsSCiLvr2ABMGBCQx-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-GVHrQHDQAwIwEIvZZMKZKA0Wio4Dpw7oCER4-Y65w-dt1iorAAhfVuNXRH+9kfsFR4wbHG2pwi9x8L67BnJJAoa3LwImZWdsIaIZFhC3jMRlB3WlGEhiek+PBT6RVPNIYDMQdTn3Ogg3OhMzhwFvvrw+Wuzis0KsobUeOBAHSOcgsKV6tFXpuhI67980Qyx9pSym4BgFUx4hJji1fcBkAQ0RzEeLcPyy5XfXPcGuAUuo64R7lAkO4vo3fuEVB8LIF2VtS7Ww+9wlsU-vZ2-hwj32DsVHT+4YvWeNS58FJ3CQhf5SZ9L9niv52tcBdrweXY93qCPYgDoeA1zmcJ-cI4ZPkJU+Ym259zd7eShd572PvvoI8+6eHyfgIZeJ8g7MzGa79mEzz8X8vsm8h2D5qi53x30Ikf9i-rU7MLrDuBJ4p6gGN7b6gGb4p46565k4SCG7G5aQGQHS3AM425f75CO7O7Vi+i1IkojAsDsAQBEAk6+TuAkDUCpTk7yZG4HQkCqbLR4jVAkH4EIosCRYsSEHsAwBVJEAqDHj9jmKaQ663LCHsDwKiExIgGHxyG0RPxcivSSGKEOB1zSTqE670DUxnJgAlRlSlQ4o-4Vhl7Qie59As5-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-epW-pl+9hReo+25E+ZWtWHmwZiU-pYZU6EZ0+HWv4deIiW5veO5Zwie6dpZhpxppp0tvYVpHFF19pV1ituZz9ZWPmD1-yfjcV5ZlZ1ZZcKddZWq2NPWqynZmjWVNyK+92fAASw2sEGEcMPTp+7VYBW+C+gzWt5jK5q1-x9ZLE3tyT9lx8ieDznAwAV+fzcBmoNtnlCJvgUdyJSdKztZSkbtGdLzWdlVLdldxGuTjpTV1+Lp9wUBjzB1+xCVA17z61fFm1mObwPmalPO+8TzDF+lTFYzh8bzJulN1ECto1alizatCLElDLhl-j28plHmLADYKgm1ItjlDoTCDInSXL74VIhinSw+OS6wiWZ8MkBL9LBliVLLih31MJv13zwNuL-zgLlT8oprILYLkNcQkLvlMdgVHx0LiN4zaTqdsV4thL-LiVOzhtVV++bdDVm5WL1TOLG+-zdLdUC1S1q5BFIkHzLi1NZLStuOlLO1abOB7sUbr1sbUoXNzLstrLGZHLN1mbRmhZyzT1ObMb71grJuwrIiorghEreOv6kQSrd16bXGnbQ+FrqrCI6rsedcL1tbxLJuBtHmXzyuPzMBZrQLEb1r92oTELPgwA0NCMcNYALr8T9bquNbGNSVDZhtuNk8BsKcBgEx8QdclEWq-NKbN7dcABStkrH9Xb8BUAJOiByBjlUbmDTL7FnFl1cM97nLz9VLz9NLy0f7LUbNJ9AHerwHPB11rb6blbNEvLzzF5mzxl+tzucO6DtYFCj9KOz9Abb9VdH9wDP9zdr9NVbdQDX9IDvdFQ9OZG+dYEzB4L5Kqi6ANBv1B9DgQYaYaIGLf97H7AXYkQBOJQoQmkdGLUJQ9A6mTYxdLj0dAVcdwVeCX95HFd+2EgxIpIEnUnH9sn8n4QinkYKn+ILjflmn8d3QXQOnC+wEynOgqnCQwA9nmxWnmo3QQIyVLHCIN9fQCTx4BHo949ED0xUD3DqiLKSDyEKDiDc5+9UXGDsHUtOHy059N9rt19A94XvYPmCXU9vYTjCJ4TGnvn8d69YEoJ29dBqDaX6DsZ-7OXeXswBXhtQT5EHmM91yZA89CMNCgkEgi9QkyYAAPoXON49DuZbN+AtxILN6WPN0vXuLgMt0vQ7EHYPk5l+O8i-KieFdSjyI0s16lzE7Eu64SSwlYzLS9ZnfFDcSCPOh6CIGuvwF4OgCsbUL2DZBHGTETOuHSsShyGAOMJqEAA)
+[Interaktive Grafik zur AD-Kurve](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACAOLU4tAtwDmcAO7zupTgDMArhADWpWiQoStAH8YSAMgFlcEgJIBlCXoAmEgIIAREYwB9ahgJAB4AWjM9AiMSdgBNBwAFB3sJVE5aB3oARgdUWgC4AQkQEQkJdnYM2gkAKgkk+ol4koB6CVsBAD12HIkO3JLIgqKRAF8RfwDaTjDI3QgY4wgEhygAl2zN5xKyiAqNlwlI+h3m+ImpiFQAqE8IqKXY1cTO-MzsvPTCuHWd7YuPblCSBABuUGo81BM04awkR2cgN2IIhdAekVmGC0fFo5HY4MhJQAZJVCVCANQ-IoSAB8EgADCTKvE6YzhAcJEQdKRoYw4Kh2AA5LwBfmQgIOWQQRSkbgJAQcirc0jANG0dwAXWh7FsashGu1HWqmQu+vRmsVzSq5PNhokVNGxW6QxBKquoggOIg7iKAEdoYtlnEUu90p8JLl8r9-ltIztgZytIHoi8FTDgvDQ2kal9o0VhjDZvDEcilS0ApwiFDHnpaIwiERSOwtA4+ORGGiJABeCQEdgAVgcAGYB0yBAASBtNkF0TjN1m9+KV6sOKy9wLF5dV6ixpHxoHJHuNDmTT2SABicHncCsXh0nEUUBlnAAXg-SM-POwAEJQThwHQEDFCI9D-oBfBwNCc7NiCTQVMeOQYAyDK4CCtgIYhKFoZyiLHgATBg+GoSCZzHL2DLITkeQgjUFS9khJGcrkCEURgAAcOEVE6x6UQy+EiByIg6LUjxaNQInuEkUDKOwIKfoonATtwcD3HJnIVApSnzqwsjsAAEgAKrY1hyWAIKYfQRDuKwpSRlABD6IoDYeOExDUEQjCIBIYhaH5-kANx9tWnneWIORaPhACcw4AOxBWemEVBgKiAVCID2Y5zncj6bkhV5PlaOxWhQFoBBBVZjDuLe3k5KgAAeEg7hqPlwPhcDFQyCUWQhGD0KQEDhGBAFAVBGVqO4cq1ShACkQUwCwih8OEpBEKg3nsQ1QVaCQpDhKltCKBo3kAGwod1GkSEIYCKiCAhcRIRikLI0nAdQZm+OEADSOidnA3n6besh4noihuD6EgAGq3pwCi0HA9CgxQ133SCmTVWBjDWFArAqupmHowjLCvYB+NJRNcrHsOD2YdwAAsZnQ4wAAnPq3qDEikkk-KzBAtBgqpOgozTCGcOit6ODcPJme4tjXQ411SIB7jwDKFCs9VjAc4AKcC2Ig8sSDAfDHuEdOoYbUCNb27Hm2iOhQRRDg3qgx4Dqjl0VGLGoS1LsFgO4iIG9dLjhEK-OCxr7MyhI2sbCALjjPreCG8bvbhJRJ0OAtVsSIxDh2w7jJO+QLtsQybsi574uMJLqDS9dSQMkHYDc3InB8wLUA6I0ASkEnWep4yGBDhbOdIZxEgF8ew0QcBE6hs7vHIRXPUVNwjDsO7SUSPTZnOKQWuGL9kSkgAoowKgsKQoOcKgLCwHAHbC6vTXV7X9dgE6zfn5fjDkOQTgvTUCgC8akIBSAUhyOMbo-0DZGwOGXc22cl45HwvnSE9tp7gVGhOJ0xcBRLwZDkLeSUvaa3fn7XIzcABafARr-iMK+PEzNeRnByP3FOCCh50yzpbRCGAeGTwwYXGeOCoxNRLigkhBM36+zMjUZuStqDuGgAoLQzBlB32YPADs4ZCh9zgYPDOvCx4YEzkIiSIjsGQVwRGRebFiGVwRMGCAP4eSrVWNdfkAFSABBns3Lw1BZBzC7smP8I1IISHfIwcwjkfGvmRsnAgwDOBzF7Ndfqg1UCMFoAtNgkYBpDWscBFGPVpEWz4CTd6L8KbcGPFFJxqAPKkAAPI8jrn7e4lZeBaE0AEJpM5k4qUOhoY810TpnQaqUy65YORCQgABP6VgxKphWOwPgHSHAqk2U1a8mQSCJmVPQRZAtT4CzIOs32U5ryPz8eBBw+xMI6FQAHcgzhZEdK4HslYCt-Zy2TghKeFFywVGea8uA7zvY1zkQBVJPyrr+0DsnIF7IepgpARCj50tYX7IgL8xuBtAXCKwREueSQQVuBeRiyF5CYXfJIL8r+AKUWiJsU6Cl6K3lYubDi+FGSciEoqCy4pcAJyukupyzFUKKFfLhQyhFCiAUWMwb2Vlc8ajlnGPM5U7SeQTi6TwWgvTOD9OaXyCgmskjNPYI8hCtgGSYUeGq0VctLqIgdU6kV+qdg9TIq4aEzqxU+s9JhWw-QEKPGzuwYiqQHVUg2Xq2WFLET9EjZbdglER7uodBIBNpAJwBwTD1RujrMRXIJZdHi0I824N+L68NFRHg1qoZW00jay0dNsbQa4tN-wBBgN0o1vJoRQGObqfokR7UlHpDkOA4Qoo9W4H22Yg7ekjrHSmk4CIdhMjZLO+dPaEJaNgEUdweI4AYkqKOuEJbThevJXuudUUSgAB8X0v23p+q9Y66J3tJaKjVj752vvfR7L9n72DXvYCxP9s9RVDCA8+iQb6P3gcwpBn9vwt2BvZYh7VCEzhwD9B6hYfBfREeg-e7IXq0g4c+KhtDBGvXiJwzGey-7vVxj9fhioRGSNmDI-6dgjdY0fCyJGb4eDt0uHNtxnqRGMJNuTOwJdJqB2Gt6SUATPohMic6JJiM4ipPurLBIQCAEzPEfk36Rw1blOqdhKu0gJRvTkb9MJ829qxN5mpH8aTzhvjcbM9QCzfHD0VHqv2vhab6rsH7HxicbwFOJYcERxwKX4wJdaA4aAGBGAhF7IZLAABVU+JQGhIVHD1SLdAQiPH7ObSL2ceMSFYL3NaUXGoxbi+wBLjBUt+lsFOAb6X+v+fNimpxjHt6BEzE1vhDRKLsRHnprzeifPsvuhIXL+XjxFdK+V3OGBUE9Ta6tW4tXoQNYcGdjrzXwsVi6c5FqjwALuajTkEe83GqLeO-hLb33mhLYntKWU3AMAqgImOZN7gGQBDRHMR4tw1LLiezk9wa4BS6nNqDuUCQ7i+me+4RU3mJP5j8yZg8KI3Wy3h5CRHmJ7N9vUz05z3ECf47RxqTHgow1SgoGDznhP0ck-W2T3ze5ZMJmCxZiAOh4A5IazDxwdOQt2cqA5ldGm2fI-cELgIROefY-5zKPHqPhcalF7mcXxmdiBel+ZqCcuFfyAzS124yDuv9hLRV4e6xYeq84P72wgf-cq4R1tnbBWJD7bK80Ri7EeoXdyVdjN+ROsterL6LR0ItHsAgEQPLql3AkGoLZQrJWys9RIBgOA9U8TVBYOwLP-SWC3UrU3mA6iiAqGPP2NBuctt5L7+wYcREHB0z9xIQiI8kIVy5AtEfc+HDm0IgPpk2QwbpLAL5fyflpk9WXET6Eb2+iNc60DjiIOBdyghzyKHTIHuSHCC-iQLSfynywKfVwSQvBClPtYN5CHHYLmiEPjqQGuL3AIOEFgF3CEC-uEEntai-CKA4PVJdr2DVrkjdhga1u1snjAE4ugaOmMuZMnLpCQdvgbPVJbLyNvqIOQbQaQQwU4v1OXgitQHAlAIPMHM4OEHYOEDIHIAoMoGoAoLyM3vQBQCUB4N4D4N9L9ALJUHoOQBAMIHgC-O5BgAtDwTvtRDkOxPhLFAbDtGQNodwVwgJDMj1DAOQPVM2HXtkvSq8MAKQJaE7N7IhFKJEr2Gvv7gAFZeF9h178KP6XS2F14OH1ROFyqrCMCuHuFNSeG+HeHAQERT4pJBEgLHi3Ye4LZDxRSCIEAhEMTIQtZGqVDHoDoXrnrE6lAvyjRwhH7o6QFbgG4tHsZwacb7jcYODuSkFiBRQEBQDDilQGzUCkDsHUwSDUAqCeClF0wUoVCNH46G4ZgwCrEdGBqhiBq0Zeq5gMbTaWTMaBb7G-DlJfr9Hb6DHDGjFaDjGTFUxShzH8KLEvyoBEDthwiEbEYZY-EMjDbpAKBBFXEIpiAnT0CxT4Q2wGzFGmLEI9Rng9QrHNHc5FhNHtFomU69HBRQjXH6GGHGHJyzHzHT5lHImQQYlrGzYbGokY6NCebmzW5GbnF9HVgDEElGHjEvG+HkkhoIQVEqbM5OaHJJQomYn0k0mbFomrYGbiYskFhsl4lgn4QDgnTDgIzcmkmERhHbwASKCqyaBp6WZDZjbJZJaDaAmgnXRiCqnqmanEmPEpEzE8lHa6mkJwAGkUBGnmkr4DZDYWmmlKkDF2kan0APHsED4kmhFLHpCfFkBwi+kmmAmoDAkMQNK4khlqlhmwklFHb-Yvx2HNiA6-bsQTxSkllDxlnJCeZykbasmHFmbRHeK4rsB2C6jAA5B1DyzXR1BuFW5EBpISDTFwlLzLbBnXGhkOkUpImXSCma4mra6imYTinUmwjSn0mTZU5bbWl6EnQjF0xQBanpHukEyemGlwjmxpaAnXkWmjYTlgk5D7nDiHkRkETPGkmMSxn6kXm9Y2YZZXn-l3lWnsn4nPmvmOmRkfkxnvHxk+lAUjYplpm5wZm7nhTgVHlJJ5lIQFlgZFnsCVnA6tFwiEVX57j26HiNmOEtlrIuDdlgAADkwscZQ5I5eZlEqFoFj5GF0ymEs5Z5XpCZxpfWA2AJFpAJY2aFcUdMn2AqkF75Lpn5fJAlv5WWfplmYlolIFypNp0lslb5zp0ZpRp5cZXxf5mlGlSFdS6ZD5NpnJRJfR2FREbsD2+FpF1Z6JBFF+pZE82JCYqWzZzh7Ah4LFIJ7FGAnFOleh1EhJvFCEbl3lVZ5ZQQGx7lE8q2TJhmkmDZYGCE1FQV7ZeoDI9FaEYAfZloW2HxrFjlOcS2I8aF9lB+l0gQRgcS0IdYfo9sPWIluaTOamIpyZVgjuEgQoxW1g1gbYfVjmS5lmo2MuUEo1417emElsxYA+2RG4vc8g+gQeMxo65mx4t8OSZAWgZkM0RE9xycLV21nAW2mRDEDgrV+ge2leSpGAT1Q5ulsUMlA4clNVGAq1Q5dVya9ecI3wG14MtAnVcA3Vvxbw85wpM15p81I1Y1E1vVGuy6i5rOJQt5KNi11gJODGwCUhauvYF4Xg1gzgp8j121L1pWb1H1Axelv1TVmEz+r+xWQohkn+3+jQf+AB3kn0P0f0BwKe4ByQUBMBcBJwL+SBTYZMmEqBEg6BKemBQQ2BrWuBBBRBJNpBBsFB9A+tycNB9hzBBtTB9BPZYGbBpBnBycOhXC10wtihUE4ty4EBPczm0t8u1t28WhjtHJMVXJycphpA5hg8VhmEFKER9hvWgVsRCQCRW2hMQRo06Rgi9wgRD1wRpiJlsdURMRrZSQydHh1UCl6dvJI891uc6wdB6QiVHFRRTlYRPUgpVRp6tRy5BGBO-Guu+u1JWOuxJugu5uEpoudGWQjZ4GgaLGZxRQ1GHGpY25DRlJA9WxvdtlO+QxIxYx8lvY0xRlR2bxYGHxZl-xfxVGQJ1ltdmZ1xEJUJMJWF8JM5D24pXOm5AeCOW94UwdDlil6RCJl0CVyCPl-ucOCOwAuO8o9wED9OAgmoAVRdayvgwADIiRVVYVtVEVP9jVN0D2CN-VM1tqK5a9Y9ax9wIe39d9Kp2ZDp0FvJQDep553piZlpbwemSZeR9UP9U54Z+90+DDbpsZZ9QlSZemqZN9OQkVWZ9p-DNV-CuF28LADYKgbDFlJaVIfE5i4jcaQ8DI5i0DKC6wMosgBE5saFfDx5pRLleFkRXloDSVwegeUDN+MDtOEeiDTZyDcQqDeoXZPZZVbhGDg5TxudY59VXFNpVj+Dl0-FApU1WuON9RYG79Fun94e9OuDPFxJrphETDHpgl8F6WHDgFJT6e2c2TB5mFUoTpgjADxlIjcFbD5TDJ+QyF0jVTL5NT4TpRSjSUKjPe6jGWt6+jOjCFDJW62jI9lMDiJjigZjvhFjUTe51T1jR2tj28ID+RRFCI7gmTIWrjpu7jBzt1Xj+VidqDdF10TFYAITQ53wo5bE45NDdlOTr9-JnsLDQl5semUa8WcN-pGWt5keUAeW0eseW2emUl31+lAjUZrpX5PUP5rD5lIzgFFl3DP9LNf1MxdTCLSlJloj8FGjTJHTMj+Jf9uZpiqpLWkWTNtYfM0NsNFlhD-aA1yNw1BNk1mNJqSTQ6uNQF+NaNy1CENW16I6nAteCdrZwC6AZeXlH1DgQYaYaI3dFQgpUGXYkQWWJQoQucc6sUJQ9AnVTYMN8QaDJVvZ-ZL8w1bLLOQ6nMpIWrkIW65perBr4QRrkYpr+IFrATGhQTmo3QXQtrIWUEJrOgZrSdAbpV5V3QQIiJorhwoNfQddx49LN1Uo+1ZNKtQQ16tNjk9NNNuJ71N1zNsLrNz9ANoNS8z6PUgN0a6bvYemJNB1vYFzxdlrgT5Vd1-4QRT1xbjN5b1xOL1LNbswdbLWBditos2S7Yp1Dcvcx451+EyYL6nQAQDqvYM034Ie-QO7dRG7pY27Egq7ympYB7Z7F16hNZom+mku5FFxSR5dB9WyPIt4Q7MxPh3CCjbEUUI8YdClDVVL5k1hnIWqHoIghq-AXg6A7AIkx4IkTst4As64uySyAgYA4wmoQAA)
+
+## Die Angebotsseite
+
+Hier angenommen: 
+
+- Der Nominallohn $W_t$ ist kurzfristig fix.
+
+- Zu diesem Lohn wird jede beliebige nachgefragte Menge an Arbeit angboten
+
+- Intuition?
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-cap: "Neukeynesianisches Makromodell mit starren Nominallöhnen"
+
+library(ggplot2)
+library(patchwork)
+
+# ==============================================================================
+# 1. ZENTRALE PARAMETERDEFINITION (Baseline ohne Schock)
+# ==============================================================================
+calc_neoclassical_w <- function(K_t, A_t, alpha, theta_t) {
+  labor_eq_t <- function(w) {
+    Nd <- K_t * ((1 - alpha) * A_t / w)^(1 / alpha)
+    Ns <- 1 - theta_t / w
+    Nd - Ns
+  }
+  uniroot(labor_eq_t, interval = c(theta_t + 1e-6, 1000), tol = 1e-12)$root
+}
+
+BASE_PARAMS <- list(
+  K_t      = 12.0,
+  delta    = 0.08,
+  theta_t  = 1.10,
+  theta_t1 = 1.10,
+  G_t      = 1.80,
+  G_t1     = 1.80,
+  sigma    = 1.00,
+  beta     = 0.96,
+  A_t      = 2.00,
+  A_t1     = 2.05,
+  alpha    = 0.33,
+  P_init   = 1.00,
+  dM       = 0.0,
+  psi      = 1.00,
+  b1       = 0.80,
+  pi_e     = 0.02
+)
+
+w_neo_raw <- calc_neoclassical_w(
+  BASE_PARAMS$K_t, BASE_PARAMS$A_t, BASE_PARAMS$alpha, BASE_PARAMS$theta_t
+)
+BASE_PARAMS$W_nom <- round(BASE_PARAMS$P_init * w_neo_raw, 2)
+
+# ==============================================================================
+# 2. MODELL-SOLVER (vektorisierter IS-Kern & Baseline-Gleichgewicht)
+# ==============================================================================
+r_lm_nk <- function(Y, P, M, psi, b1, pi_e) {
+  val <- (psi * P * Y) / pmax(M, 1e-8)
+  ifelse(is.finite(val) & val > 0 & Y > 0, val^(1 / b1) - pi_e, NA_real_)
+}
+
+p_ad_nk <- function(Y, r_is_val, M, psi, b1, pi_e) {
+  ok <- is.finite(r_is_val) & is.finite(Y) & (Y > 0) & ((r_is_val + pi_e) > 0)
+  out <- rep(NA_real_, length(Y))
+  out[ok] <- (M / (psi * Y[ok])) * ((r_is_val[ok] + pi_e)^b1)
+  out
+}
+
+supply_given_P <- function(P, W_nom, K_t, A_t, alpha) {
+  P_safe <- max(P, 1e-6)
+  real_w <- max(W_nom, 1e-6) / P_safe
+  N_d <- K_t * ((1 - alpha) * A_t / real_w)^(1 / alpha)
+  N_d <- min(max(N_d, 1e-6), 0.999)
+  Y_s <- A_t * (K_t^alpha) * (N_d^(1 - alpha))
+  list(P = P_safe, real_w = real_w, N_t = N_d, Y_s = Y_s)
+}
+
+IS_Y_vec <- function(r, p) {
+  out <- rep(NA_real_, length(r))
+  denom_r <- r + p$delta
+  valid <- which(is.finite(denom_r) & denom_r > 0)
+  if (length(valid) == 0) return(out)
+
+  k_n   <- (p$alpha * p$A_t1 / denom_r[valid])^(1 / (1 - p$alpha))
+  w_t1  <- (1 - p$alpha) * p$A_t1 * k_n^p$alpha
+  N_t1  <- 1 - p$theta_t1 / w_t1
+  valid2 <- which(is.finite(N_t1) & N_t1 > 0)
+  if (length(valid2) == 0) return(out)
+
+  idx   <- valid[valid2]
+  k_n   <- k_n[valid2]
+  w_t1  <- w_t1[valid2]
+  N_t1  <- N_t1[valid2]
+  r_v   <- r[idx]
+
+  K_t1  <- k_n * N_t1
+  I_t   <- K_t1 - (1 - p$delta) * p$K_t
+  Y_t1  <- p$A_t1 * K_t1^p$alpha * N_t1^(1 - p$alpha)
+  D_t1  <- Y_t1 + (1 - p$delta) * K_t1 - w_t1 * N_t1 - (1 + r_v) * I_t
+  PV_t1 <- (w_t1 * N_t1 + D_t1 - p$G_t1) / (1 + r_v)
+  mpc   <- 1 / (1 + p$beta^(1 / p$sigma) * (1 + r_v)^((1 - p$sigma) / p$sigma))
+  denom <- 1 - mpc
+
+  valid3 <- which(is.finite(denom) & abs(denom) > 1e-10)
+  if (length(valid3) == 0) return(out)
+
+  out[idx[valid3]] <- (mpc[valid3] * (PV_t1[valid3] - p$G_t) +
+                       I_t[valid3] + p$G_t) / denom[valid3]
+  out
+}
+
+make_eval_given_r <- function(p) {
+  function(r, Y_hyp) {
+    k_n_ratio <- (p$alpha * p$A_t1 / (r + p$delta))^(1 / (1 - p$alpha))
+    if (!is.finite(k_n_ratio) || k_n_ratio <= 0) {
+      return(list(excess_demand = NA_real_, I_t = NA_real_, Y_IS = NA_real_, Yd = NA_real_))
+    }
+    w_t1 <- (1 - p$alpha) * p$A_t1 * (k_n_ratio)^p$alpha
+    N_t1 <- 1 - p$theta_t1 / w_t1
+    if (!is.finite(N_t1) || N_t1 <= 0) {
+      return(list(excess_demand = NA_real_, I_t = NA_real_, Y_IS = NA_real_, Yd = NA_real_))
+    }
+    K_t1 <- k_n_ratio * N_t1
+    I_t  <- K_t1 - (1 - p$delta) * p$K_t
+    Y_t1 <- p$A_t1 * K_t1^p$alpha * N_t1^(1 - p$alpha)
+    D_t1 <- Y_t1 + (1 - p$delta) * K_t1 - w_t1 * N_t1 - (1 + r) * I_t
+    PV_t1 <- (w_t1 * N_t1 + D_t1 - p$G_t1) / (1 + r)
+    W     <- (Y_hyp - p$G_t) + PV_t1
+    mpc   <- 1 / (1 + p$beta^(1 / p$sigma) * (1 + r)^((1 - p$sigma) / p$sigma))
+    C_t   <- mpc * W
+    Yd    <- C_t + I_t + p$G_t
+    denom <- 1 - mpc
+    Y_IS  <- if (is.finite(denom) && abs(denom) > 1e-10) {
+      (mpc * (PV_t1 - p$G_t) + I_t + p$G_t) / denom
+    } else {
+      NA_real_
+    }
+    list(excess_demand = Yd - Y_hyp, I_t = I_t, Y_IS = Y_IS, Yd = Yd)
+  }
+}
+
+make_r_is_at_Y <- function(eval_given_r, p, r_min, r_max, n_grid = 200) {
+  grid_r <- seq(r_min, r_max - 1e-6, length.out = n_grid)
+  y_is_grid <- IS_Y_vec(grid_r, p)
+
+  function(Y_val) {
+    if (!is.finite(Y_val) || Y_val <= 0) return(NA_real_)
+    vals <- y_is_grid - Y_val
+    ok <- which(is.finite(vals))
+    if (length(ok) < 2) return(NA_real_)
+    gr <- grid_r[ok]
+    va <- vals[ok]
+    sc <- which(va[-length(va)] * va[-1] <= 0)
+    if (length(sc) == 0) return(NA_real_)
+    idx <- sc[1]
+    tryCatch(
+      uniroot(function(r) eval_given_r(r, Y_hyp = Y_val)$excess_demand,
+              interval = c(gr[idx], gr[idx + 1]), tol = 1e-11)$root,
+      error = function(e) NA_real_
+    )
+  }
+}
+
+solve_baseline_nk <- function(p) {
+  eval_given_r <- make_eval_given_r(p)
+  r_max <- p$alpha * p$A_t1 * ((1 - p$alpha) * p$A_t1 / p$theta_t1)^((1 - p$alpha) / p$alpha) - p$delta
+  r_min <- max(-p$delta + 1e-5, -0.25)
+  r_is_at_Y <- make_r_is_at_Y(eval_given_r, p, r_min, r_max, n_grid = 200)
+
+  sup_eq <- supply_given_P(p$P_init, p$W_nom, p$K_t, p$A_t, p$alpha)
+  r_eq   <- r_is_at_Y(sup_eq$Y_s)
+  m_calib <- (p$psi * sup_eq$Y_s) / ((max(r_eq + p$pi_e, 1e-6))^p$b1)
+  M_eq    <- m_calib * p$P_init
+
+  list(
+    r_t = r_eq,
+    P_t = p$P_init,
+    real_w_t = sup_eq$real_w,
+    N_t = sup_eq$N_t,
+    Y_t = sup_eq$Y_s,
+    M_t = M_eq,
+    r_min = r_min,
+    r_max = r_max,
+    params = p
+  )
+}
+
+# ==============================================================================
+# 3. STATISCHER GGPLOT (2x2-PANEL OHNE SCHOCK)
+# ==============================================================================
+build_nk_ggplots <- function(eq) {
+  p <- eq$params
+
+  r_low  <- max(eq$r_min, eq$r_t - 0.05)
+  r_high <- min(eq$r_max * 0.72, eq$r_t + 0.05)
+  if (!is.finite(r_low)) r_low <- -0.02
+  if (!is.finite(r_high) || r_high <= r_low) r_high <- r_low + 0.10
+
+  r_grid_is <- seq(r_low, r_high, length.out = 200)
+  Y_is <- IS_Y_vec(r_grid_is, p)
+
+  y_span <- max(eq$Y_t * 0.35, 0.5)
+  y_min  <- max(0, eq$Y_t - 0.55 * y_span)
+  y_max  <- eq$Y_t + 0.55 * y_span
+  Y_grid <- seq(max(0.05, y_min), y_max, length.out = 200)
+
+  # --- Plot 1: Arbeitsmarkt bei konstantem Nominallohn W_t ---
+  rw_max  <- max(eq$real_w_t, p$W_nom / 0.7) * 1.12
+  rw_grid <- seq(0.05, rw_max, length.out = 200)
+  df_lab  <- data.frame(
+    N  = pmin(1.0, p$K_t * ((1 - p$alpha) * p$A_t / rw_grid)^(1 / p$alpha)),
+    rw = rw_grid
+  )
+
+  p1 <- ggplot() +
+    geom_segment(aes(x = eq$N_t, xend = eq$N_t, y = 0, yend = eq$real_w_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_segment(aes(x = 0, xend = eq$N_t, y = eq$real_w_t, yend = eq$real_w_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_lab, aes(x = N, y = rw, color = "N_t^d"), linewidth = 1.1) +
+    geom_point(aes(x = eq$N_t, y = eq$real_w_t), color = "black", size = 3) +
+    scale_color_manual(name = NULL, values = c("N_t^d" = "black"),
+                       labels = c("N_t^d" = expression(N[t]^d))) +
+    coord_cartesian(xlim = c(0, 1.0), ylim = c(0, rw_max), expand = FALSE) +
+    labs(
+      title = "Arbeitsmarkt (konstanter Nominallohn)",
+      x = expression(Arbeitsmenge~N[t]),
+      y = expression(Reallohn~W[t]/P[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      legend.position = c(0.85, 0.85),
+      legend.background = element_rect(fill = alpha("white", 0.75), color = NA)
+    )
+
+  # --- Plot 2: IS-LM-Gleichgewicht ---
+  df_is <- data.frame(Y = Y_is, r = r_grid_is)
+  df_lm <- data.frame(
+    Y = Y_grid,
+    r = r_lm_nk(Y_grid, eq$P_t, eq$M_t, p$psi, p$b1, p$pi_e)
+  )
+
+  p2 <- ggplot() +
+    geom_segment(aes(x = eq$Y_t, xend = eq$Y_t, y = r_low, yend = eq$r_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_segment(aes(x = y_min, xend = eq$Y_t, y = eq$r_t, yend = eq$r_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_is, aes(x = Y, y = r, color = "IS"), linewidth = 1.1) +
+    geom_line(data = df_lm, aes(x = Y, y = r, color = "LM"), linewidth = 1.1) +
+    geom_point(aes(x = eq$Y_t, y = eq$r_t), color = "black", size = 3) +
+    scale_color_manual(name = NULL, values = c("IS" = "black", "LM" = "#2E75B6")) +
+    coord_cartesian(xlim = c(y_min, y_max), ylim = c(r_low, r_high), expand = FALSE) +
+    labs(
+      title = "IS-LM-Gleichgewicht",
+      x = expression(Output~"/"~Einkommen~Y[t]),
+      y = expression(Realzins~r[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      legend.position = c(0.88, 0.85),
+      legend.background = element_rect(fill = alpha("white", 0.75), color = NA)
+    )
+
+  # --- Plot 3: Produktionsfunktion ---
+  n_grid  <- seq(0.005, 0.995, length.out = 200)
+  df_prod <- data.frame(
+    N = n_grid,
+    Y = p$A_t * (p$K_t^p$alpha) * (n_grid^(1 - p$alpha))
+  )
+  y_prod_max <- max(df_prod$Y, na.rm = TRUE) * 1.08
+
+  p3 <- ggplot() +
+    geom_segment(aes(x = eq$N_t, xend = eq$N_t, y = 0, yend = eq$Y_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_segment(aes(x = 0, xend = eq$N_t, y = eq$Y_t, yend = eq$Y_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_prod, aes(x = N, y = Y), color = "black", linewidth = 1.1) +
+    geom_point(aes(x = eq$N_t, y = eq$Y_t), color = "black", size = 3) +
+    coord_cartesian(xlim = c(0, 1.0), ylim = c(0, y_prod_max), expand = FALSE) +
+    labs(
+      title = "Produktionsfunktion in Abhängigkeit von N",
+      x = expression(Arbeit~N[t]),
+      y = expression(Output~Y[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(plot.title = element_text(face = "bold", hjust = 0.5))
+
+  # --- Plot 4: Parametrische AD- und AS-Kurve ---
+  P_ad <- p_ad_nk(Y_is, r_grid_is, eq$M_t, p$psi, p$b1, p$pi_e)
+  ord_ad <- order(Y_is)
+  df_ad <- data.frame(Y = Y_is[ord_ad], P = P_ad[ord_ad])
+
+  p_hi <- min(max(1.5, eq$P_t) * 1.4, 4.0)
+  p_grid_as <- seq(0.25, p_hi, length.out = 200)
+  rw_as <- p$W_nom / p_grid_as
+  nd_as <- pmin(0.999, pmax(1e-6, p$K_t * ((1 - p$alpha) * p$A_t / rw_as)^(1 / p$alpha)))
+  df_as <- data.frame(
+    Y = p$A_t * (p$K_t^p$alpha) * (nd_as^(1 - p$alpha)),
+    P = p_grid_as
+  )
+
+  p_max <- max(c(1.5, eq$P_t, P_ad[is.finite(P_ad) & Y_is >= y_min & Y_is <= y_max]), na.rm = TRUE) * 1.12
+  p_max <- min(max(p_max, 0.5), 4.0)
+
+  p4 <- ggplot() +
+    geom_segment(aes(x = eq$Y_t, xend = eq$Y_t, y = 0, yend = eq$P_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_segment(aes(x = y_min, xend = eq$Y_t, y = eq$P_t, yend = eq$P_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_ad, aes(x = Y, y = P, color = "AD"), linewidth = 1.1) +
+    geom_line(data = df_as, aes(x = Y, y = P, color = "AS"), linewidth = 1.1) +
+    geom_point(aes(x = eq$Y_t, y = eq$P_t), color = "black", size = 3) +
+    scale_color_manual(name = NULL, values = c("AD" = "#2E75B6", "AS" = "black")) +
+    coord_cartesian(xlim = c(y_min, y_max), ylim = c(0, p_max), expand = FALSE) +
+    labs(
+      title = "AD- und (steigende) AS-Kurve bei W_t = const.",
+      x = expression(Output~"/"~Einkommen~Y[t]),
+      y = expression(Preisniveau~P[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      legend.position = c(0.88, 0.85),
+      legend.background = element_rect(fill = alpha("white", 0.75), color = NA)
+    )
+
+  (p1 + p2) / (p3 + p4)
+}
+
+eq_base <- solve_baseline_nk(BASE_PARAMS)
+fig_nk  <- build_nk_ggplots(eq_base)
+
+fig_nk
+```
+
+[Interakives Neukeynesianisches Makromodel](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACALwzZc+QsVLlK1WvESAjBgkAtAKIA5ACpYAggBl9EgApnzAWX3H9WACL6AYgElD3494A8oYS7HAAHlAA1qQSUUQwqFCkDHDUEjC0sQDKdAAmcIwAtNkE3IxZpADucFkUwhCSas0trW1KIgRQ1AQA+hBwRATUUJyctF3UvVUSADxFEgBmAK4QBCkk7ADSvaS4Ema7+92o3FD7pNxwpFC7AhIgIhISI-REjL1wAI67cwsraw2EHYVXujwgz2ehjyfwkO1iACpQuxNBIFiczvckYdYgB6CSggB6KIk+IxUAakIkhk4sNRC0u11ueIJT0h0LR1M4bIAvmzVrRGEQiKR2K93p8fnsJHxyIwAG7daQSAjsRk3X4Aai0cCKADZ9poAAwmgQXIjpKQ6oqaABMAgAJEKRSI+aIIAAhMzZfS9OyObKwuicUVs+FU55Wu0YI24NkFag3KlWo0xgAccYhEnVzMjWgwxszzxzu1RUYLsbZAHFfhHy2nK1ma6RUcn8w2ixJxgBzGBQNvaE2d+hMusSVMATgNbJxEeVtpjjeeONbkKtC6NAFZO+S26mAMz7zs2Xp8LJr-ND+MOOfK1NLiSocZz8tXrP0Vd7jAdtmoWifMd71tEQGhEKp+kGXpmBmeYVW6PoBiGEYxgmbppnYNkvR9P17DMBxsgdeF9iw31-TwgicWI71SNw-CHXJKjsLIuiS1IECRBInCAwdAB1foElhIVVjydhOOYgiTzPRECQgogoKgKp9ntEQRD47ILG8DwsF6BxfFhe9VN6dTNNcHSzAADVhPtwnYPUY32AhajoCBu1E6iuPI3j+JgCQkQ3XytCNe58WNUCIGMrTei2fQAE1A1g1UhDAPiIASJL9iS5t0okTLS2ypKcXysAVyKvIHCKkcbiKns+ySsLaE4XpOHyQpejKKAXLgGFYIBdZaE2VA2uWRh9kG+hRjgZUxNo7JzUta00zBNlFneUIohlCEItM6K4qWrNnnlIbGGeWDBoIYbgGAKIAF1rrZA7enGzhJtOx6Jsum67v2mVFlCBqMAgZZqGodhDvOxh7gAH0hiQAEJ-sWKS4FBo6BHuAZwjY77aF+9goHoTgUfBzlDqeuB7gAPmzC17kYa5huBUwAFV9EpCQ3WeTxLB9V0VMaaR2kFoXhdkDQFwkBxAg8CwLBKQILAANVcUJ5TgGJ3ga2hCjlCRvGyIotkKCFtXlC1qBDAATiA8lobtJt0ZYQw6vJOEVCp8eoeoNBFn3ffUCAPmoGB+nWnrVj6zYYv2Gx9gcUbxn2D9Rv-cmHjZRV0lg9gn1oAKbACmLgsfaz2Djha2ZxtJnvYBGkdB7p7gAMgkDOJCpo0JGbmK2-HfYM+JVF8Q-e4Fj-T59kMQ46bQho3REQaoDyEPYV6oF2CjiQPga3oM9j+PaETzRk8+PbniIUOFlriA6nYLfGozpuZU4DBEev8h18f9ee6CzvkTvnelTajHqndubMiDLFiLBOmqB2CTygnANC+xPYuUuB-MBEDgDn2urCUupJQg5wLpgm6aMArsFvqee+3QiHYKASnAQhJh5snAVjOeEBODLHQNQVgvRuy0FVhAP0K9w5rxjhIFKCR9hEQOEcCQ5JT62CalARYL0Fgl1EZoXUeo2bTymDBVRUAbLiJgIaTRRcTycCUXANkhhejdQWOGJEZD6SyOoKcCkAVZz4h0dMehJIySuMxNY2xVk+DsBLjYvIJj9RmnHBgCc8S2YxSarCWcjj4SEjkaQiJA9ORyLZsGUU+crTmMsfsbxMwrTlInr8K0ET9hJNpFaBps8+aSAVmrUgGtxja0mnrA2w1VYSCSXrW+DQ9a9CSarAgQjAT9WBCNR88jmGCTgDAuB3ikEUG7KgiGbMCipWDsdKBEggEOgTFVLMGdaB2IJLwMoNdn6vxvvshIUFH4vMOd-CuuNkHbO4PXfI9wZDjlpvTRgwJmFhWeFEfokIs6oHogE-sSIEUrjwR8qCwArl5Gur4weoRnEIryWycCLYToLBJKPRFbisSPgdGipEMKICEiJUioJZK6ScgRaxfFpLNDp26Nc20sIqh3P+VfG+NiWyPylaiUBbIcahF+ag7F9oBYgs3mCiFECoUyjyOEOFCxsVYsFXkW0X1oWwvJXEfoJr8jmpJaWa1fK7VCotdSJ1sJZWurNe6j48pDWb2ANc8IX0wyetgkygKsq2TeFrLCeEzjKV0vOe4lFhFdhsiSRy069KnVIkTSy6lZxo2lhyVSuRbI3ARoWNm1E2pk0ItTbSxNnI+WlrJRS+tm8d60rjVjZ4NgFZOqzu2pEsqTkSGrZ2ulzZNBFxJNqf1bNEjTOtfixddLKpQByfiBFNU00Esncu4kjaHQHqLvu22fY0bxgoAJWCzjV18wOqa-cIqxUPJfnXD5j98aE1-T3DRNogoKp+VslVb6gUplBaQBm7BIUvokMw4N+qfX7lujg1d6HsGOKHaWHDXKHTNnuJqe6t4KMRn7YR05JH0X3pgDhphEDebuj7FEOAnwM48L4RQKCMyI7AlQPI1eczb71N6NwVgwm07fSZfJDYODWVuICqip1+Jb6TqbWkG4aNd1HorUi292Ncbw0eXXeTzANhQxhpZ5I-U5gwdk3OOmcHwVigaqGb6VIIiOTGLYuAfZrbKnWQgqY+x+0hanmF3oEm9ZRfgYgoZMJanRcQeRqkdaEsbI9WS1LiXwtwidflnL7aSsxc7HOadZZqRpcKwAYRqbVgrsWJDZCa6FpLjW8vNY2RlyEPFssVdsMOnrnXCtlDgAQGFY26u9H68ZqkrCqTtqzoS4th61NkscXZ6zRbyTkYnY+ojPK8F8vI4q9gZnv1v2RrKmzuXUSzCc+CFzWqPMhgwt5yEvm4D+YKEFlLvXhuRfK0l4ZgYweFZikD8bsX+vPCy1D1rE7keSOK8DpLZXMfhYR1OjHcP9jdaG0l9rsQ0cSG6zVwnePBsU-w7NlrDkrjTYJ3NhbbNnjLchK2yN-QFMOfHXlb6kWE1Oq7UR5tqmM0DshB6Xo3hrX9vI1l3NDKistn20ijtmhy10srd9arsIssNvW1Lgt4uZLbce5yTdEMAry+8Ehwdo2nsUrHTb7URuqVzoXd2iG5HBtUizkkqTqAiN0e1Az-l31V2Bo3d2hF279NXt7Ieu3viz0Xrwanm9nPKfxtgnHpEPFnfJdhMT7UkXaOZu+r9-7gXnbG5hLWyT0my8fM5ao1ABAVcK-ipfXGEr36Acbs3f97BANU2A6FZzEYwk99IdHiPdxJ3V9nav-EHzyM8gkFXSar2Ixw532Xsn1rQ-SZX7EBY3XyNU5wf72lZ-tQe4nV7y3CK51l4KV9lzTWFnE5WjdYRZNb9r7Bn5Whk77DNjKif5HD9Yw7Kgw5xaQ5DL977DY58rVJjaljo49aJqVaQhI5oEtj7BG5WjVZE4Y5U7QEY5wGkH9Z05iLRyu7KjR77D16NQA5N5WicEBaA6EHPCTas49Ym4GYpo6aHqtoUr3417SrkZsxuisLsacb-zJATICZrxwDca8L8JQSjRlK9CZAQCGHWT7ACLdgVBA62imhz6WHXL8awTPRfDkLGGmEGKcjAYGgvAQbcAYDLJWgWFWFszcLbz2E3LjKTJTbsDhH6GLJIaiaRwALUDyLPCXbXZPLvyTINwSDQxoGtzPYaqubwZw754Zy0iwShGNThGcjZHUDkbnwfoTDirma3YAqcCLaQiXbKr-Lnz3CzASBqrFHualHkaWGwixGMDULkaKiwjlHTHfScDTKwSirNH1zABFA9H1wCC4YtxQAbGaDYKFGgYmZKq+FcAEDQZFHvajHYz6qwhLHACHHkakBsD1bJD3L9YCjOiiiJHzL3DaFoS6F8aMDiZoFh5IHJGOh8HcHWyCGUayiFCtxWiqiWGoahr7BokhqTqHExKdLzQz7zpOjCh7D9aFBCjHRWh-FhD3DH7fSKGsYiCcAWiqwhxGFEAJiaFiaoD7DByTAMAhZMwyyJwTTwK-S1JCkWDyLbxkywhmZNQtQfDtSdQiQ8kSDTQBjfJ-SNSylj5wz-SAzAzsBkxikkKH7PDDHAgml0yLAMnujPCAlTDAkCJHL6IcZcZAm8YunZzaJGEeG5q7jprq5OJEaZJBnqZ0o8qZ7raZJ7obYjwSGJhQBsgfDGFWQGLsBFDaZJk4m6jbhoipi2ibi+nbzqHdxF7RCqEUK9BllhA6FelxFqmpl8DuHhDmE8JWHzimhIbsKDRSQPEcKoBcI8Z6E2DZwOiSRvyjReQHLTlSJbbTkG4WmnhvyBpqGkATJcAcIrlZAOjNJgahAZF1xbxvwkInnniwT3ibhIaXYGlAwgx8mCr0BmnkaPl0D0BKYOgEJIi9k7mkB7lNQLphIZnnmxCnLAJRJaL0JJ7zq8hsgOBvTPRWRtRPnS6TlZDwXxrpk2TAYAAssciFk0pyZUuqt5OpE0qRCi3wsICK6Fsuy51FUCf5vIe+5sB+5GfB4eYcsymwJ4D8c+VIjUpAiQA5nC3Czpfo7AfF3Q05Ric5MiC5+uRm-WHwwlXFCw65m5QliQAFHR-W6Rw+yMqliQD25CalWmX5dCjm1xbmwItxc4C8S8BRFKCFLI4535XYuwOlzStKZCxl4e4FdCRajC32jlyRnI0l9R303Ozwg0sRz0LAZQDx3w7AqYhYEguF9kPhKCfhAREgm4JxVINsiwiwjU6lXYaAQ5HAcVVhTUCCjAZQHB4QfmZVZRpqp49xKxn6hlk+OMpVvQwmuqg6koNFE5zFpxYo5x2KHV4QlM64lFD05VNVDhCVDV3APqM17qVIh0NyxV-VqAG1IaW1kIPYAiypdsFRCwqx9yO1GxWxO1OxAUt1NoRxMG+l4GOVXAtsZ1ZwnUHRXyAlEY2JTh31bUv1F1Txx1VIJ4jFDIbxHx-yeOzw3xJJYQzVf2ZV+wiJCoSoKJKMB1R1fcA16JOJuKc0yohJjoPx8JPmjAFJyo1JqctF41FG+eXOJ+ix255lThg5w5ElY5MNXwsl3k8l0oilymgS30HwsNPapZG5MUW5g0alul+eBlrRN80tXwZ5I1TFUkcF9pXY25MtvZVVI5fGAtkowts5dK85eaYt8ZbI3wAWkCCwjpZt3pmtEmEJVov53wKtKZMW4EMtCKRieCgtVauwOtCwvtXwulnI5SI1P5RtsdUqSGyysETtBQsuzCY1sQlGsE4dWYOdCdeda5gdkozG-5odt4uaRildDoUqlGolkoDdteZ8ECAFpdNd0dydul9d06TdsE06FdRdHdrlg9Cwrl9dCFspc4sEM9E09db5ApEYReKF759dqZHh3dPa1km9RhfAFGTFxh9dbtElrpe+9ZehjA+9ctGha51ZZZ9dSQzAMAtIc9o8AdtlCGOqjJ-MfsADgDos-M+4OgJERQWAeg+g3g9WAAEkYJ4EzIYFsAEMEEYKEDYUaIUBIFWJUNg0AiwLANcBUEsVcAcG4AsMJAcPrFsAMl7P-UA4wz7CIHkNBGyUOSKJdUsMImJt8LGHvl8EfBIGcI1DwEMFEPIqgB3BnV8EaF+YQ2-b+G7j9KECI01NwOIwCYI-I6-bSPvo+EaEhiMKwMwr-pCH2K8bQDZKqEI7aDTXOEeBlTEgHEQBUoMeYcQPNHYxIPQKwEKG48zKzIQVUNcpcI0iqCiIaGaORlcLbNwKQOEzY+mIaDGGzGzC-cad2MqElKseQNlIsFk1aElPQCMNNtlJ4xgAYg1Nk2AJYXAKwDYeUxaBgK8DUyU1AGU3gP1o5OEJU+ENUymHEt4z0y0-jHeHEotEhgInQD5AlKlSk4VRIAIkwBfF2Clfw4OInKwOM8pAbUknw7CHw53VmpKMo5dmo2I9Nlo5oJ3axUhUc9mkhh8Dab0NQK49auc6MOo5oxkKEkc6pRwdo6pQCWxQI3I6pSmWKZJnE7CJ86Ixo1cxkBmf8zIt8Dc8C3c5NCi7LoHO89hWELI06AfSYT2i828zMAsFeb6bwN2NwCEsCCi9ZAFKmAAOzePPNwCLDQu0uTpUsHlXY9W4ugi0yvPvOwRFBAT8tHltEfA0vcAPayswuFFCsityuCSiszDahpWGMG0fCxHVNOEpVCuGFyubI5X+EQJdmLNJINTSMLCRE7zRF6u1UNSjTWsUJnO4wXMIsSO6ztZRGqjOsOGuuPjzqYtoG2tIbcIrTnSNRplF6hKqj7OyMSZovONQAYCMA+RWiBMhG9AxuOx+kGoVnWPrySj8PJvzrmEZtZvKi5tSs9XRtDCFvGEkJNuxvEt0gxgNvq3vztstsGJtv5vNtxv+kLCgM6vPDcKcBJAQglvsD9ujsGoLCLvEv7CrtMtIgHjFlRtQRxMbnxv6I2T8MbuH2UsYCbibgBTTuzt5sVC0sHtjsSAbseFasXtXtIg3sdQ9s3Y3zcL3vxNFsPb-v7tFvWUgcPvEv3AQeAdMuVF7uQdpnagbi7sAcbkrM0WuakAcCqgwcHstnPsIeweDvmHKg7tZh4ePSMCrOUcrPAC0fUdtxWiUdpnNwMehzMdEePuhonM1GGsuElxXnrtcdQfCdodFtmt-IWvk6DHdkG2SBFCKe2AWCBDGBaChBEAjgQjORRAdGIAHCMAjhZCcB9jUfX6KcpngRwdHsEvgvl3ShwvfOItotOj2fhv-P2duszkCT4isvVuZvZsSC5sBTaB2g-uZFGVWeDu5EwyMBRfFtOZxdgewQTuWcdnXLJUuFCebzxeSeXDSdWu6rQh2vFyhKbMGMy6kKNpyNhkVeeI5fpd5B4o541dGZszQieuqNfOXO+uoDGEohZWoA3MOLIiEo3O1dDd214JJfhHNd7rjdtfhvFdIYZOmfKiqibgYDeObf8MTspPFnpNvNeZUiTz7DhAzPKjTO0DGLPsXd438NJfWTRPfSRCYw1OiB4DPsGIydJQfdnetNFNgDZSsAA85RA9dOx5QCH2A9mCGe1AJOmcxBrQkBOxkDYOGAJB8DdBvPcAQh8SkDCCfcrRkAYB9jQ-uMqgRCk9Q8Qivjbjkb0DYc1NEDZSvfhNJS0DA8GLs9gCc9A9ZhszhHsCeM1N1OsBphpjZSJjbOA-Mn5BS9VBA6svaLgQYenRYc4fzMNdPekdWhaJshVOExCPJCXdUdRBIL4xVzKgzsVBkCLAYRgAACkBYiw2Uyz1HnRhv7A3jJvlSqv1HFvI45s1vqAtvpA9vSUzvtorvn3SXKzMSyEFNK65AmMaNofGNYmsPRnCPWycAAAfoYMAKQGTV2NcpNFGEgnwOX4Md+A5BEOM1OMnxEKKBEOnyhJsFgGFjjxAHnzxEX9dLiDYP3zEuMAUPOJXwMMqKA-mT0w3-rwbc5H9rAnkA9+BOEQ5BaG06U1EAr9YQWFqewN6z8+aS8FX4TB12Umv1YRv-NElGILaPoCy5uB6HqLv-OFldL-OPns9L2BQAkwSzcylT7B+GLnIAQI3RaecXgTPK0I4xF6A8xALLI0GYDcC4UWWdUcjD-3gBkBCYIAoFpANAGos8BaEUlEgmgESBYBm-eAYgOQGoD0B30VAEQFlCEwCB0oFziXVGhJUow3hOAWDwQFICUBaAz7rP3LC4U7SzwTAX-2YGEswBuAuRmAI87ECZEn-GATf1F50xWA+4a8mADZgSDsBWvBQbokIFyCjBrnRQdKGUHkDVBgPMXpoLoGxVGBego5vIMJbsDHwnArQNwMoFg92mnTOvgahEG6pPYdsa2GY2eBJROkoffdulHIxBCKAQORzj1wWoRNW+dMdvnZX76Eg8gefJKKJAmiL9CeMSFIRn02CF9i+mQ7IWAHYClAfWBQjKGACrBVhQgHoPIVX0J51CGhoQaoZozsGQhd8+jE-kITT6pDxgJQjIU13aGexmidsEJmUDYjaCd8hBHgQkJqGA1BhxTbfkVHv6P9n+r-T7usI6Y789hYAPgTQMEH54+hoLAYRE32G+DvBGw+YdFUIIWDlhPzGxkpAnhmAPhILJCm8NqzPcqQPeOllaBeGItVQp3WrIaG8KaAtE4bMEZ8I8H-DIQ1ARXsqBBG+tVQC4WxllXBGTxvhk0DEQWC+GEFGeMvMHn90p7+DYkaYYCALyQwKclONgFTmp2FQIYtOmqWYXpz9ZFALAN4RTkUDZBBwjQyRLhoHGDgQAogZbdfmC1zqAs5GrlLzjnC85JwKuwCfJDAE0DCjYWXrbrisNFEhxJR1-cATKKNHyjQ2X5BOGaOVGTdVR4bQUcKJW4sBgKlJCJpt225ZU9u+YA7r+CO6hCIREgc7td3W4LsRObhQjuJx163dAxeNY1j2jlaIjngr3H7pAC55vdAe5I87mM0B7A9QeSUaIZD3J5JQ+kPIooFWEmFlBphzROYfsGJ6kBqe5PYZlTzJ609LwGYBnmQKSgs9PubPGpnz3Xbc8exuY2kVmCF48CkoYvCXlL3bFgA5e1yN-oMxZa+k1eo8DXsL3ITksTWcTZxmRzZhe9jeMndjoHyt4+1IhdvB3s700Ax8xOoHePjuP6aEwfeMnD4Cs0PHB9jxYfCPk7y26Xie08fC3uE1gpZgYAKfFvuEDb4jDgQgQCBKgAgQVDcQSUPPvoD4DxAYAWAvPjFGH77BR+1fIRov3f4ZgKRc-JvqnyKFpD2AnfboAAC8+AnAPPlMWL4j8y+4-U-pPxgEXs-BhEoxmfzLa2tDC+rTgFYLuEHC5xNfACc8EX6EwkkUou0eUQEl38H+T-F-sJMxGkVtR8LY-jEK4k2tOAQjINkvBDajiwAPgw4UghRHlgJwpA0kbsypDiSDR1yJBOqOFGyTjh8knYcJO0DmSoBlk7-nAF-56DK2hhdcWgTRaAt0WSgsgRQNv7HDqBAgnoeIJ8lYD-+LHAjmwJkT+SjRALTyVPycknCYpDwgEQ4P-5pSUpYtdwdCOynRTaBQg+vgEP1pshdBhU8tgFNcapsU20ojKRYIilqD6mtgvKWs18mJSQxyUlwalMaltSwppIzqdYPUE9T0mBUiSaNOxYcCgRHgpyUZPKbVT8wogoxj5LiG+jwhRASIQ+zzHWSdpwWYEapKc6+srhiUMAPFlyHPR8hRUHkU0JaEDA2hYPO6V0KuZPSbwVQsoN0N6lc5w210h3nrB+mxT2YiwrwWiKSE3S1pRwrYQpN2F1D4ZdQxGa5MBnsxgZ3TB3qjN4EuTFJmMnkE8LIEwyImQjWxkpDxHkyomTw0ySo0P46jXh3vQkSJJSYeT3J1MgkViKrZtjSRv3daZSNTDUi2QuqekQsEZGqdyBoQVYOQG05ITORNgIUHkGWAxA5knAAEGrJIBogLOWYIIhl346pVFw+ZScBOHzI9ECu64OTojiFHgxBkp0ORqkgq7pIpGG2AKPrLyB65XZS5IZBqLtkqIGZR-RFpNydmTcXZC3FTEiA9leyI5mIcNjFFtl0M2Q3CUPhyWS42cE5R0VWPUj9l0N-OtbHNlgBZi0pBwkvA2qtxYBBjMq3hTKvhNAbeNtAXorMBw2O7sh4RAYwLldxu4g8oxETE9gNWVlAdCCiY97imKTHpicx4PddpPOOnmMaeNTJWRyVVlAgNZqwLWRCEPpmB6A3AK2Lwm7AcZzwpsCEIYHyYkBaxTYpiSMwvmvhWx30Ekcz1Z79jAevYr7uEB5589RZbIEcV4LHHqCJxn3CwUlBnF5BhJyvA3neMiayIZO7vc3i8Et6viuwJ48PmeJd5u8zenvCBd40T5RgiJIEsCZnzh5ZAC+GE0vmPwr7MTq+C4fCcINiSN82QQE5vkMOKEQSoJME9CfRMwmMT1wE-avqA1gEbTJw8-AUVxI9n1JE5CoOAKtPuEmTrCB-IOVdI0kDBCYoi32VnMkUqgf5zk7YYTJkVMSLBVkk6vFMkEADW60oXAYAMIE3Ns0FkrKRosik5TKp3k-qTgJCmd1XFzgqxeNNsUGSHFZw8jAwKYEmKPFbitwctLKl2KamviwWRTQwCaCxBfUhKVIOMFmLZRpi1JdYsykqCIlU07qVoJ0FGK9BsgkJU4JMEZKOpTkmwXkt-BzTbOaS6URksBEU1PBkUvGTQu0BxK6ROsiWUyIyoyy0eEIOmByIED6cbACjYhg1EmzkNKGwWb0P0gkVdK2QJ4ReCVzCrijuJnAB7o1woSpLTRrsxURVytFyNVR-LeRZRSWV5BlGqyiUVpJ0lbKQ2LnXZTc32WTcrRTyuhLVObnQt6WwFUto3NSUngHOF0xIUaIBXudCWAK9NgFzrZFzWYIXDAPhQyqpNfwWy0YJlyNlFlRo0LPLrlUtZWzFmSXUYCsrkah090KK7kHrKXiEqaK-XU2R5L64ZkvCXnEbiGVHitcaUqmR2b8C8TgRCVc3CrnkkSQ1kNlNFTldJGzhyMXZbKuOY4mthCqjQXsqVRSBUldc1JiLE-gSu0k0UbmJKx8GSvIyyrRglymlXEniSjQS4jKs0cysbSxzNsNzerhqvnQp4bVaMfPEkkNVaqpujiMObsBZTOrSEBq7STHPjJ2lkV1nJFr8rYnSiAVWNIFSsJc6gr9GRzaNUjQoznKjQwaXtsjDTWPwtJHcCmJx3DGH0u4FCaRgWtA7WQS+0AKFYXOLlwqwuWYNWr+3fiDQnuMXXVXBycwtqn2C4a8p8rDX9cu1bZRFYszGiMd1e1wbDquP4aDqtxVocjr+EdFrc8a1c-YDt32D1z9unRFub6PBEdygxSUklixxI6RjAuqoadUPPIwjy0xY80eV2JnmfcQemYsHrPOeDXyweyA6ZTCC4DkBbYcQ1OLMtobzKjOYiJrMQDYS1jT5JPN9Q2N6ZvrBw9PO+VOM7Fncn5YPF+awFQ0c9BxzwQXlYWF6aLxxkvABVOOAWgKMAC48BQ1EgW+8wx14gPnAqD7hMbesoD8eeO-HscMFVGh8bATN4vimNSC1jV+OyijqJGf4pPvQuAlMLSJkE0gNBNICwT4JiE8UQkFQnsKS+WEimjwrwnsTBmdCwCZJpIngSpKdMBqNfFVhQBlgefIfhwtIWUKtNrEmfgIriRCKi6jAFfrCHeAFBQSua-JJpJLWYI3NRoa6NHBrIr8AtK-YLdkvxnaLkZLwemQuAMVkyT+nm5Rp5sKDrLRJSIvzQ1E0DhbDiIWxeLlpS2RafFBM2LciKBzuSbF81D5WJL82ErMVsRUYFIqEkAL4tW3ORUzLVWKKl+bq7SY1tqrNaotd-CqYIN0XrgP+ZAgxdzjIpNrkYSau4JRXqnzS+GwAlqUUujWZLLBw22ptNKqWLEClA0wtSSwW3Shk2G2rxVkoMmVKIZASvyQtPBUKVSpzSrfq1p02bT4laIzuM3B6rxrFtgNZbWW2Cm9wgpgjVxZtvKU7aolmMwHQevB0jTgdf28weFPKn8DHF-impUVO0abbGlXA1HacOiU1Ssw3OWISEPIz7TDp8TF9T4WCHxDY16k77DdOQEvSHprQoqMzr+k1D2dgYe6WkDZ1HDvQnQ-6d9KJnYzGdDvZAdzohnEzyMSw+nd1vF1ySYtmwsrRVGkW8DRt0usXXOBunoydFgkzpucJJmkiyZvwhuVTNhGQLeZ30CraiPl3oiWZDcuJEpC24u6f4+jAkd4wS3xifGU48kTQuFmTsJALSd0E0CYbh7BYGgTKm1lga+Bu4TMRXM3B9BYAlYWAb2BHoz0tARAywXOD1GoA568goyu2GYxSCkBPYoygYCDCSiGA4Aqs+pkotoAdQJlVwWkLaCKA2BCg-UfZEUAcAck0g6QdgPEHA0dQdYGPYwtjyIC48QNBPOqJ2CwnjRGAFgKACYwgS+j59LACvWkF9HPAQmeQS4FlP6zcBcKDvMfVj2BiT6IQSe4XVEBfpEM5Qs+-rM1DL6MBvAEAOTdvshBJQ66EPCjMxtPFJQtgKPG4Gj2Oin7oA5+qffjxZ1wB9OUfW0tlA1KeQjEPuqkGmStBqQNIkUXSIYF5IeF0DRkTA6ZAcAWQ+43QZYNX0QN0Q5KXYcgOHkGZGgY8c4FA12EVKv739uUKsWD2yA3BkgFiR2N2Et4QgYCnOgGbyXJ73hcDlItdXsXz0UH3I4kYjDIhDCrJxmW4Zg0-q81sHV9HB-lEcO4NQBeDFmzgAIbZE1gQApATUJoF3wiGRdYh5sRIfDVkcsqGccg1NHkMzRFDpBGgyofoPFl4SGhwoFodDDFRM0RwxeSrLVnygsgFsWILOBsMSNsoaBy8JIacP8MXDchpiB4cojeG6DsSNQ-4dYNv7tDIRlsEVHCPLy+E0R2I70HMOWHrDX0hI59ySPlcmWc65w2QYyM0RuIK4TCbQdUN+HH9hR9g2ADKhFQqwaQPIFgOCFWwvNqwLJoABTgcevEfelJGigBVFI1aA7AyHXDVoSgwRDKi9GfD+VdQ0MeKPboiobgBqEPvD7RBOkx0QAE3AiR8Q+Rv4atHaFHk9I24cyPcRt0hx3I-eGt1zgAjL+oo8EYPRFRX9cocgIkHeDdBJo2QZYATFL0QI5kEgQAMPATx+w1t3zJvGe1aRjo18a6OeQD0fx-o8wY6ZAgPQECTpMCCSipDrgj0UgOSIKjLBfozQ1nZPwonDQAAP9NmeikAKJFACGT7qbGb6q932XffvqtDmT+sLcmTcMb7AEAhQA1I7tlFiYPsamLLXCkaFQDhAH932G4N2E4AOhyg7AZg0fod6ljag5YuADMPiacAOMEACABRKgDcBkE+pucDcBKZwB5TxR+AJYwIBCUPYViTGWk3YjuhnoEii+tST4Byb9gzCOM2szSFLICYSJOAPoH4SihYzHdek+hyZP7AT+K0Y6IPo2htZCD2kHaNkCSEcI8gyQOALkGf1BGuAzC-YLAs+O7H3DAYD6LdHOG8hdU4MOmGQAGoKMRRCCPqKrHYAn9yiQYSqlwiqHlmoosUWaNwx4rAgFF32ANLBGzOkBuzUNBmXeSNLygSEex3c+G3lA75880AeAITHKL9EFgW0Cs0udfIckcYrACwJ5jcjfHyIpB82IoV1TyKVkFJ3jJOYuyiNFSYNDqHbBEgDm-+w53RmacYhEn8If5pDE7TJi4SoEY5lIBOZP5y9WS4o9kgmE-NIXlzy9D8hKWFI+NRSNpQUjLBQsG0naPXQC+OeRgn8PyMjQiovzNMXZTM8is07BngzPkMBLJTjARZgB96QYMFoc7frfoIWMg69AUlaHoAOgyLIpZ6GKWVBCXiduqBMx3UVPKmW5Kya2IUBsA+iT+rDBSOwyO5SDOLVfOS4xZ9ZyWALVoPi50R5A6XWF-5f0xUEDO7BgzRlrzcYGDMgW75hzH4Ohbsvf8fWNZFi7CFcsYCtRoQHrjFewupwHL4jM0+G3oBl5FgQE2xH1S5KbBd4EgG2LwgSZJD0iyVoC4MjyIT5+KAxY0MSCKClXjOnIe0AJfcxJRDGmM8QQJuzijByARoM8ZqAwDZQWrCTOoTHxiQPwOa5GWszcBfiv1kY-WQ2E6ZdNumgxeOJKOROoBUS2EoQVSgiDaFbWwAYBifVPvYD49jr32MIWAB2vd9QgUB-EACqOvU6qQSUJWbUE4BmaEEywUIC9eusUYkovplkEpuQlYDQg2aV6z-tvAAGUeywHyOwG6zQ37GhYiAKrBDBZA5kFAUIP2hRsnWPQf2MoBbEWApBuwcx0IFKnxs3WweWwbkxAFJu-rjoINyGzUYsNWHqbQNsAIAbYSeYKAFEooPVhZzrQ1QlhwngtnhLsm+dLE64TTb-3ILI+8K78cpeBb2N5bgm6PtlGUvIG1bfVxW-uGVumDDBBPXW++JQUG2tbudZg71bNuK3Nbn3ZS9mmtuILbbn4+24nAdDdZnb6tlBe7Z8YOh+03tvW5+ItsO3TFQd123Actt1oI7LG32yGY9vCEZsmWqkMwYaObW5bwd53rhW-HGnVbeOH23bdzvecYAsd--SHeLsl0y7Ctiu9lGNMQrTbcdou3Xc7rV2Nbxdr243fLtR3PuxpwO13ZrvO9Q7mE8OwPfbst2Y7Y9+Oy3aTulg2awe+EpcZKqFB+bGdijLlY3J7UuARLa-P7YymiD7GG9-KyVW3uh0Fg2tkWoMWdtH2t7edtzufaNvTAZE+4a+3ldvu51OQylzbS-cPtv2+q297NJ-ZCX2hf7m9-+8aeJwP3gCV90B8fft593fgD9sAjA7xw33wHpioB2AJ-uoO-7J9401lgft1oqZ9jSq9FequpwurSUcNoXad4jXbQCdrsA6FnszplLzDlO5CGYNJ2AYRDcJlzAsA8x6SvIXoxUFQBdRoVLMfYBo1VjOjAmicNLXTCByyPEFHTPgIUzB7cgHhrCHgHwFYBmB0A7AHPcqBz2YS0zzoyM9I4EBgAeQ10IAA)

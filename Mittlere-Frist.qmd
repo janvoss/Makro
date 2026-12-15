@@ -1814,3 +1814,291 @@ kable(
 ### Reflexion
 
 ## Neoklassisches Grundmodell mit Geld {#sec-Neoklassik_mit_Geld}
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Neoklassisches Grundmodell"
+
+library(ggplot2)
+library(patchwork)
+
+# ==============================================================================
+# 1. ZENTRALE PARAMETERDEFINITION (Single Source of Truth, Baseline)
+# ==============================================================================
+BASE_PARAMS <- list(
+  K_t      = 12.0,
+  delta    = 0.10,
+  theta_t  = 1.10,
+  theta_t1 = 1.10,
+  G_t      = 0.50,
+  G_t1     = 0.50,
+  sigma    = 1.00,
+  beta     = 0.96,
+  A_t      = 3.00,
+  A_t1     = 2.85,
+  alpha    = 0.33,
+  # Geldmarkt- & LM/AD-Parameter
+  P_base   = 1.00,
+  dM       = 0.0,
+  psi      = 1.00,
+  b1       = 0.80,
+  pi_e     = 0.02
+)
+
+# ==============================================================================
+# 2. MODELL-SOLVER (Arbeitsmarkt, Produktion, IS-LM & AD-AS)
+# ==============================================================================
+r_lm_fn <- function(Y, P, M, psi, b1, pi_e) {
+  val <- (psi * P * Y) / pmax(M, 1e-8)
+  ifelse(is.finite(val) & val > 0 & Y > 0, val^(1 / b1) - pi_e, NA_real_)
+}
+
+p_ad_fn <- function(Y, r_is_val, M, psi, b1, pi_e) {
+  ok <- is.finite(r_is_val) & is.finite(Y) & (Y > 0) & ((r_is_val + pi_e) > 0)
+  out <- rep(NA_real_, length(Y))
+  out[ok] <- (M / (psi * Y[ok])) * ((r_is_val[ok] + pi_e)^b1)
+  out
+}
+
+solve_macro_model <- function(p, m_calib = NULL) {
+  with(p, {
+    labor_eq_t <- function(w) {
+      Nd <- K_t * ((1 - alpha) * A_t / w)^(1 / alpha)
+      Ns <- 1 - theta_t / w
+      Nd - Ns
+    }
+    w_t <- uniroot(labor_eq_t, interval = c(theta_t + 1e-6, 1000))$root
+    N_t <- 1 - theta_t / w_t
+    Y_t <- A_t * K_t^alpha * N_t^(1 - alpha)
+    D_t <- Y_t - w_t * N_t
+
+    eval_given_r <- function(r, Y_hyp = Y_t) {
+      k_n_ratio <- (alpha * A_t1 / (r + delta))^(1 / (1 - alpha))
+      w_t1 <- (1 - alpha) * A_t1 * (k_n_ratio)^alpha
+      N_t1 <- 1 - theta_t1 / w_t1
+      if (is.na(N_t1) || N_t1 <= 0 || is.na(k_n_ratio) || k_n_ratio <= 0) {
+        return(list(
+          excess_demand = NA_real_, I_t = NA_real_, Y_IS = NA_real_, Yd = NA_real_,
+          Y_t1 = NA_real_, N_t1 = NA_real_, K_t1 = NA_real_, w_t1 = NA_real_, D_t1 = NA_real_
+        ))
+      }
+
+      K_t1 <- k_n_ratio * N_t1
+      I_t  <- K_t1 - (1 - delta) * K_t
+      B_I  <- I_t
+      Y_t1 <- A_t1 * K_t1^alpha * N_t1^(1 - alpha)
+      D_t1 <- Y_t1 + (1 - delta) * K_t1 - w_t1 * N_t1 - (1 + r) * B_I
+
+      PV_t1 <- (w_t1 * N_t1 + D_t1 - G_t1) / (1 + r)
+      W     <- (Y_hyp - G_t) + PV_t1
+      mpc   <- 1 / (1 + beta^(1 / sigma) * (1 + r)^((1 - sigma) / sigma))
+      C_t   <- mpc * W
+
+      Yd <- C_t + I_t + G_t
+      excess_demand <- Yd - Y_hyp
+
+      denom <- 1 - mpc
+      Y_IS <- if (abs(denom) > 1e-8) (mpc * (PV_t1 - G_t) + I_t + G_t) / denom else NA_real_
+
+      S_t  <- Y_hyp - G_t - C_t
+      C_t1 <- (1 + r) * S_t + w_t1 * N_t1 + D_t1 - G_t1
+
+      list(
+        r_t = r, w_t = w_t, N_t = N_t, Y_t = Y_t, D_t = D_t,
+        C_t = C_t, I_t = I_t, S_t = S_t, G_t = G_t, Yd = Yd, Y_IS = Y_IS,
+        w_t1 = w_t1, N_t1 = N_t1, K_t1 = K_t1, Y_t1 = Y_t1,
+        D_t1 = D_t1, C_t1 = C_t1, G_t1 = G_t1, W = W, PV_t1 = PV_t1,
+        excess_demand = excess_demand,
+        check_t1 = Y_t1 + (1 - delta) * K_t1 - (C_t1 + G_t1)
+      )
+    }
+
+    r_max <- alpha * A_t1 * ((1 - alpha) * A_t1 / theta_t1)^((1 - alpha) / alpha) - delta
+    r_min <- max(-delta + 1e-5, -0.99)
+    r_star <- uniroot(
+      function(r) eval_given_r(r, Y_hyp = Y_t)$excess_demand,
+      interval = c(r_min, r_max - 1e-6)
+    )$root
+
+    out <- eval_given_r(r_star, Y_hyp = Y_t)
+
+    if (is.null(m_calib)) {
+      m_calib <- (psi * Y_t) / ((r_star + pi_e)^b1)
+    }
+    M_base <- m_calib * P_base
+    M_t    <- max(1.0, M_base + dM)
+
+    P_star <- if ((r_star + pi_e) > 0 && Y_t > 0) {
+      (M_t / (psi * Y_t)) * ((r_star + pi_e)^b1)
+    } else {
+      NA_real_
+    }
+
+    out$eval_given_r <- eval_given_r
+    out$r_max <- r_max
+    out$m_calib <- m_calib
+    out$M_base <- M_base
+    out$M_t <- M_t
+    out$P_t <- P_star
+    out$params <- p
+    out
+  })
+}
+
+# ==============================================================================
+# 3. STATISCHER GGPLOT (2x2-PANEL OHNE SCHOCK)
+# ==============================================================================
+build_macro_ggplots <- function(eq) {
+  p <- eq$params
+
+  y_span    <- max(eq$Y_t * 0.45, 0.5)
+  y_min     <- max(0.5, eq$Y_t - 0.65 * y_span)
+  y_max     <- eq$Y_t + 0.65 * y_span
+  Y_grid    <- seq(y_min, y_max, length.out = 200)
+
+  r_min_com <- max(-p$delta + 0.01, -0.05)
+  r_max_com <- eq$r_max * 0.72
+  r_low     <- max(r_min_com, eq$r_t - 0.08)
+  r_high    <- min(r_max_com, eq$r_t + 0.08)
+  if (r_high <= r_low) r_high <- r_low + 0.14
+  r_grid_is <- seq(r_low, r_high, length.out = 200)
+
+  Y_is <- sapply(r_grid_is, function(r) eq$eval_given_r(r)$Y_IS)
+
+  # --- Plot 1: Arbeitsmarkt in Periode t ---
+  w_max      <- eq$w_t * 1.75
+  w_min_grid <- max(0.05, p$theta_t * 0.4)
+  w_grid     <- seq(w_min_grid, w_max, length.out = 200)
+
+  df_lab <- data.frame(
+    w  = w_grid,
+    Nd = p$K_t * ((1 - p$alpha) * p$A_t / w_grid)^(1 / p$alpha),
+    Ns = pmax(0, 1 - p$theta_t / w_grid)
+  )
+
+  p1 <- ggplot() +
+    geom_hline(yintercept = p$theta_t, linetype = "dashed", color = "grey45") +
+    geom_segment(aes(x = eq$N_t, xend = eq$N_t, y = 0, yend = eq$w_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_segment(aes(x = 0, xend = eq$N_t, y = eq$w_t, yend = eq$w_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_lab, aes(x = Nd, y = w, color = "Nd"), linewidth = 1.1) +
+    geom_line(data = df_lab, aes(x = Ns, y = w, color = "Ns"), linewidth = 1.1) +
+    geom_point(aes(x = eq$N_t, y = eq$w_t), color = "black", size = 3) +
+    scale_color_manual(
+      name = NULL,
+      values = c("Nd" = "black", "Ns" = "#2E75B6"),
+      labels = c("Nd" = expression(N[t]^d), "Ns" = expression(N[t]^s))
+    ) +
+    coord_cartesian(xlim = c(0, 1.0), ylim = c(0, w_max), expand = FALSE) +
+    labs(
+      title = "Arbeitsmarkt in Periode t",
+      x = expression(Arbeitsmenge~N[t]),
+      y = expression(Reallohn~w[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      legend.position = c(0.88, 0.85),
+      legend.background = element_rect(fill = alpha("white", 0.75), color = NA)
+    )
+
+  # --- Plot 2: IS-LM-Gleichgewicht ---
+  df_is <- data.frame(Y = Y_is, r = r_grid_is)
+  df_lm <- data.frame(
+    Y = Y_grid,
+    r = r_lm_fn(Y_grid, eq$P_t, eq$M_t, p$psi, p$b1, p$pi_e)
+  )
+
+  p2 <- ggplot() +
+    geom_segment(aes(x = eq$Y_t, xend = eq$Y_t, y = r_low, yend = eq$r_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_segment(aes(x = y_min, xend = eq$Y_t, y = eq$r_t, yend = eq$r_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_is, aes(x = Y, y = r, color = "IS"), linewidth = 1.1) +
+    geom_line(data = df_lm, aes(x = Y, y = r, color = "LM"), linewidth = 1.1) +
+    geom_point(aes(x = eq$Y_t, y = eq$r_t), color = "black", size = 3) +
+    scale_color_manual(name = NULL, values = c("IS" = "black", "LM" = "#2E75B6")) +
+    coord_cartesian(xlim = c(y_min, y_max), ylim = c(r_low, r_high), expand = FALSE) +
+    labs(
+      title = "IS-LM-Gleichgewicht",
+      x = expression(Output~"/"~Einkommen~Y[t]),
+      y = expression(Realzins~r[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      legend.position = c(0.88, 0.85),
+      legend.background = element_rect(fill = alpha("white", 0.75), color = NA)
+    )
+
+  # --- Plot 3: Produktionsfunktion ---
+  n_grid     <- seq(0.005, 0.995, length.out = 200)
+  df_prod    <- data.frame(
+    N = n_grid,
+    Y = p$A_t * (p$K_t^p$alpha) * (n_grid^(1 - p$alpha))
+  )
+  y_prod_max <- max(df_prod$Y, na.rm = TRUE) * 1.08
+
+  p3 <- ggplot() +
+    geom_segment(aes(x = eq$N_t, xend = eq$N_t, y = 0, yend = eq$Y_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_segment(aes(x = 0, xend = eq$N_t, y = eq$Y_t, yend = eq$Y_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_prod, aes(x = N, y = Y), color = "black", linewidth = 1.1) +
+    geom_point(aes(x = eq$N_t, y = eq$Y_t), color = "#2E75B6", size = 3) +
+    coord_cartesian(xlim = c(0, 1.0), ylim = c(0, y_prod_max), expand = FALSE) +
+    labs(
+      title = "Produktionsfunktion in Abhängigkeit von N",
+      x = expression(Arbeit~N[t]),
+      y = expression(Output~Y[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(plot.title = element_text(face = "bold", hjust = 0.5))
+
+  # --- Plot 4: AD-Kurve und senkrechte AS-Kurve ---
+  r_is_on_Y <- sapply(Y_grid, function(y) {
+    tryCatch(
+      uniroot(function(r) eq$eval_given_r(r, Y_hyp = y)$excess_demand,
+              interval = c(r_min_com, r_max_com))$root,
+      error = function(e) NA_real_
+    )
+  })
+  df_ad <- data.frame(
+    Y = Y_grid,
+    P = p_ad_fn(Y_grid, r_is_on_Y, eq$M_t, p$psi, p$b1, p$pi_e)
+  )
+  p_max <- max(1.8, eq$P_t * 1.75, na.rm = TRUE)
+
+  p4 <- ggplot() +
+    geom_segment(aes(x = y_min, xend = eq$Y_t, y = eq$P_t, yend = eq$P_t),
+                 linetype = "dotted", color = "grey35") +
+    geom_line(data = df_ad, aes(x = Y, y = P, color = "AD"), linewidth = 1.1) +
+    geom_vline(aes(xintercept = eq$Y_t, color = "AS"), linewidth = 1.1) +
+    geom_point(aes(x = eq$Y_t, y = eq$P_t), color = "black", size = 3) +
+    scale_color_manual(name = NULL, values = c("AD" = "#2E75B6", "AS" = "black")) +
+    coord_cartesian(xlim = c(y_min, y_max), ylim = c(0, p_max), expand = FALSE) +
+    labs(
+      title = "AD- und (senkrechte) AS-Kurve",
+      x = expression(Output~"/"~Einkommen~Y[t]),
+      y = expression(Preisniveau~P[t])
+    ) +
+    theme_bw(base_size = 11) +
+    theme(
+      plot.title = element_text(face = "bold", hjust = 0.5),
+      legend.position = c(0.88, 0.85),
+      legend.background = element_rect(fill = alpha("white", 0.75), color = NA)
+    )
+
+  (p1 + p2) / (p3 + p4)
+}
+
+eq_base <- solve_macro_model(BASE_PARAMS, m_calib = NULL)
+fig_neo <- build_macro_ggplots(eq_base)
+
+fig_neo
+```
+
+
+[Interaktives neoklassisches Grundmodell](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACALwzZc+QsVLlK1WvESAjBgkAtAKIA5ACpYAggBl9EgApnzAWX3H9WACL6AYgElD3494A8oYS7ADKfADm1HASYUQArowEsUQAZhLGjAmk3MIQkmpFxSWlSiIAQmZh+gD6do5hEgA8ALQSdJyk7CISEgDStaR9I9JaAEwYAAy4vRIAJnDUpFCjUhJTGJozc7lwK0N969rbsxB9ewekmmMnO+cSAOKHo2ObAKz3fc-Xr+sfXwknFokRgqxGx2mgPo+3BEI2GAAnAA2M59MwvNYSADMULREgxvyxkwAHO98VBqKhuHC3hhsdj8ZJHkt5mDGABrUjtABkEgsDgA9GY3K0bCxYPs4Iw5jZavQoJxYkctHi5vMHK8VZtAahgVrIVNoTcDQiSbraLVlfCdeMRPkNGUnc6XXINJMJA5Ah4LBZWmFAhYAGquUJmRgw2ikTjsrm4WyMIjzBJc2gkePeMKtAUSPki1rVfKFV0l0uqESMWrUGC1NLnNoSNIJCAEUhpiDsACa8Zs8Yc8b1tHj9E0A8tcAEEhAcwAbpSWu12IOJAAqWyriSdyeCiSoMEAD3Y-a0cFaJPyfVoaSWSvYtE4GDSfCjcHYc+ok7574kAD4NrnN1-DZ43fAA9dgbh3EdJ3aVBx3jQwMUYOBKVqfIAF8RBEVBaigeZa3rdomxbNsSC7eNK3vWp3z7AdgWHUdd3HSdpweIgOQXCR70fZ9yHYSjOGoylPy4h8nwgF8uxErsgKmaT+NqKjvwAaiYq1Jz-OS5kSYYG2Q1B2EQ2pkNQ+MYggSJciki8JB04B2IAXU4o8JB3Jd9TXTt7I5ByBEnNd2AUpTKW8pzVLg9TQOg7SchETDRAgTgiGoGc4FqMECETdKkyWTjiNbdsl3jGsCEpBgxkMABVX0WLmAB3KNuCKqc5j6agoHoIhKzgABHQ4G3y0iOzq2qHlGQx5k4wZhgCiCJHaSlqSgfyCUOHcRvAyCJEWmkbPGzhOJudpLigNaJDq1qRmQ0gkg7Cb5okQxOD2iR4tGOr+vaZtaETIhunazrur60h4z4chGG-dYCHYE7DlUzRT1RLQjTkgQABJftIS7DE+rQHth4Z1qGS7O1xwkN2m0CdtWNccdITaHupl63Fx0nhnaD6Zse4mEtGOB31qSJaFSiBjLy5sCrIxh41J7hWFQMY2dGrUOVqUXmFI5zqY3Qktv4iRVMWZZloEBm3KO7aqV2l6+k5m4GzmhareWnWhhuALVfVqBSNN6nLr6On7faC2Ca2u3-a4jI7wfaBDLdycAB8E+535mn+CQk9EjBY894zvbTRPk9zjW0xaf5la1CRrtu9hOm6CO+f3FJOEExYwQgSb1kQjNDi7swZdqTMKv7zdO8e-uG5GNmbj7hC3eH+Nppn8f4ztheJBZ34+8nvyI-iiOl844v86IDdA4j7wXgbQ-Fwto2VhW6aI4qQe+gbS+sbGqf54bXWKbdqmzsz4AMdpbJaNsN4-3aNPA2oQ75LAfv-X4HN5603nrfWBjAVov28FhL+fQbBBigaENeaDfiqU3hbH4mhtxwMwRAgA6q8B2st5YPR+JOVShC3YRxgKgAgIwGx6xuKpGEKwzZAhBGCFac1VJYPAqA4EoIXY7iUdIiBABhTEDY+ECLXAwvBWpOyTQbFo4YqkP6wJ+BHOATc4At1qG3KAHdOLGIeqw1AhjXiLAgEQGAh0Hq6IjqTIeDYryhA6pwdgPi-EaRPGeSc7BdEbnYNw5BTwhicIkJY1SHDXILAoH4iQN5YiIS8aMMIV9oG1DlgrdoPwHpmIjmYoOdC5ErUqeY86qCU4iMgek6h5SRh1x6Pgq6vcq6rwmZzOewwu5DAHnMzcCz+ljE3viLUZixhmJ7ksj+8ZOljE6fGBp6wfgyzHsYgeQ91ghLCBs14a91h21mcvQOi957rCXos5e08HmjEoWst28YWnbOBRkreELGJMPWAwnsRDIVpNHJPWxzdW5wHbmPVF9j0WYv+SMAg3A4AEFVpCmBqlQH3xdmuG+oRQW5PjhHF6+8v6VgPJxbWa4-6zQtkzV2vwdyh1NoFXlztaF8vaFSy6bK+CcQPOwVoVLYEI1aOSeamxESIhepWLoLBOLfUxqMrUg1CpYOKQLIWItjL8QHrUxWmS0bYocU4ju+KwbSkhhIaGMqIAUXSlAfcD0VXIheujTGQydKcX5qhS1FBrU6pWNLZZdrbmZKGZIfoZUmC0GlM2SIBTGBVxQuZJ4rJ4AWViLQfxZgEicEiM4yInBUDNi5BISMth5SKliIaKYl1wnR2zgkag1Akm1FKnQegfkWpjJKlm5yy5PKZPyYFBNerwrMSijQy6b0RgOE7UqOVY651rjlAqJUl093DEEe0eV2gZien3bEQ2DgHRf2ZDEWghLIhwAaoS6MqBkL3gkqlKACQO26qTe2tuBI3CpL7Eu1Nwx2CFgkELZY0rcKkFqJ2XS7RV0yi-nKCDnF+0KW9thrpEUJyyVzHyNmskK6jCPGddytANxKxkWRrDOHYFUdNtFL+6FinUAPaxLURkTLUFqNuiNORHUWuFnGwtDZo1SdjerS6OkMb+sDXpHTmm5OzonYe8dDADOkDRnus9sQGxWa7eZyzuNL0OblLh8DiaHOoAlDAA6DZPGsv2DXHSNl0IYTwcWMskWotSA0LiCQVQaitCwHofQ3gNEAAkjCeEqoYfoARghGFCOMfc4x+RQFYDpRABIIxwCjDGFgcZslZgFD2RMyZUzphgwWMIRZpDRf6yWEQ8xmAfQyllVA1A-q+aIhLIa7Ber3t6jQ6dfRUBTCjT1KYaMvPMB83MVArSlvbe85wOYNJBI8CICSziABCe8phKr6HYJSagGBeoJEpEue9B3d68w6OVnSRqRhglIIwWgh5oaMXGPiyujIJAABYBDxggImOqYxocSBbMldHw5WCo7GA9-QSPLoNXmLkA6UMILxhoQ8olIJuDRjGJD6YJJqfTBsjZHb7B6D5vWEIMAdVeDkH5-GNIvOJD8-oO1ElIuvXJQwAG+8Yx+eRGQqwcYva8By9ewDZXYApdQBl3gCOKR9wK-3Er-4SIMem4wLrq3iJzxeNFnQfxDZob3rvTZUWTAOINiVD1dgnvpi47pOMV9fRJCtGj6W+AfBOCSgkPuAshKlQQH9ByMquaLKNgAD+FvmDmotf7YhhC88sWIqTJvDFK3yGw1eEcwWj3MUmC2NtbbZi3q0PVDs97Rp3v7rBaxXdrelWVOi+DsGhq3zbA8ltI8x1ADAjB-HrEJzZIfaQR+CXZTogNU+uzd-vTPmni-l+r8yFgR7G-ahNucVqPfh5N-b50w9Z-BBR8wD4PGd-n+A0bk2Hh3eAjwkCHzB0iAZzH0IgkHlQ+B-2Hw-x31lXaE2GRHeA3CHzvwgBv3AMgN33aF-x33-1UlQPQLXEwK80H2Mnpyw1904gA32FIA4GhjAJoKgPgNwKwwPAX3OHWGALmFYIgNoM5E4kEMgN92ADEOEI4h-HWCkKgIAnkLoLTlAOoKEJ0wci71V1oBMXaAD3YHkK-19VUM4J0zMgoEsm4AwEjXWA1y0j+x9THT8RgBIDlX31aCMK+zRipQHE0G8IQRdhIOmEYlaB1H4IeDZQDScJgBcOgM8IW20wPHjCO0iP3BWk2AAHY7QIiqwiA0c3DDxHDiAYjOt4jNttMQZik+9KxSAYIEQpgnccjeAIC5VJ9UjojYjip98Eiajkjqil0giGibJ+1KxmjuAy4q5ciRpJixjOJKxJs0cgjNB4c5hKxtD8Ild-deoFIFi-UxjzCLJchrCch0cjQQDSZ7x1t-c0AJsOA1iwcNjOBRdZtTVJwEjVNBZFN1Z+J0Y7kbILjOBWkE90BqA7jBYHjFInjGwXipY3i+8Pj1N41fjB4esvEo8Y8bALBAhjA8Z2AiAYRzg6AIAORnoqtwxIxoxYxhhZUbBpQ0xFgJB2Zm8HhRt-9H95tyiZkqi-DOYVptAMj3h6ooDwSdCCig9pg1VPC1s0YCZfCZSiUrh0iMBEchT1jOJ9DRs+ART5gpkkiOgLCjibCJA7CQCJorjYIttpoUlQFpS+U1xpTyYiZ1jhUtpbSxU5gnpzTdxYDqcHppSCZ8kPpnSPT5hWkDs0YrSeU-S-C7Tdw-DHTulnSJFwymYPTAT6CfS8ZYI-CAynSHiQCud2Qmd2B3gMAMd4cMBWccQQ9VRgDOdq8gcA4R59xXcxgXcq0f9WzKd71WS0iHl9wA0ll+dRAtdWBBy9cRz4wWyOo9dZdWB7cJcwARdLowRZU+cwByTatKSGtqTzhaSwccpGTZct8yAMBVzeDjT4xbdzzbgWcHl6AmC9ciBZcBz9wKdFzaA5yA13z+dPylyHgbJ1ip9sd1zVc4BWASQSRZdlhWA9cko6B5hoK6ox5MibIPplDYJromCD8eydMeCxgQ05hFcolGJvY2z5ROQzIOobwxgm0wcyA0gegwAABSLYNIWXH3TkX7PoYi9gDHMi55CijkKimEETWigDMGRi-nVizQdirXdCriqi98rdB4GAcgfcboWxBgluQqTcurctb9AAP0MGAFIF8njGBAZOODMj4G7WNMrKvNsTpBRBsjUtsU0v3G0uBDIiwGLUm24AgEMrqlMvMskSssvI6FsrGFxDh1N2csIr+w6iJNfHGPWH9IVNOkqJgpx21z1zAtYCAP5xsmSqiTNKmXWKvJAsXINyNzMmQvRy2GKtstKs4FwoqtyvXLEHGH0AFIqGRCQrHkmBUsvCjnO1v24Cuw5EY0iogHsUMlDPKoeMquoD1xqo5AGtvKrOytsJehKsMkBMWp0OWr1y6p6veD6o2shC2sfJ2suiVFBAoGjA5L8LpnjEWz71eu5LRi5O2pxGOs6oyKmBFHhwyKKrurgAerICiXep5JWSO0+qOx+pur+o6sXLEEBuBtBrABelQCIDBiiXhrhr7y5P4VSq0CRmIBWoBqBrcBBtlzishBVIeB3XuvLSeoSM+veq2wRs5JWV+tiqqpVzV2xEFOxrmFZseuhr6K2y5I5qJplr5uRoFqpsXPypFrBoeFxvxo5O5vlu+pWVJtuApsFv12l3Wq1wZtVCZrmBiG-Q7kbMXNICIAkqEOXK-ltooDHn7TGsuxJWmr6Ghi0uQh0rIhMrMtAnmAXyDpxUKjDoclAmenjH5wqC7WStl35zCEJUmo1tGCExKRW1eEDs8uDu8ruhCojqjuLpjtDvLsTsXJTqVDTrFsEweUprGG9sVHGsmv9q9SYrWvTrAFOt6v6q10lzNoHvRpprpubtzuE1ExNz7vHtHsHu6uHoHv7pnpGHQgeV+o7ouwmr9t7sYmPvjHDzntiEh2p2p2J3dvqvWD3q7sPuhiGtPq2FfuPsrLeJEwvr4rfvsqh0avvORuHPpqcqtzJDmBAPRPaExOxONNCHxIoGLwZ1JKa2zE1CrVCDZj9VqKS1A38Wj1aBtpgCmCEjEr02rAIkP3aoSNc2lsc0qOlMHAHC2xHBYe22YmIc0DIem0mMobrGoaWq+roa+svTlOYbjLRjYckb4y8ULL1Up1LIx1LPvVxGDzrP2wbOxmbK7N7sMO-xMLYO4M7Mwcp3mLyL2PpxvtGFfKHMgC-I0onJfIXP5znJcaXONy-hvPXMzHQdaEeA-S-R-U-QZ2PJIFIDPKgDXIiuvKiYvLvVZ0ugfNgvXOfK11fJ-LAD-J-2-L1z-MgbmCArbtArV0guguAbAHgp0MuoRAyJskrAwt3CwuYJ2IsZmKseRzGHCJ4otxIvjAEsMfUN9xEpovWDoskqYpkrko4LYN924u2l6b4v6aWQacov+1EvfPGYYsmbLOmcmLmaUtuFcvUo8q8sKkCByGbVIEMv50FH50Mv0D4A5GcIoEMq8jMoX0srssYmSoaqrMto1QSr6Dco0vmyrpDo7F8spAAC949DLGAQrPmdC7KMdfn1hcQ1UAWkQEqbbmrD9Li-V1jIT-rqql66rBrGrcXZqolSZ2rqxSH3woTim0bV7zqR7yWGqVK5gH7fapqC62o8WATGJ7idDiXUax7DdzaOXIREQzJkbw9Lo9raWhHqxuHGWSX+ch62WantBZWOh5WXoJaobD8ls-VdjllTWvrej9WUmUbmXNWMbaasbDWIa2aol9HjCUiVkT8+i-DrX+aNXB7HXp6ca8bjWfWrWDbCUjbA3J7MbQHA1GaQsvEjWnqZ971zG6o59Z8qitt-WlbA21bRabJU33W1C8CDGejvWj96H83bXla8rhbi39sw202a3c2KiBxo3jhjaVaJXaqvUwGraQCPb7bLp+cnaXbQnPHRhR2vbRrO7eWe7oZ+ch52AG6lhbLhBl6cx13U6t2B613M6D6pqB7d3j3u6c6t7z7+WCUmLMwz2HAr2+ht7LpmWeWT3l3F7JWJ7WWLrl6N6k6V6zr-3mUb2xNC7v2B3NW-2R7mUd7kaP3u6j6r6Iqz787L6tBrHhk77I5QgfbP3e6X7-62c9XdWv6D1n6-6hrsO+hkmnGLah3NgSRsi+goH5oMSsScTsRQhmxyBCSnnUGbA2sUwhpOBiIOtzg2Y45aiOOiGHhRY1StjA8dQpg1UNVEQ1VzJLDjilkTSW9SGP8IYbMLS0ZyZ7TLShhQI3SloNxFOHiGZTPUyHhOxuGjPUp6D4zDh7S-DKYUygE1x7OdDHPJHnO+gh8AMkxX92TOxDOkhUoZY3P4vqM1wEm5GWAkkFHe6KykYKyqzcQMdtANHNatGv5u4k9dH2yYATGL8Pd4DIv8JjHLpbGGOcnHH1zJyKuZz1y3HuvFy3bRhvHFzhOkxRP2xxOW0houJzgzB6BuAAATiyEEDkLciQGcVwwwMJ08obm3WxSJ6JhJoB21-nNJqc3J9c7J0A87j81xgCwph44CvtsAfKsprXX6-nKpxCt73D1CoixZ0ipZTi4S9Z0ZoECS7Z6StijioS+Z3i1FxUI5uYEF05ku3SmrKMYyxFiy5F24Gy2av5xyxNhEFypHk5sFs5siC50gK5t5rHsKlFvHuymKwn+KkdvFoLnUzcOL4zwNwDjoXDhVh4JDw+iDgV6l9gDnxLsdZL2N2Dmp1Fg18GyG9mj6lZGGtGHmvw7Bm16K2N4N51pXt1oPX1-vIml6s303rKgt8VoNqeg3r+LW41wmyoo7bXw2ntvXu3hN28kW5Nh4UtnWjXtX+hnmjvRW+twtptq9gPrmy3kPvW7XgNm3otq9x3lX3Wl38ot37t8m2XkD9lwdon7QX3tEuT2wLjhHXjsgJB5CP9VB-MfoZLiQZsSaNPDkWvhnWIaoVoRv4zrifxQ-So1zAQPBhIAh5kvoASWoEgbDL04E24wRo66EkiQqQQW90HVgDRb2QlB2voA1IgP6dgE1WEjthEr4+NW1NhOQ9GJ1XFZxHUyeLUd1CGecMx4U4ozoyYg8DokgPyDGA-kGDYkYCJhC06wY-h2GowSZi00mL+CFnqaQlp+osVzuqRuKglF+nPcAQYWmob8t+pAHfhHH36H9MBZqI7GfytSMAbUyaK-qARv52JnUGKe-jDkrjP9PU3qd-s4U6ztEP+v-MNAAPxTSgQBYwTAZAKQjQDLocArxHhAZaUheGOEPCFQ2VZL8p+M-WLvQzEa7gtsEjaUtIyYacMHgeENVjIPoK4R8IAjRQZz2UFIDGIR2dQeGS0F+EdBfhWRn9hwi9RouN6ffMzlj4iMjsw-ZHEvhXwE4r8ROfbO4JgL75tAVZVwX1HZSpcMAApTnEJXoLNMcKA4PCp0z4IFkMuRZSnDl3jAqN4wBXNnMV1WyldxoOjUxno3LZcEDGhhANAvnnKVC6uu4dIc13HIdcHGdjTrtOXoCzlRy7jAbsDjiZ658wzfFxFwAoDt9iUnfScN3176pQtuETHboT327xM7ySTCpqdyTzXdfyDjTJvkzu4PAimJtF7lBTe4VNPuNTX7voP+7LMxgShNZgDFB5bNSAUlFilD1HLVCYeNkOHncLSpCURmYlMZuD1eE7NxgezHCAc3+zKVjm7lcnqj0p6XMcgNzMAHczAAPMnmLzQKu81CpfNceM1FFg5UL6s9SecI6OhC1SSAZOAwGFCAkEMo2A6eeI2woz2ioYBMWTHbFmz3F7mD+m8waQSJjz5r1vuFLQXiNXw6LtCOovAkTS21K8jDBAom3lq3-bStVQerX6qKNeiSCpctlN8PagWy88yW-PEUcMQXb71JqtGCQHdk4CE5nsw6N7D1A+wjp022bGhFOilFJUdRM4PUT3k97xthRDVe9OqL97cso43EcSJJFoaZJpqAfD1vQxEbOiO2IjJPva2e5R9N6q2VtjKP1GJio2ZNTQL21WqGjLa2gJmi+xDHiizR12HkHyDDG8RXwvgqMbexjFfCjCJveMd3msF94kx1vFMXGydbPtdwmYk1j6OEa5iY2io-Xt7yTZzAWUbUCGp7QdoTtnanBQYXOLtrzsKxj9PllKIDpMURQoQDdslW3ZAd9x4QLOn7QHrVADx+7WaseMXJXizxn7AcXnW-q3tdx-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-V-lc4OwE5hdqy1i5foLnggBpA210oCQMmszUEzlpg6yuMOoLVfKKA0LVoBoiJTXYYYS07dkynxSbz8elOSeC8LeGsV4cezTlTUVZkDSQRJ6+kOerRh+Cj1N6sEfeqVhMDj1L62XJyrMRXqwe9FUEZD3BFfq0YH8X9R+sh7Yh71dMMDc+sA33reS762De8KA1a5OV08GDf+tvXjA4AwGwlMSlJTDVXgrMsqd6qHXgb3hZ62XJwAqIYaJmEGvZtRsfVkakNrFFDRZUt60aIeyGhjWjB-WIbMNn6rXNRtA38a6N7wyDVRqD61FRNXG1jTxoQ1PqBNcGyTehpk0AbkNOGoTWjDw0koHFWoVmbHLSDCyV1pGhdeRuYrKRlSPGmog9AvWZI1NJ6yzRJq02uZbND6+zYprE0WbdmKmw4O0DQ0ebmNSmlipZrY1AheNfmttBFuk2ebZNoWnjZYn80gbAtZmljU5p410w3N0GhzZM3i2SbOYbmhTUFq815atNMCJLapti3qbWNmm9jTpoI1ub6temojfinq3ZxJQ75TwJYBqDiCZx50sHKgDgBjxCc8YCaqlFAGX5Hsw4LqCjKG1BCptYPQ3FEDgoa0WUPAPgKwDMDoB2AcksYHJIsoepJ1YzQ7VgjADoQHIQAA)
